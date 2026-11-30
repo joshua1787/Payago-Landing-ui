@@ -1,0 +1,222 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+
+import { captureEvent } from "@/lib/analytics"
+import { APP_STORE_URL, PLAY_URL } from "@/lib/local-money"
+import { useLocalMoney } from "@/lib/use-local-money"
+
+const APP_URL = "https://app.payago.in"
+const FRIENDS = ["Asha", "Ben", "Chitra", "You"]
+const TINT = ["#6D4AE8", "#FF8A3D", "#1FB57A", "#0A84FF"]
+
+const clamp = (v: number) => Math.min(1, Math.max(0, v))
+const ease = (v: number) => {
+  const t = clamp(v)
+  return t * t * (3 - 2 * t)
+}
+
+/**
+ * The opening: a real receipt that tears into four strips as you scroll,
+ * each strip flying to a friend and becoming their share.
+ */
+export function ReceiptHero() {
+  const money = useLocalMoney()
+  const box = useRef<HTMLElement>(null)
+  const [p, setP] = useState(0)
+  const [wide, setWide] = useState(true)
+
+  useEffect(() => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    let frame = 0
+    const read = () => {
+      frame = 0
+      setWide(window.innerWidth >= 640)
+      if (still) {
+        setP(1)
+        return
+      }
+      const el = box.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const span = r.height - window.innerHeight
+      setP(span <= 0 ? 1 : clamp(-r.top / span))
+    }
+    const on = () => {
+      if (!frame) frame = requestAnimationFrame(read)
+    }
+    read()
+    window.addEventListener("scroll", on, { passive: true })
+    window.addEventListener("resize", on)
+    return () => {
+      window.removeEventListener("scroll", on)
+      window.removeEventListener("resize", on)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  const india = money.symbol === "₹"
+  const r = money.tripRate
+  const fmt = (v: number) =>
+    `${money.symbol}${(v * r).toLocaleString(money.numberLocale, r === 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 })}`
+  const items: [string, number][] = [
+    ["Grilled fish platter", 32],
+    ["Prawn curry", 18],
+    ["Veg thali x2", 16],
+    ["Fresh lime soda x4", 10],
+    ["Mango kulfi x2", 8],
+  ]
+  const total = items.reduce((s, [, v]) => s + v, 0)
+
+  // Choreography, all from the scroll.
+  const intro = ease(p / 0.14) // headline gives way, receipt rises
+  const tear = ease((p - 0.12) / 0.14) // the cut lines draw
+  const apart = ease((p - 0.26) / 0.24) // strips separate
+  const land = ease((p - 0.5) / 0.22) // strips fly to friends and shrink
+  const done = ease((p - 0.72) / 0.12) // shares and the call to action
+
+  const spread = wide ? 150 : 22
+  const W = wide ? 300 : Math.min(300, 0.78 * (typeof window === "undefined" ? 390 : window.innerWidth))
+  const step = wide ? 136 : 90 // avatar spacing
+  const stage = (
+    <div className="relative mx-auto h-[min(72svh,560px)] w-full max-w-[44rem]">
+      {/* The receipt, as four strips cut from the same paper. */}
+      {[0, 1, 2, 3].map((i) => {
+        const off = i - 1.5
+        // The strip's middle ends over its friend.
+        const x = off * (spread * apart * (1 - land) + (step - W / 4) * land)
+        const y = (1 - intro) * 220 + apart * 26 + land * 40
+        const rot = off * (wide ? 7 : 5) * apart * (1 - land)
+        const scale = 1 - land * 0.85
+        return (
+          <div
+            key={i}
+            aria-hidden={i > 0}
+            className="absolute left-1/2 top-0 w-[min(78vw,300px)] will-change-transform"
+            style={{
+              transform: `translate3d(calc(-50% + ${x}px), ${y}px, 0) rotate(${rot}deg) scale(${scale})`,
+              transformOrigin: `${12.5 + i * 25}% 100%`,
+              clipPath: `inset(0 ${(3 - i) * 25}% 0 ${i * 25}%)`,
+              opacity: 1 - ease((p - 0.6) / 0.12),
+            }}
+          >
+            <Receipt items={items} total={total} fmt={fmt} tear={tear} first={i === 0} />
+          </div>
+        )
+      })}
+
+      {/* The friends, who each end up with a share. */}
+      <ul
+        className="absolute inset-x-0 flex justify-center"
+        style={{ top: wide ? 330 : 300, gap: wide ? 64 : 18, opacity: ease((p - 0.45) / 0.15), transform: `translateY(${-done * (wide ? 170 : 120)}px)` }}
+        aria-label={`The bill splits four ways: ${fmt(total / 4)} each.`}
+      >
+        {FRIENDS.map((name, i) => (
+          <li key={name} className="flex w-[72px] flex-col items-center text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full font-display text-[18px] font-semibold text-white shadow-[0_12px_30px_-12px_rgba(0,0,0,0.5)]" style={{ background: TINT[i] }}>
+              {name[0]}
+            </span>
+            <span className="mt-2 text-[14px] font-medium text-black">{name}</span>
+            <span
+              className="mt-1 rounded-full bg-black px-2.5 py-1 font-display text-[14px] font-semibold tabular-nums text-white"
+              style={{ opacity: done, transform: `translateY(${(1 - done) * 10}px)` }}
+            >
+              {fmt(total / 4)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+
+  return (
+    <section ref={box} data-nav="light" className="relative h-[330vh] bg-[radial-gradient(120%_80%_at_50%_0%,#FFFFFF_0%,#F3F1FA_60%,#ECE8F7_100%)]">
+      <div className="sticky top-0 flex h-[100svh] flex-col items-center overflow-hidden px-6 pt-[96px] lg:pt-[110px]">
+        <div className="relative z-10 h-[clamp(250px,36svh,330px)] w-full max-w-5xl text-center">
+          {/* Opening words and actions */}
+          <div className="absolute inset-0" style={{ opacity: 1 - intro, transform: `translateY(${-intro * 40}px)`, visibility: intro > 0.98 ? "hidden" : "visible", pointerEvents: intro > 0.5 ? "none" : "auto" }}>
+            <h1 className="pg-rise font-display text-[clamp(2.9rem,8vw,6.6rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-black">Shared bills, sorted.</h1>
+            <p className="pg-rise mx-auto mt-4 max-w-[34rem] text-[clamp(1.05rem,1.8vw,1.4rem)] leading-[1.4] text-[#6E6E73] [animation-delay:120ms]">
+              Split trip and flat bills with friends. Free, with no limit on how many you add.
+            </p>
+            <div className="pg-rise mt-6 flex flex-wrap items-center justify-center gap-2.5 [animation-delay:220ms] sm:gap-3">
+              <a href={APP_URL} onClick={() => captureEvent("hero_start_free_click")} className="rounded-full bg-[#6D4AE8] px-6 py-3 font-display text-[16px] font-semibold text-white transition-colors hover:bg-[#5B34C4] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#6D4AE8] sm:px-7 sm:py-3.5 sm:text-[17px]">
+                Start free in your browser
+              </a>
+              <a href={APP_STORE_URL} onClick={() => captureEvent("hero_app_store_click")} className="rounded-full border border-black/15 bg-white/60 px-5 py-3 font-display text-[16px] font-semibold text-black hover:bg-white sm:px-6 sm:py-3.5 sm:text-[17px]">
+                App Store
+              </a>
+              <a href={PLAY_URL} onClick={() => captureEvent("hero_play_click")} className="rounded-full border border-black/15 bg-white/60 px-5 py-3 font-display text-[16px] font-semibold text-black hover:bg-white sm:px-6 sm:py-3.5 sm:text-[17px]">
+                Google Play
+              </a>
+            </div>
+          </div>
+          {/* Middle words */}
+          <p
+            aria-hidden="true"
+            className="absolute inset-x-0 top-[22%] font-display text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[1] tracking-[-0.04em] text-black"
+            style={{ opacity: intro * (1 - done) }}
+          >
+            {apart < 0.5 ? "One bill." : "Four fair shares."}
+          </p>
+          {/* Closing words and the call to action */}
+          <div className="absolute inset-x-0 top-[6%]" style={{ opacity: done, transform: `translateY(${(1 - done) * 24}px)`, visibility: done < 0.02 ? "hidden" : "visible", pointerEvents: done > 0.5 ? "auto" : "none" }}>
+            <p className="font-display text-[clamp(2.4rem,6.2vw,5rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-black">Split in one tap.</p>
+            <p className="mx-auto mt-4 max-w-[30rem] text-[clamp(1.05rem,1.7vw,1.3rem)] text-[#6E6E73]">
+              {india ? "Everyone sees their share and settles by UPI." : "Everyone sees their share, and settling up takes a tap."}
+            </p>
+            <a
+              href={APP_URL}
+              tabIndex={done > 0.5 ? 0 : -1}
+              onClick={() => captureEvent("hero_receipt_cta_click")}
+              className="mt-6 inline-block rounded-full bg-[#6D4AE8] px-7 py-3.5 font-display text-[17px] font-semibold text-white hover:bg-[#5B34C4]"
+            >
+              Split your first bill free
+            </a>
+          </div>
+        </div>
+
+        <div className="w-full flex-1">{stage}</div>
+
+        <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-[13px] text-[#8E8E93]" style={{ opacity: 1 - intro }}>
+          {india ? "Settle up by UPI in one tap. " : ""}Scroll to split the bill
+        </p>
+      </div>
+    </section>
+  )
+}
+
+function Receipt({ items, total, fmt, tear, first }: { items: [string, number][]; total: number; fmt: (v: number) => string; tear: number; first: boolean }) {
+  return (
+    <div
+      className="relative bg-[#FFFEFA] px-6 pb-9 pt-7 font-mono text-[13px] leading-[1.55] text-[#2C2C2E] shadow-[0_40px_80px_-40px_rgba(40,20,90,0.45)] [clip-path:polygon(0_0,100%_0,100%_97%,96%_100%,92%_97%,88%_100%,84%_97%,80%_100%,76%_97%,72%_100%,68%_97%,64%_100%,60%_97%,56%_100%,52%_97%,48%_100%,44%_97%,40%_100%,36%_97%,32%_100%,28%_97%,24%_100%,20%_97%,16%_100%,12%_97%,8%_100%,4%_97%,0_100%)]"
+      role={first ? "img" : undefined}
+      aria-label={first ? `A restaurant receipt for ${fmt(total)}, split four ways.` : undefined}
+    >
+      <p className="text-center font-sans text-[15px] font-bold tracking-[0.02em]">FISHERMAN&apos;S WHARF</p>
+      <p className="text-center text-[11px] text-[#8E8E93]">Goa trip, table 12, 4 guests</p>
+      <div className="my-3 border-t border-dashed border-[#C7C7CC]" />
+      {items.map(([name, v]) => (
+        <p key={name} className="flex justify-between gap-3">
+          <span className="truncate">{name}</span>
+          <span className="tabular-nums">{fmt(v)}</span>
+        </p>
+      ))}
+      <div className="my-3 border-t border-dashed border-[#C7C7CC]" />
+      <p className="flex justify-between text-[16px] font-bold">
+        <span>TOTAL</span>
+        <span className="tabular-nums">{fmt(total)}</span>
+      </p>
+      <p className="mt-3 text-center text-[11px] text-[#8E8E93]">Thank you. Come again!</p>
+      {/* Cut lines, drawn top to bottom as you scroll */}
+      {[1, 2, 3].map((k) => (
+        <span
+          key={k}
+          aria-hidden="true"
+          className="absolute top-0 w-0 border-l-2 border-dashed border-[#6D4AE8]"
+          style={{ left: `${k * 25}%`, height: `${tear * 100}%` }}
+        />
+      ))}
+    </div>
+  )
+}

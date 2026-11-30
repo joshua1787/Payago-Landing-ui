@@ -1,7 +1,9 @@
 import Link from "next/link"
 
 import { HomeNav } from "@/components/home/home-nav"
-import { SplitHero } from "@/components/home/split-hero"
+import { ReceiptHero } from "@/components/home/receipt-hero"
+import { ProductShot } from "@/components/home/product-shot"
+import { StickyCta } from "@/components/home/sticky-cta"
 import { TryIt } from "@/components/home/try-it"
 import { Untangle } from "@/components/home/untangle"
 import { Features } from "@/components/home/features"
@@ -37,7 +39,8 @@ export function HomePage() {
     <div className="min-h-screen bg-[#FBFBFD]">
       <HomeNav appUrl={APP_URL} />
       <main className="pg-flush">
-        <SplitHero />
+        <ReceiptHero />
+        <ProductShot />
         <TryIt />
         <Untangle />
         <Features />
@@ -70,6 +73,14 @@ export function HomePage() {
             Start with your next shared bill.
           </h2>
           <p className="mx-auto mt-6 max-w-[30rem] text-[clamp(1.1rem,1.8vw,1.35rem)] text-[#A1A1A6]">Free on iPhone, Android and the web. No card needed.</p>
+          <div className="mx-auto mt-12 hidden w-fit items-center gap-5 rounded-[26px] bg-white/[0.06] p-4 pr-7 text-left ring-1 ring-white/10 lg:flex">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static QR code */}
+            <img src="/get-app-qr.svg" alt="QR code that opens PayaGo on your phone" width={112} height={112} className="h-28 w-28 rounded-[14px] bg-white p-2" />
+            <div>
+              <p className="font-display text-[20px] font-semibold">Scan to get PayaGo</p>
+              <p className="mt-1 max-w-[15rem] text-[15px] text-[#A1A1A6]">Point your phone camera here. It opens the right store for your phone.</p>
+            </div>
+          </div>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a href={APP_URL} className="rounded-full bg-[#6D4AE8] px-8 py-4 font-display text-[17px] font-semibold text-white transition-colors hover:bg-[#7C5CFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
               Start free
@@ -85,6 +96,7 @@ export function HomePage() {
       </main>
 
       <SiteFooter />
+      <StickyCta />
     </div>
   )
 }
