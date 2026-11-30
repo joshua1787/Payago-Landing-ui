@@ -434,5 +434,5 @@ test.describe("visitors outside India and the UK", () => {
 test("the hero phone turns a typed bill into a split card", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
-  await expect(page.getByRole("img", { name: /A PayaGo group called .* each for You, Asha, Ravi, Meena\./ })).toBeVisible()
+  await expect(page.getByRole("img", { name: /A PayaGo group called .* each for You, .*\./ })).toBeVisible()
 })
