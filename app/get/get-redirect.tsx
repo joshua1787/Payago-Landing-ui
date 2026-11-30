@@ -22,9 +22,9 @@ export function GetRedirect() {
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#FBFBFD] px-6 text-center">
       <p className="font-display text-[22px] font-semibold text-black">Opening PayaGo…</p>
       <p className="text-[15px] text-[#6E6E73]">
-        Not moving? <a className="text-[#6D4AE8] underline" href={APP_STORE_URL}>App Store</a> ·{" "}
-        <a className="text-[#6D4AE8] underline" href={PLAY_URL}>Google Play</a> ·{" "}
-        <a className="text-[#6D4AE8] underline" href={APP_URL}>Web</a>
+        Not moving? <a className="text-[#0B766F] underline" href={APP_STORE_URL}>App Store</a> ·{" "}
+        <a className="text-[#0B766F] underline" href={PLAY_URL}>Google Play</a> ·{" "}
+        <a className="text-[#0B766F] underline" href={APP_URL}>Web</a>
       </p>
     </main>
   )

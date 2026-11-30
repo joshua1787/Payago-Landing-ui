@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test"
 test.use({ locale: "en-GB", timezoneId: "Europe/London" })
 
 test("the trips waitlist opens the early-access page", async ({ page }) => {
-  await page.goto("/features/")
+  await page.goto("/how-it-works/")
 
   await page.getByRole("link", { name: "Join the trips waitlist" }).last().click()
 
@@ -87,7 +87,6 @@ test("pricing page says what is free and what is not priced yet", async ({ page 
 
 test("secondary page conversion CTAs target the early access page", async ({ page }) => {
   const ctas = [
-    { path: "/features/", name: "Join the trips waitlist" },
     { path: "/how-it-works/", name: "Join the trips waitlist" },
     { path: "/blog/", name: "Get Early Access" },
     { path: "/blog/why-we-built-payago/", name: "Get Early Access" },
@@ -122,8 +121,8 @@ test("mobile menu opens and exposes navigation links", async ({ page }) => {
     "true",
   )
   const menu = page.locator("#mobile-navigation")
-  await expect(menu.getByRole("link", { name: "Split" })).toBeVisible()
-  await expect(menu.getByRole("link", { name: "Open PayaGo" })).toHaveAttribute("href", "https://app.payago.in")
+  await expect(menu.getByRole("link", { name: "Features" })).toBeVisible()
+  await expect(menu.getByRole("link", { name: "Start free", exact: true })).toHaveAttribute("href", "https://app.payago.in")
 })
 
 test("cookie banner can be dismissed and persists declined consent", async ({ page }) => {
@@ -141,8 +140,8 @@ test("cookie banner can be dismissed and persists declined consent", async ({ pa
 test("the home page says what is live and sends people to the app", async ({ page }) => {
   await page.goto("/")
 
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Shared bills, sorted")
-  await expect(page.getByRole("link", { name: "Open PayaGo" }).first()).toHaveAttribute("href", "https://app.payago.in")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Split everything")
+  await expect(page.getByRole("link", { name: "Start free", exact: true }).first()).toHaveAttribute("href", "https://app.payago.in")
 })
 
 test("a typed expense becomes a split card and plain chat stays chat", async ({ page }) => {
@@ -165,16 +164,13 @@ test("pages about trips say they are not live yet", async ({ page }) => {
     await expect(page.getByText("This page talks about whole trips, which are coming.")).toBeVisible()
   }
 
-  await page.goto("/features/")
-  await expect(page.getByRole("heading", { name: "End-to-end trips.", exact: true })).toBeVisible()
-  await expect(page.getByText("Coming", { exact: true }).first()).toBeVisible()
 })
 
-test("the nav's Open PayaGo button stays navy on every kind of page", async ({ page }) => {
+test("the nav start button stays brand teal on every kind of page", async ({ page }) => {
   for (const path of ["/", "/features/", "/privacy/"]) {
     await page.goto(path)
-    const button = page.getByRole("navigation").first().getByRole("link", { name: "Open PayaGo" }).first()
-    await expect(button).toHaveCSS("background-color", "rgb(15, 23, 42)")
+    const button = page.getByRole("navigation").first().getByRole("link", { name: "Start free", exact: true }).first()
+    await expect(button).toHaveCSS("background-color", "rgb(11, 118, 111)")
   }
 })
 
@@ -190,7 +186,7 @@ test.describe("a visitor in India", () => {
 
 test("the home page leads with splitting and links both live stores", async ({ page }) => {
   await page.goto("/")
-  await expect(page.getByRole("link", { name: "Start free in your browser" })).toHaveAttribute("href", "https://app.payago.in")
+  await expect(page.getByRole("link", { name: "Start free", exact: true }).first()).toHaveAttribute("href", "https://app.payago.in")
   await expect(page.getByRole("link", { name: "Google Play" }).first()).toHaveAttribute("href", /play\.google\.com.*com\.payago\.app/)
   await expect(page.getByRole("link", { name: "App Store" }).first()).toHaveAttribute("href", /apps\.apple\.com.*id6814120043/)
 })
@@ -204,7 +200,7 @@ test("the delete account page says how, and what is kept", async ({ page }) => {
 
 test("the home page is only about splitting, with no trips story", async ({ page }) => {
   await page.goto("/")
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Shared bills, sorted")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Split everything")
   await expect(page.getByTestId("journey")).toHaveCount(0)
   await expect(page.getByText(/waitlist/i)).toHaveCount(0)
   await expect(page.getByRole("navigation").first().getByRole("link", { name: "Trips" })).toHaveCount(0)
@@ -403,4 +399,14 @@ test("the add section shows all four ways", async ({ page }) => {
     await page.getByRole("tab", { name: tab }).click()
     await expect(page.locator("#try").getByRole("tabpanel")).toBeVisible()
   }
+})
+
+test("the features page lists everything, and Family Map has its own page", async ({ page }) => {
+  await page.goto("/features/")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Everything PayaGo does")
+  for (const h of ["Made for every way you share.", "A group chat that keeps the accounts.", "Meet your money cat."]) {
+    await expect(page.getByRole("heading", { name: h })).toBeVisible()
+  }
+  await page.getByRole("link", { name: "How Family Map works" }).click()
+  await expect(page).toHaveURL(/\/family-map\/$/)
 })

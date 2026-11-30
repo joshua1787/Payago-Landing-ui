@@ -42,7 +42,7 @@ export function SplitCalculator() {
   )
   const update = (i: number, key: keyof Person, value: string) => setPeople((list) => list.map((p, k) => (k === i ? { ...p, [key]: value } : p)))
 
-  const input = "min-w-0 rounded-xl border border-[#0F172A]/15 bg-white px-4 py-3 text-[16px] text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]"
+  const input = "min-w-0 rounded-xl border border-[#0F172A]/15 bg-white px-4 py-3 text-[16px] text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]"
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
@@ -76,7 +76,7 @@ export function SplitCalculator() {
         </button>
       </div>
 
-      <div className="rounded-[24px] bg-[#1b2150] p-6 text-white" aria-live="polite" data-testid="split-result">
+      <div className="rounded-[24px] bg-[#08524D] p-6 text-white" aria-live="polite" data-testid="split-result">
         <p className="text-[15px] text-white/70">
           Total {fmt(result.total)} · {fmt(Math.round(result.share * 100) / 100)} each
         </p>
@@ -96,7 +96,7 @@ export function SplitCalculator() {
         <p className="mt-6 text-[14px] leading-[1.5] text-white/70">
           For a whole trip, put it in PayaGo: everyone adds bills as they go, splits can be unequal, and it keeps this worked out for you.
         </p>
-        <a href="https://app.payago.in" className="mt-4 inline-block rounded-full bg-white px-6 py-3 font-display text-[15px] font-semibold text-[#1b2150] hover:opacity-90">
+        <a href="https://app.payago.in" className="mt-4 inline-block rounded-full bg-white px-6 py-3 font-display text-[15px] font-semibold text-[#08524D] hover:opacity-90">
           Save this trip in PayaGo, free
         </a>
       </div>

@@ -5,18 +5,18 @@ import { Orbit } from "@/components/site/orbit"
 export const APP_URL = "https://app.payago.in"
 
 export const primaryLink =
-  "inline-block rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white transition-opacity hover:opacity-90 px-7 py-3.5 font-display text-[15px] font-semibold    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]"
+  "inline-block rounded-full bg-gradient-to-r from-[#0B766F] to-[#08524D] text-white transition-opacity hover:opacity-90 px-7 py-3.5 font-display text-[15px] font-semibold    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]"
 export const quietLink =
-  "inline-block rounded-full border border-[#0F172A]/15 px-7 py-3.5 font-display text-[15px] font-semibold text-[#0F172A] transition-colors hover:bg-[#EEF1F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]"
+  "inline-block rounded-full border border-[#0F172A]/15 px-7 py-3.5 font-display text-[15px] font-semibold text-[#0F172A] transition-colors hover:bg-[#EEF1F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]"
 
 export function Status({ live, children }: { live: boolean; children: ReactNode }) {
   return (
     <p
       className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[13px] ${
-        live ? "border-[#7C5CFF]/50 text-[#6D4AE8]" : "border-dashed border-[#0F172A]/15 text-[#475569]"
+        live ? "border-[#0E8F86]/50 text-[#0B766F]" : "border-dashed border-[#0F172A]/15 text-[#475569]"
       }`}
     >
-      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${live ? "bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white transition-opacity hover:opacity-90" : "border border-[#0F172A]/15"}`} />
+      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${live ? "bg-gradient-to-r from-[#0B766F] to-[#08524D] text-white transition-opacity hover:opacity-90" : "border border-[#0F172A]/15"}`} />
       {children}
     </p>
   )

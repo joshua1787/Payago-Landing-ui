@@ -95,7 +95,7 @@ export function SplitAnyWay() {
 
       <div role="tablist" aria-label="Ways to split" className="mx-auto mt-12 flex w-fit flex-wrap justify-center gap-1 rounded-full bg-[#F2F2F7] p-1">
         {MODES.map((m) => (
-          <button key={m} role="tab" type="button" aria-selected={mode === m} onClick={() => setMode(m)} className={`rounded-full px-4 py-2 text-[14px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AE8] sm:px-5 ${mode === m ? "bg-white text-black shadow-sm" : "text-[#6E6E73] hover:text-black"}`}>
+          <button key={m} role="tab" type="button" aria-selected={mode === m} onClick={() => setMode(m)} className={`rounded-full px-4 py-2 text-[14px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B766F] sm:px-5 ${mode === m ? "bg-white text-black shadow-sm" : "text-[#6E6E73] hover:text-black"}`}>
             {m}
           </button>
         ))}
@@ -128,7 +128,7 @@ export function SplitAnyWay() {
                               onClick={() => tap(i, p)}
                               aria-pressed={n > 0}
                               aria-label={`${p} had ${n} of ${it.units} ${it.name}`}
-                              className="rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AE8]"
+                              className="rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B766F]"
                               style={n > 0 ? { background: TINT[p], color: "white" } : { background: "#F2F2F7", color: "#3A3A3C" }}
                             >
                               {p}
@@ -183,7 +183,7 @@ export function SplitAnyWay() {
                   <p className="mt-1 font-display text-[22px] font-semibold text-black">Rent {f(total)}</p>
                   <div className="mt-5 flex h-4 overflow-hidden rounded-full">
                     {out.map((v, i) => (
-                      <span key={i} style={{ width: `${(v / total) * 100}%`, background: ["#6D4AE8", "#A58BFF", "#C7B8FF", "#E2DAFF"][i] }} />
+                      <span key={i} style={{ width: `${(v / total) * 100}%`, background: ["#0B766F", "#3FA79F", "#9FD6CF", "#DDF1EE"][i] }} />
                     ))}
                   </div>
                   <ul className="mt-5 grid gap-2 sm:grid-cols-2">

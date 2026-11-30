@@ -25,14 +25,14 @@ const APP_SCREENS = ["The chat", "Settle up", "Spending"]
 const TRIP_CHIPS = ["Weekend in Barcelona with 6 mates", "7 days in Japan for 4 friends", "10 days in Bali for 2 people"]
 
 const pill = {
-  live: "border-[#7C5CFF]/50 text-[#6D4AE8]",
+  live: "border-[#0E8F86]/50 text-[#0B766F]",
   coming: "border-dashed border-[#0F172A]/15 text-[#475569]",
 }
 
 function Status({ live, children }: { live: boolean; children: React.ReactNode }) {
   return (
     <p className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[13px] ${live ? pill.live : pill.coming}`}>
-      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${live ? "bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white transition-opacity hover:opacity-90" : "border border-[#0F172A]/15"}`} />
+      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${live ? "bg-gradient-to-r from-[#0B766F] to-[#08524D] text-white transition-opacity hover:opacity-90" : "border border-[#0F172A]/15"}`} />
       {children}
     </p>
   )
@@ -280,11 +280,11 @@ export function Journey() {
             <Status live={false}>Coming next</Status>
             <h2 className={`${headline} mt-4 text-[clamp(2.6rem,5vw,4.4rem)] leading-[1.02]`}>
               <span className="block">Next: plan every trip.</span>
-              <span className="block w-fit bg-gradient-to-r from-[#1b2150] via-[#5B34C4] to-[#C47C12] bg-clip-text text-transparent">Split it like a bill.</span>
+              <span className="block w-fit bg-gradient-to-r from-[#08524D] via-[#08524D] to-[#C47C12] bg-clip-text text-transparent">Split it like a bill.</span>
             </h2>
             <p className={`${body} lg:max-w-[27rem]`}>Say where you want to go. AI plans the trip, you book it all in one app, and the cost splits across the group the way your bills already do.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="/early-access/" className="rounded-full bg-[#1b2150] px-7 py-3.5 font-display text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
+              <a href="/early-access/" className="rounded-full bg-[#08524D] px-7 py-3.5 font-display text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]">
                 Join the trips waitlist
               </a>
             </div>
@@ -314,25 +314,25 @@ export function Journey() {
                 value={tripDraft}
                 onChange={(event) => setTripDraft(event.target.value)}
                 placeholder="10 days in Bali"
-                className="min-w-0 flex-1 rounded-full border border-[#0F172A]/15 bg-white border border-[#0F172A]/10 px-5 py-3 text-[16px] text-[#0F172A] backdrop-blur placeholder:text-[#64748B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]"
+                className="min-w-0 flex-1 rounded-full border border-[#0F172A]/15 bg-white border border-[#0F172A]/10 px-5 py-3 text-[16px] text-[#0F172A] backdrop-blur placeholder:text-[#64748B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]"
               />
               {canSpeak && (
                 <button
                   type="button"
                   aria-label={listening ? "Listening" : "Say your trip"}
                   onClick={listen}
-                  className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF] ${listening ? "bg-[#FFC94F] text-[#0F172A]" : "bg-white border border-[#0F172A]/10 text-[#0F172A] hover:bg-white/20"}`}
+                  className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86] ${listening ? "bg-[#FFC94F] text-[#0F172A]" : "bg-white border border-[#0F172A]/10 text-[#0F172A] hover:bg-white/20"}`}
                 >
                   <Mic className="h-5 w-5" />
                 </button>
               )}
-              <button type="submit" className="rounded-full bg-[#0F172A] text-white px-5 py-3 font-display text-[14px] font-semibold  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
+              <button type="submit" className="rounded-full bg-[#0F172A] text-white px-5 py-3 font-display text-[14px] font-semibold  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]">
                 Go
               </button>
             </form>
             <div className="mt-2.5 hidden flex-wrap gap-2 sm:flex">
               {TRIP_CHIPS.map((chip) => (
-                <button key={chip} type="button" onClick={() => sendTrip(chip)} className="rounded-full bg-white border border-[#0F172A]/10 px-3 py-1.5 text-[13px] text-[#334155] transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
+                <button key={chip} type="button" onClick={() => sendTrip(chip)} className="rounded-full bg-white border border-[#0F172A]/10 px-3 py-1.5 text-[13px] text-[#334155] transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]">
                   {chip}
                 </button>
               ))}
@@ -359,7 +359,7 @@ export function Journey() {
             )}
             <p className="mt-2 text-[13px] leading-[1.4] text-[#64748B]">
               A preview of what we&apos;re building. Plans and prices here are examples.{" "}
-              <a href="/early-access/" className="font-semibold text-[#6D4AE8] underline-offset-2 hover:underline">
+              <a href="/early-access/" className="font-semibold text-[#0B766F] underline-offset-2 hover:underline">
                 Join the trips waitlist
               </a>
             </p>
@@ -387,7 +387,7 @@ export function Journey() {
             <Status live={false}>Trips: coming</Status>
             <h2 className={`${headline} mt-5 text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[1.01]`}>Then a voice leads the way.</h2>
             <p className={body}>A voice guide walks the whole group through the trip, from the airport to the last dinner.</p>
-            <a href="/early-access/" className="mt-6 inline-block rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] px-7 py-3.5 font-display text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
+            <a href="/early-access/" className="mt-6 inline-block rounded-full bg-gradient-to-r from-[#0B766F] to-[#08524D] px-7 py-3.5 font-display text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]">
               Join the trips waitlist
             </a>
           </div>
@@ -414,15 +414,15 @@ export function Journey() {
                 value={expenseDraft}
                 onChange={(event) => setExpenseDraft(event.target.value)}
                 placeholder="Type an expense"
-                className="min-w-0 flex-1 rounded-full border border-[#0F172A]/15 bg-white border border-[#0F172A]/10 px-5 py-3 text-[16px] text-[#0F172A] backdrop-blur placeholder:text-[#64748B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]"
+                className="min-w-0 flex-1 rounded-full border border-[#0F172A]/15 bg-white border border-[#0F172A]/10 px-5 py-3 text-[16px] text-[#0F172A] backdrop-blur placeholder:text-[#64748B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]"
               />
-              <button type="submit" className="rounded-full bg-[#0F172A] text-white px-5 py-3 font-display text-[14px] font-semibold  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
+              <button type="submit" className="rounded-full bg-[#0F172A] text-white px-5 py-3 font-display text-[14px] font-semibold  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]">
                 Send
               </button>
             </form>
             <div className="mt-3 flex flex-wrap gap-2">
               {money.expenseChips.map((chip) => (
-                <button key={chip} type="button" onClick={() => sendExpense(chip)} className="rounded-full bg-white border border-[#0F172A]/10 px-3 py-1.5 text-[13px] text-[#334155] transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
+                <button key={chip} type="button" onClick={() => sendExpense(chip)} className="rounded-full bg-white border border-[#0F172A]/10 px-3 py-1.5 text-[13px] text-[#334155] transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]">
                   {chip}
                 </button>
               ))}
@@ -446,7 +446,7 @@ export function Journey() {
             <Status live>Split &amp; Wallet: live today</Status>
             <h2 className={`${headline} mt-5 text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[1.01]`}>Your own money, a few seconds a day.</h2>
             <p className={body}>Paste a bank message, say what it was, and close your day. Ask Can I buy this? and get a straight answer. If PayaGo doesn&apos;t know yet, it says so.</p>
-            <p className="mt-6 font-display text-[clamp(2rem,3.4vw,2.75rem)] font-semibold tabular-nums tracking-[-0.03em] text-[#6D4AE8]">
+            <p className="mt-6 font-display text-[clamp(2rem,3.4vw,2.75rem)] font-semibold tabular-nums tracking-[-0.03em] text-[#0B766F]">
               {money.leftToday} <span className="text-[0.55em] font-medium text-[#334155]">left for today</span>
             </p>
           </div>
@@ -465,17 +465,17 @@ export function Journey() {
                     screenTabs.current[i] = el
                   }}
                   data-active={i === 0 ? "true" : "false"}
-                  className="rounded-full border border-[#0F172A]/15 px-3 py-1.5 text-[13px] text-[#475569] data-[active=true]:border-[#7C5CFF] data-[active=true]:text-[#6D4AE8]"
+                  className="rounded-full border border-[#0F172A]/15 px-3 py-1.5 text-[13px] text-[#475569] data-[active=true]:border-[#0E8F86] data-[active=true]:text-[#0B766F]"
                 >
                   {name}
                 </li>
               ))}
             </ul>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a href={APP_URL} className="rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white transition-opacity hover:opacity-90 px-7 py-3.5 font-display text-[15px] font-semibold    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
+              <a href={APP_URL} className="rounded-full bg-gradient-to-r from-[#0B766F] to-[#08524D] text-white transition-opacity hover:opacity-90 px-7 py-3.5 font-display text-[15px] font-semibold    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]">
                 See an example group
               </a>
-              <a href={PLAY_URL} className="font-display text-[15px] font-semibold text-[#0F172A] underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
+              <a href={PLAY_URL} className="font-display text-[15px] font-semibold text-[#0F172A] underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]">
                 Get it on Google Play
               </a>
             </div>
@@ -487,7 +487,7 @@ export function Journey() {
             <Status live={false}>Split &amp; Wallet: cards coming next</Status>
             <h2 className={`${headline} mt-5 text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[1.01]`}>One wallet. A card each.</h2>
             <p className={body}>Add money to a shared wallet, pay with your own PayaGo card, and every payment splits itself. PayaGo Business gives each person on your team an allowance you can see live.</p>
-            <a href="/contact/" className="mt-5 inline-block font-display text-[15px] font-semibold text-[#6D4AE8] underline-offset-4 hover:underline">
+            <a href="/contact/" className="mt-5 inline-block font-display text-[15px] font-semibold text-[#0B766F] underline-offset-4 hover:underline">
               Tell us you&apos;re interested
             </a>
           </div>
@@ -502,13 +502,13 @@ export function Journey() {
               }}
               href={`#chapter-${first}`}
               data-active="false"
-              className="group flex items-center gap-3 text-right text-[#64748B] transition-colors hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF] data-[active=true]:text-[#0F172A]"
+              className="group flex items-center gap-3 text-right text-[#64748B] transition-colors hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86] data-[active=true]:text-[#0F172A]"
             >
               <span>
                 <span className="block font-display text-[15px] font-semibold">{label}</span>
                 <span className="block text-[12px]">{status}</span>
               </span>
-              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#7C5CFF] transition-transform group-data-[active=true]:scale-150" />
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#0E8F86] transition-transform group-data-[active=true]:scale-150" />
             </a>
           ))}
         </nav>

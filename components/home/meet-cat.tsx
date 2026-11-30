@@ -27,7 +27,7 @@ export function MeetCat() {
           </p>
           <div role="radiogroup" aria-label="Choose a cat" className="mt-6 inline-flex rounded-full bg-white p-1 shadow-sm ring-1 ring-black/[0.06]">
             {(Object.keys(CATS) as (keyof typeof CATS)[]).map((c) => (
-              <button key={c} type="button" role="radio" aria-checked={cat === c} onClick={() => setCat(c)} className={`rounded-full px-5 py-2 text-[15px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AE8] ${cat === c ? "bg-black text-white" : "text-black"}`}>
+              <button key={c} type="button" role="radio" aria-checked={cat === c} onClick={() => setCat(c)} className={`rounded-full px-5 py-2 text-[15px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B766F] ${cat === c ? "bg-black text-white" : "text-black"}`}>
                 {c}
               </button>
             ))}

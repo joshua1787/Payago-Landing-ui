@@ -2,19 +2,13 @@ import Link from "next/link"
 
 import { HomeNav } from "@/components/home/home-nav"
 import { ReceiptHero } from "@/components/home/receipt-hero"
-import { ProductShot } from "@/components/home/product-shot"
-import { UseCases } from "@/components/home/use-cases"
+import { WhySwitch } from "@/components/home/why-switch"
+import { Proof } from "@/components/home/proof"
 import { PersonalMoney } from "@/components/home/personal-money"
 import { StickyCta } from "@/components/home/sticky-cta"
 import { AddAnyWay } from "@/components/home/add-any-way"
 import { SplitAnyWay } from "@/components/home/split-any-way"
 import { SettleUp } from "@/components/home/settle-up"
-import { MoneyTools } from "@/components/home/money-tools"
-import { GroupLife } from "@/components/home/group-life"
-import { MeetCat } from "@/components/home/meet-cat"
-import { FamilyMap } from "@/components/home/family-map"
-import { Untangle } from "@/components/home/untangle"
-import { Features } from "@/components/home/features"
 import { HomeFaq } from "@/components/home/home-faq"
 import { APP_STORE_URL, PLAY_URL } from "@/lib/local-money"
 import { SiteFooter } from "@/components/site/site-footer"
@@ -48,18 +42,18 @@ export function HomePage() {
       <HomeNav appUrl={APP_URL} />
       <main className="pg-flush">
         <ReceiptHero />
-        <UseCases />
+        <WhySwitch />
         <AddAnyWay />
         <SplitAnyWay />
-        <Untangle />
         <SettleUp />
-        <ProductShot />
         <PersonalMoney />
-        <MoneyTools />
-        <GroupLife />
-        <MeetCat />
-        <FamilyMap />
-        <Features />
+        <Proof />
+
+        <section className="bg-[#FBFBFD] px-6 pb-4 pt-24 text-center">
+          <h2 className="font-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold tracking-[-0.035em] text-black">There&apos;s plenty more.</h2>
+          <p className="mx-auto mt-4 max-w-[32rem] text-[17px] leading-[1.5] text-[#6E6E73]">Group types, meal polls, the trip kitty, Ask PayaGo, Can I buy this, your money cat, Family Map and more.</p>
+          <Link href="/features/" className="mt-6 inline-block rounded-full border border-black/15 px-6 py-3 font-display text-[16px] font-semibold text-black hover:bg-black/[0.04]">See every feature</Link>
+        </section>
 
         <section className="border-t border-black/[0.06] bg-white px-6 py-28 lg:py-40">
           <div className="mx-auto max-w-6xl">
@@ -72,7 +66,7 @@ export function HomePage() {
                   <h3 className="font-display text-[22px] font-semibold tracking-[-0.02em] text-black">{point.title}</h3>
                   <p className="mt-2 max-w-[30rem] text-[17px] leading-[1.55] text-[#6E6E73]">{point.body}</p>
                   {point.link && (
-                    <Link href={point.link.href} className="mt-3 inline-block text-[16px] font-medium text-[#6D4AE8] hover:underline underline-offset-4">
+                    <Link href={point.link.href} className="mt-3 inline-block text-[16px] font-medium text-[#0B766F] hover:underline underline-offset-4">
                       {point.link.text}
                     </Link>
                   )}
@@ -98,7 +92,7 @@ export function HomePage() {
             </div>
           </div>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <a href={APP_URL} className="rounded-full bg-[#6D4AE8] px-8 py-4 font-display text-[17px] font-semibold text-white transition-colors hover:bg-[#7C5CFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <a href={APP_URL} className="rounded-full bg-[#0B766F] px-8 py-4 font-display text-[17px] font-semibold text-white transition-colors hover:bg-[#0E8F86] focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
               Start free
             </a>
             <a href={APP_STORE_URL} className="rounded-full border border-white/25 px-7 py-4 font-display text-[17px] font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">

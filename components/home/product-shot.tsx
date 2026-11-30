@@ -16,7 +16,7 @@ export function ProductShot() {
         <p className="mx-auto mt-6 max-w-[32rem] text-[clamp(1.1rem,1.8vw,1.35rem)] leading-[1.45] text-[#6E6E73]">
           Real screens from Flat 3B, the example group inside PayaGo. Open it and look around, with no sign-up.
         </p>
-        <a href={APP_URL} className="mt-8 inline-block rounded-full bg-black px-7 py-3.5 font-display text-[17px] font-semibold text-white hover:bg-[#1d1d1f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AE8]">
+        <a href={APP_URL} className="mt-8 inline-block rounded-full bg-black px-7 py-3.5 font-display text-[17px] font-semibold text-white hover:bg-[#1d1d1f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B766F]">
           See an example group
         </a>
       </div>

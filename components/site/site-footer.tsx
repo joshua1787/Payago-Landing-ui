@@ -25,7 +25,7 @@ export function SiteFooter() {
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {LINKS.map((link) => (
             <li key={link.name}>
-              <Link href={link.href} className="hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
+              <Link href={link.href} className="hover:text-[#0F172A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]">
                 {link.name}
               </Link>
             </li>

@@ -32,7 +32,7 @@ export function GroupLife() {
             <p className={p}>Pick what it&apos;s for when you start, and PayaGo sets it up to suit.</p>
             <div className="mt-6 flex flex-wrap gap-2" role="radiogroup" aria-label="Group type">
               {TYPES.map((t) => (
-                <button key={t} type="button" role="radio" aria-checked={type === t} onClick={() => setType(t)} className={`rounded-full px-4 py-2 text-[14px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AE8] ${type === t ? "bg-black text-white" : "bg-[#F2F2F7] text-black hover:bg-[#E5E5EA]"}`}>
+                <button key={t} type="button" role="radio" aria-checked={type === t} onClick={() => setType(t)} className={`rounded-full px-4 py-2 text-[14px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B766F] ${type === t ? "bg-black text-white" : "bg-[#F2F2F7] text-black hover:bg-[#E5E5EA]"}`}>
                   {t}
                 </button>
               ))}
@@ -53,7 +53,7 @@ export function GroupLife() {
             <ul className="mt-5 grid gap-2">
               {options.map((o) => (
                 <li key={o}>
-                  <button type="button" onClick={() => setVote(o)} aria-pressed={vote === o} className={`flex w-full items-center justify-between rounded-[14px] px-4 py-2.5 text-[15px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AE8] ${vote === o ? "bg-[#6D4AE8] text-white" : "bg-[#F2F2F7] text-black"}`}>
+                  <button type="button" onClick={() => setVote(o)} aria-pressed={vote === o} className={`flex w-full items-center justify-between rounded-[14px] px-4 py-2.5 text-[15px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B766F] ${vote === o ? "bg-[#0B766F] text-white" : "bg-[#F2F2F7] text-black"}`}>
                     <span>{o}</span>
                     <span className="tabular-nums">{votes[o]}</span>
                   </button>

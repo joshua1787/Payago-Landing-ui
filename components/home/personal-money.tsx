@@ -51,7 +51,7 @@ export function PersonalMoney() {
                       setPicked(c)
                       captureEvent("home_personal_demo_pick", { category: c })
                     }}
-                    className={`rounded-full px-4 py-2 text-[14px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AE8] ${picked === c ? "bg-[#6D4AE8] text-white" : "bg-[#F2F2F7] text-black hover:bg-[#E5E5EA]"}`}
+                    className={`rounded-full px-4 py-2 text-[14px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B766F] ${picked === c ? "bg-[#0B766F] text-white" : "bg-[#F2F2F7] text-black hover:bg-[#E5E5EA]"}`}
                   >
                     {c}
                   </button>
@@ -70,14 +70,14 @@ export function PersonalMoney() {
           <div role="img" aria-label="Your own month in PayaGo: what's left today, spending by category and recent payments." className="aspect-[780/1600] bg-[#F7F7FA] px-[7%] pt-[6%] text-black">
             <p className="text-[clamp(10px,1.1vw,13px)] text-[#8E8E93]">Your November</p>
             <p className="font-display text-[clamp(22px,2.6vw,32px)] font-semibold tabular-nums tracking-[-0.02em]">{india ? "₹18,460" : "£742.30"}</p>
-            <div className="mt-[5%] rounded-[14px] bg-[#6D4AE8] p-[6%] text-white">
+            <div className="mt-[5%] rounded-[14px] bg-[#0B766F] p-[6%] text-white">
               <p className="text-[clamp(9px,1vw,12px)] opacity-80">Left for today</p>
               <p className="font-display text-[clamp(20px,2.3vw,28px)] font-semibold tabular-nums">{left}</p>
             </div>
             <div className="mt-[6%] grid gap-[6px]">
               {(india
-                ? [["Food", "₹6,240", 70, "#FF9F0A"], ["Rent share", "₹8,750", 100, "#6D4AE8"], ["Travel", "₹1,980", 28, "#0A84FF"], ["Shopping", "₹1,490", 22, "#BF5AF2"]]
-                : [["Food", "£214.60", 64, "#FF9F0A"], ["Rent share", "£450.00", 100, "#6D4AE8"], ["Travel", "£48.20", 20, "#0A84FF"], ["Shopping", "£29.50", 14, "#BF5AF2"]]
+                ? [["Food", "₹6,240", 70, "#FF9F0A"], ["Rent share", "₹8,750", 100, "#0B766F"], ["Travel", "₹1,980", 28, "#0A84FF"], ["Shopping", "₹1,490", 22, "#BF5AF2"]]
+                : [["Food", "£214.60", 64, "#FF9F0A"], ["Rent share", "£450.00", 100, "#0B766F"], ["Travel", "£48.20", 20, "#0A84FF"], ["Shopping", "£29.50", 14, "#BF5AF2"]]
               ).map(([label, amt, w, c]) => (
                 <div key={label as string} className="rounded-[10px] bg-white px-[6%] py-[4%]">
                   <p className="flex justify-between text-[clamp(9px,1vw,12px)]"><span className="font-semibold">{label}</span><span className="tabular-nums">{amt}</span></p>

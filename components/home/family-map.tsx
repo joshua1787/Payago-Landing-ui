@@ -2,6 +2,7 @@
 export function FamilyMap() {
   return (
     <section data-nav="dark" className="bg-black px-6 py-28 text-white lg:py-40">
+      <h1 className="sr-only">Family Map</h1>
       <div className="mx-auto max-w-4xl text-center">
         <h2 className="font-display text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[1] tracking-[-0.04em]">If something happens, your family knows where things are.</h2>
         <p className="mx-auto mt-6 max-w-[36rem] text-[clamp(1.05rem,1.7vw,1.3rem)] leading-[1.5] text-[#A1A1A6]">

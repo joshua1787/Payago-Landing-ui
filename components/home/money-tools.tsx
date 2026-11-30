@@ -37,12 +37,13 @@ export function MoneyTools() {
             <p className={p}>Ask in plain words. AI works out what you mean, and PayaGo adds up the real numbers, so the answer is exact.</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {QA.map(([question], i) => (
-                <button key={i} type="button" onClick={() => setQ(i)} aria-pressed={q === i} className={`rounded-full px-4 py-2 text-left text-[14px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AE8] ${q === i ? "bg-black text-white" : "bg-[#F2F2F7] text-black hover:bg-[#E5E5EA]"}`}>
+                <button key={i} type="button" onClick={() => setQ(i)} aria-pressed={q === i} className={`rounded-full px-4 py-2 text-left text-[14px] font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B766F] ${q === i ? "bg-black text-white" : "bg-[#F2F2F7] text-black hover:bg-[#E5E5EA]"}`}>
                   {question}
                 </button>
               ))}
             </div>
-            <p aria-live="polite" className="mt-5 rounded-[18px] rounded-tl-[6px] bg-[#F0EBFF] px-5 py-4 text-[17px] leading-[1.45] text-black">{QA[q][1]}</p>
+            <p aria-live="polite" className="mt-5 rounded-[18px] rounded-tl-[6px] bg-[#E8F5F3] px-5 py-4 text-[17px] leading-[1.45] text-black">{QA[q][1]}</p>
+            <p className="mt-2 text-[12px] text-[#8E8E93]">Example answers. Yours come from your own groups.</p>
           </div>
 
           {/* Can I buy this */}
@@ -54,7 +55,7 @@ export function MoneyTools() {
               <div className="mt-3 flex gap-2">
                 <button type="button" onClick={() => setBuy(true)} className="rounded-full bg-black px-4 py-2 text-[14px] font-semibold text-white">Ask</button>
               </div>
-              {buy && <p aria-live="polite" className="mt-3 text-[15px] leading-[1.45] text-[#14804A]">Yes, but it leaves {india ? "₹1,240" : "£31"} for the rest of the month after rent and bills.</p>}
+              {buy && <p aria-live="polite" className="mt-3 text-[15px] leading-[1.45] text-[#14804A]"><span className="block text-[12px] text-[#8E8E93]">Example</span>Yes, but it leaves {india ? "₹1,240" : "£31"} for the rest of the month after rent and bills.</p>}
             </div>
           </div>
 

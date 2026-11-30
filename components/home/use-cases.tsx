@@ -53,7 +53,7 @@ export function UseCases() {
                   <p className={row}><span>{india ? "Rahul owes you" : "Leo owes you"}</span><span className="font-semibold tabular-nums text-[#14804A]">{f(india ? 4200 : 310)}</span></p>
                   <p className={row}><span>{india ? "You owe Arun" : "You owe Tom"}</span><span className="font-semibold tabular-nums text-[#D93B3B]">{f(india ? 1200 : 40)}</span></p>
                 </div>
-                <p className="mt-3 rounded-full bg-[#F0EBFF] px-3 py-1.5 text-center text-[13px] font-semibold text-[#5B34C4]">Ask for me sends the reminders</p>
+                <p className="mt-3 rounded-full bg-[#E8F5F3] px-3 py-1.5 text-center text-[13px] font-semibold text-[#08524D]">Ask for me sends the reminders</p>
               </div>
             </div>
           </article>

@@ -9,10 +9,8 @@ import { Menu, X } from "lucide-react"
 import { captureEvent } from "@/lib/analytics"
 
 const LINKS: { name: string; href: string }[] = [
-  { name: "Add", href: "/#try" },
-  { name: "Split", href: "/#split-ways" },
-  { name: "Your money", href: "/#personal" },
-  { name: "The cat", href: "/#cat" },
+  { name: "How it works", href: "/#try" },
+  { name: "Features", href: "/features/" },
   { name: "Pricing", href: "/pricing/" },
   { name: "FAQ", href: "/#faq" },
   { name: "Blog", href: "/blog/" },
@@ -56,13 +54,13 @@ export function HomeNav({ appUrl }: { appUrl: string }) {
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
-        <a href="/" aria-label="PayaGo home" className="rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
+        <a href="/" aria-label="PayaGo home" className="rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]">
           <PayagoWordmark className={`text-[1.5rem] ${clear || dark ? "text-white [&_*]:!text-white" : "text-[#0F172A]"}`} />
         </a>
 
         <div className="hidden items-center gap-8 lg:flex">
           {LINKS.map((link) => (
-            <a key={link.name} href={link.href} className={`text-[15px] transition-colors ${clear ? "text-white [text-shadow:0_1px_12px_rgba(10,16,40,0.55)] hover:text-white/75" : dark ? "text-[#D2D2D7] hover:text-white" : "text-[#475569] hover:text-[#0F172A]"} focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]`}>
+            <a key={link.name} href={link.href} className={`text-[15px] transition-colors ${clear ? "text-white [text-shadow:0_1px_12px_rgba(10,16,40,0.55)] hover:text-white/75" : dark ? "text-[#D2D2D7] hover:text-white" : "text-[#475569] hover:text-[#0F172A]"} focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]`}>
               {link.name}
             </a>
           ))}
@@ -71,14 +69,14 @@ export function HomeNav({ appUrl }: { appUrl: string }) {
         <a
           href={appUrl}
           onClick={() => captureEvent("navbar_desktop_cta_click")}
-          className={`hidden rounded-full px-5 py-2.5 font-display text-[14px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF] lg:inline-block ${dark ? "bg-white text-black" : "bg-[#0F172A] text-white"}`}
+          className={`hidden rounded-full px-5 py-2.5 font-display text-[14px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86] lg:inline-block ${dark ? "bg-white text-black" : "bg-[#0B766F] text-white hover:bg-[#08524D]"}`}
         >
-          Open PayaGo
+          Start free
         </a>
 
         <button
           type="button"
-          className={`rounded-lg p-2 lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF] ${clear || dark ? "text-white" : "text-[#0F172A]"}`}
+          className={`rounded-lg p-2 lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86] ${clear || dark ? "text-white" : "text-[#0F172A]"}`}
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-controls="mobile-navigation"
           aria-expanded={open}
@@ -95,8 +93,8 @@ export function HomeNav({ appUrl }: { appUrl: string }) {
               {link.name}
             </a>
           ))}
-          <a href={appUrl} className="mt-3 rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white transition-opacity hover:opacity-90 py-3.5 text-center font-display text-[15px] font-semibold ">
-            Open PayaGo
+          <a href={appUrl} className="mt-3 rounded-full bg-gradient-to-r from-[#0B766F] to-[#08524D] text-white transition-opacity hover:opacity-90 py-3.5 text-center font-display text-[15px] font-semibold ">
+            Start free
           </a>
         </div>
       )}

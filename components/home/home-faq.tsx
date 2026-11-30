@@ -37,7 +37,7 @@ export function HomeFaq() {
             <details key={q} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[20px] font-semibold tracking-[-0.015em] text-black [&::-webkit-details-marker]:hidden">
                 {q}
-                <span aria-hidden="true" className="text-[26px] font-light text-[#6D4AE8] transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="text-[26px] font-light text-[#0B766F] transition-transform group-open:rotate-45">+</span>
               </summary>
               <p className="mt-3 max-w-[40rem] text-[17px] leading-[1.6] text-[#6E6E73]">{a}</p>
             </details>

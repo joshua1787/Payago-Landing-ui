@@ -50,7 +50,7 @@ export function TypeDemo() {
             <p className="mt-1 text-[13px] text-[#475569]">You paid</p>
             <p className="mt-3 rounded-2xl bg-[#F4F6FB] px-3.5 py-2.5 text-[14px] leading-snug text-[#334155]">
               {names} {others.length === 1 ? "owes" : "each owe"} you{" "}
-              <span className="font-semibold text-[#6D4AE8] tabular-nums">
+              <span className="font-semibold text-[#0B766F] tabular-nums">
                 {formatDemoMoney(share, expense.symbol)}
               </span>
             </p>
@@ -78,11 +78,11 @@ export function TypeDemo() {
           onChange={(event) => setDraft(event.target.value)}
           placeholder="Type an expense"
           autoComplete="off"
-          className="min-w-0 flex-1 rounded-full bg-[#0D3532] px-5 py-3 text-[15px] text-[#0F172A] placeholder:text-[#64748B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]"
+          className="min-w-0 flex-1 rounded-full bg-[#0D3532] px-5 py-3 text-[15px] text-[#0F172A] placeholder:text-[#64748B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]"
         />
         <button
           type="submit"
-          className="rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white transition-opacity hover:opacity-90 px-5 py-3 font-display text-[14px] font-semibold    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]"
+          className="rounded-full bg-gradient-to-r from-[#0B766F] to-[#08524D] text-white transition-opacity hover:opacity-90 px-5 py-3 font-display text-[14px] font-semibold    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86]"
         >
           Send
         </button>
@@ -95,7 +95,7 @@ export function TypeDemo() {
             type="button"
             onClick={() => send(example)}
             aria-pressed={message === example}
-            className={`rounded-full px-3 py-1.5 text-[13px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF] ${
+            className={`rounded-full px-3 py-1.5 text-[13px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86] ${
               message === example
                 ? "bg-[#0F172A] text-white "
                 : "bg-white border border-[#0F172A]/10 text-[#475569] hover:bg-white/15"
@@ -116,8 +116,8 @@ export function TypeDemo() {
             aria-label={`${count} people`}
             aria-pressed={group === count}
             onClick={() => setGroup(count)}
-            className={`h-8 w-8 rounded-full font-display text-[13px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF] ${
-              group === count ? "bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white transition-opacity hover:opacity-90 " : "bg-white border border-[#0F172A]/10 text-[#475569] hover:bg-white/15"
+            className={`h-8 w-8 rounded-full font-display text-[13px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E8F86] ${
+              group === count ? "bg-gradient-to-r from-[#0B766F] to-[#08524D] text-white transition-opacity hover:opacity-90 " : "bg-white border border-[#0F172A]/10 text-[#475569] hover:bg-white/15"
             }`}
           >
             {count}

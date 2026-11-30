@@ -19,7 +19,7 @@ export function Features() {
         <ul className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {BASICS.map(({ icon: Icon, title, body }) => (
             <li key={title}>
-              <Icon aria-hidden="true" className="h-6 w-6 text-[#6D4AE8]" />
+              <Icon aria-hidden="true" className="h-6 w-6 text-[#0B766F]" />
               <p className="mt-4 font-display text-[19px] font-semibold text-black">{title}</p>
               <p className="mt-1.5 text-[15px] leading-[1.5] text-[#6E6E73]">{body}</p>
             </li>

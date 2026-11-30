@@ -1,60 +1,52 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
+import { HomeNav } from "@/components/home/home-nav"
+import { UseCases } from "@/components/home/use-cases"
+import { GroupLife } from "@/components/home/group-life"
+import { TripKitty } from "@/components/home/trip-kitty"
+import { MoneyTools } from "@/components/home/money-tools"
+import { MeetCat } from "@/components/home/meet-cat"
+import { ProductShot } from "@/components/home/product-shot"
+import { Features } from "@/components/home/features"
 import { SiteFooter } from "@/components/site/site-footer"
-import { SiteNav } from "@/components/site/site-nav"
-import { APP_URL, Closing, ItemGrid, PageHero, Section, primaryLink, quietLink } from "@/components/site/page-parts"
+import { StoreButtons } from "@/components/site/store-buttons"
 
-const title = "Features: PayaGo"
-const description = "Split & Wallet and end-to-end trips: what each one does in PayaGo, and what's live today."
+const title = "Features: everything PayaGo does | PayaGo"
+const description =
+  "Every PayaGo feature: group types, item-by-item splits, Swiggy and Zomato order reading, the talking cat, UPI settle up, the trip kitty, Close your day, Ask PayaGo, Can I buy this, Family Map and more."
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "https://payago.in/features" },
   openGraph: { title, description, url: "https://payago.in/features", type: "website", images: ["https://payago.in/og/home.jpg"] },
-  twitter: { card: "summary_large_image", title, description, images: ["https://payago.in/og/home.jpg"] },
 }
 
-const MONEY = [
-  { title: "A group chat that keeps the accounts", body: "Send a message with an amount and it becomes a card everyone can see. AI reads the messages plain rules can't, like \"60 for Sam\"." },
-  { title: "Split your way", body: "Equally, by shares or in exact amounts, or scan the receipt instead of typing it out." },
-  { title: "Settle up", body: "See who owes whom with the fewest payments. Pay the way you normally do, and mark who has paid." },
-  { title: "Ask for me", body: "When someone is slow to pay, the reminder comes from PayaGo, not from you." },
-  { title: "Close your day", body: "Paste a message from your bank and PayaGo reads the payment. Say what it was in a tap. It only counts once you've said so." },
-  { title: "Can I buy this?", body: "A straight answer based on your budget and your bills. If it doesn't know enough yet, it says so." },
-  { title: "One wallet, a card each", body: "Coming next. Friends add money to a shared wallet and each pays with their own PayaGo card, and every payment splits itself.", coming: true },
-  { title: "PayaGo Business", body: "Coming next. Give each person on your team an allowance on their own card, and see every payment as it happens.", coming: true },
-]
-
-const TRIPS = [
-  { title: "Say the trip", body: "Tell PayaGo where, your budget and who's going, by typing or out loud." },
-  { title: "Three plans to choose from", body: "AI plans it three ways: basic, standard and premium." },
-  { title: "Change anything", body: "Edit the plan together until it suits the whole group." },
-  { title: "Book in one place", body: "Flights, hotels, trains, airport transfers, cabs, car hire, eSIM and things to do, booked in the app instead of a dozen tabs." },
-  { title: "Split as you go", body: "The cost divides across the group, the same way your everyday bills do." },
-  { title: "Pay from the wallet", body: "Use your shared wallet and cards for the trip, once they're open." },
-  { title: "A voice guide", body: "A guide that leads the group through the whole trip." },
-  { title: "Keep the memories", body: "Everything about the trip, and what it cost, stays in one place afterwards." },
-]
-
-export default function FeaturesPage() {
+export default function Page() {
   return (
-    <main className="min-h-screen">
-      <SiteNav />
-      <PageHero title="Your trips. Your money.">
-        <p>Two things, one app. Here&apos;s what each one does, and what&apos;s live today.</p>
-      </PageHero>
-      <Section title="End-to-end trips." status={{ live: false, text: "Coming" }} intro="None of this is open yet. We'll say clearly when it is.">
-        <ItemGrid items={TRIPS} coming cols={2} />
-      </Section>
-      <Section title="Split &amp; Wallet." status={{ live: true, text: "Live today, cards coming next" }}>
-        <ItemGrid items={MONEY} cols={2} />
-      </Section>
-      <Closing title="Start with your next shared bill.">
-        <a href={APP_URL} className={primaryLink}>Open PayaGo</a>
-        <a href="/early-access/" className={quietLink}>Join the trips waitlist</a>
-      </Closing>
+    <div className="min-h-screen bg-[#FBFBFD]">
+      <HomeNav appUrl="https://app.payago.in" />
+      <main className="pg-flush">
+        <section className="px-6 pb-8 pt-[140px] text-center">
+          <h1 className="mx-auto max-w-4xl font-display text-[clamp(2.8rem,7vw,6rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-black">Everything PayaGo does.</h1>
+          <p className="mx-auto mt-6 max-w-[34rem] text-[clamp(1.1rem,1.8vw,1.35rem)] leading-[1.45] text-[#6E6E73]">Every feature that&apos;s live today, for groups and for you. All free.</p>
+          <div className="flex justify-center"><StoreButtons start="Start free" /></div>
+        </section>
+        <UseCases />
+        <GroupLife />
+        <TripKitty />
+        <MoneyTools />
+        <ProductShot />
+        <MeetCat />
+        <section data-nav="dark" className="bg-black px-6 py-20 text-center text-white">
+          <h2 className="font-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold tracking-[-0.035em]">Family Map</h2>
+          <p className="mx-auto mt-4 max-w-[32rem] text-[17px] leading-[1.5] text-[#A1A1A6]">If something happens, the one person you name can find where your money is, after a waiting period you choose.</p>
+          <Link href="/family-map/" className="mt-6 inline-block rounded-full border border-white/25 px-6 py-3 font-display text-[16px] font-semibold hover:bg-white/10">How Family Map works</Link>
+        </section>
+        <Features />
+      </main>
       <SiteFooter />
-    </main>
+    </div>
   )
 }

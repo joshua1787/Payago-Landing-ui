@@ -38,7 +38,7 @@ export function AddAnyWay() {
     }
     const share = formatDemoMoney(expense.amount / 4, expense.symbol)
     setCards((list) => [{ label: expense.label, amount: formatDemoMoney(expense.amount, expense.symbol), share }, ...list].slice(0, 3))
-    setNote(`Sam, Priya and Tom each owe you ${share}.`)
+    setNote(`Asha, Ravi and Meena each owe you ${share}.`)
   }
 
   const shown = cards.length ? cards : money.orbitCards.slice(0, 2).map((c) => ({ label: c.label, amount: c.amount, share: c.detail.replace(" each", "") }))
@@ -75,7 +75,7 @@ export function AddAnyWay() {
       {tab === "type" && (
         <div role="tabpanel" className={panel}>
           <form
-            className="flex gap-2 rounded-full bg-[#1C1C1E] p-1.5 ring-1 ring-white/10 focus-within:ring-[#8B6CFF]"
+            className="flex gap-2 rounded-full bg-[#1C1C1E] p-1.5 ring-1 ring-white/10 focus-within:ring-[#19E4CC]"
             onSubmit={(event) => {
               event.preventDefault()
               send(draft)
@@ -83,7 +83,7 @@ export function AddAnyWay() {
           >
             <label htmlFor="expense-input" className="sr-only">Type an expense</label>
             <input id="expense-input" autoComplete="off" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Type an expense" className="min-w-0 flex-1 bg-transparent px-5 text-[17px] text-white placeholder:text-[#6E6E73] focus:outline-none" />
-            <button type="submit" className="rounded-full bg-[#6D4AE8] px-6 py-3 font-display text-[16px] font-semibold text-white hover:bg-[#7C5CFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Send</button>
+            <button type="submit" className="rounded-full bg-[#0B766F] px-6 py-3 font-display text-[16px] font-semibold text-white hover:bg-[#0E8F86] focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Send</button>
           </form>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             {money.expenseChips.map((chip) => (
@@ -98,7 +98,7 @@ export function AddAnyWay() {
               <li key={`${card.label}-${i}`} className="flex items-center justify-between rounded-[22px] bg-[#1C1C1E] px-6 py-5 ring-1 ring-white/[0.06]">
                 <div className="text-left">
                   <p className="font-display text-[18px] font-semibold">{card.label}</p>
-                  <p className="mt-1 text-[14px] text-[#A1A1A6]">{card.share} each for Sam, Priya, Tom and you</p>
+                  <p className="mt-1 text-[14px] text-[#A1A1A6]">{card.share} each for Asha, Ravi, Meena and you</p>
                 </div>
                 <p className="font-display text-[20px] font-semibold tabular-nums">{card.amount}</p>
               </li>
