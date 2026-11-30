@@ -716,3 +716,11 @@
   outline: 2px solid #7C5CFF;
   outline-offset: 2px;
 }
+
+/* Home: one opening moment. Words rise first, then the product. */
+@media (prefers-reduced-motion: no-preference) {
+  .pg-rise { animation: pg-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .pg-rise-slow { animation: pg-rise-slow 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@keyframes pg-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes pg-rise-slow { from { opacity: 0; transform: translateY(80px) scale(0.97); } to { opacity: 1; transform: none; } }

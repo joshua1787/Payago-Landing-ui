@@ -31,68 +31,64 @@ export function TryIt() {
   }
 
   return (
-    <section id="try" className="bg-[#FAFAF8] px-6 py-20 lg:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
-        <div>
-          <h2 className="font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#0F172A]">
-            Type it the way you&apos;d say it.
-          </h2>
-          <p className="mt-5 max-w-[32rem] text-[18px] leading-[1.6] text-[#475569]">
-            No forms. Send a message with an amount in the group chat and it becomes a bill everyone can see. Try it here, nothing is saved.
-          </p>
-          <form
-            className="mt-7 flex max-w-[30rem] gap-2"
-            onSubmit={(event) => {
-              event.preventDefault()
-              send(draft)
-            }}
-          >
-            <label htmlFor="expense-input" className="sr-only">
-              Type an expense
-            </label>
-            <input
-              id="expense-input"
-              autoComplete="off"
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              placeholder="Type an expense"
-              className="min-w-0 flex-1 rounded-full border border-[#0F172A]/15 bg-white px-5 py-3 text-[16px] text-[#0F172A] placeholder:text-[#64748B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]"
-            />
-            <button type="submit" className="rounded-full bg-[#0F172A] px-6 py-3 font-display text-[15px] font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
-              Send
-            </button>
-          </form>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {money.expenseChips.map((chip) => (
-              <button
-                key={chip}
-                type="button"
-                onClick={() => send(chip)}
-                className="rounded-full border border-[#0F172A]/10 bg-white px-3 py-1.5 text-[13px] text-[#334155] transition-colors hover:bg-[#F4F6FB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]"
-              >
-                {chip}
-              </button>
-            ))}
-          </div>
-          <p aria-live="polite" data-testid="expense-note" className="mt-3 min-h-[1.6em] text-[14px] text-[#475569]">
-            {note}
-          </p>
-        </div>
+    <section id="try" data-nav="dark" className="bg-black px-6 py-28 text-white lg:py-40">
+      <div className="mx-auto max-w-5xl text-center">
+        <h2 className="font-display text-[clamp(2.6rem,6.5vw,5.5rem)] font-semibold leading-[1] tracking-[-0.04em]">Type it like a message.</h2>
+        <p className="mx-auto mt-6 max-w-[34rem] text-[clamp(1.1rem,1.8vw,1.35rem)] leading-[1.45] text-[#A1A1A6]">
+          No forms. Send an amount in the group chat and it becomes a bill everyone can see. Try it here. Nothing is saved.
+        </p>
+      </div>
 
-        <div className="rounded-[28px] border border-[#E6E8EF] bg-[linear-gradient(160deg,#F4F1FF,#FFF3E2)] p-5 sm:p-7">
-          <p className="text-[13px] font-medium text-[#64748B]">Trip group · 4 people</p>
-          <ul className="mt-4 grid gap-3">
-            {(cards.length ? cards : money.orbitCards.map((c) => ({ label: c.label, amount: c.amount, share: c.detail.replace(" each", "") }))).map((card, i) => (
-              <li key={`${card.label}-${i}`} className="flex items-center justify-between rounded-2xl border border-[#E6E8EF] bg-white px-5 py-4 shadow-[0_10px_30px_-20px_rgba(27,33,80,0.4)]">
-                <div>
-                  <p className="font-display text-[17px] font-semibold text-[#0F172A]">{card.label}</p>
-                  <p className="mt-0.5 text-[13px] text-[#64748B]">{card.share} each · Sam, Priya, Tom and you</p>
-                </div>
-                <p className="font-display text-[18px] font-semibold tabular-nums text-[#0F172A]">{card.amount}</p>
-              </li>
-            ))}
-          </ul>
+      <div className="mx-auto mt-14 max-w-xl">
+        <form
+          className="flex gap-2 rounded-full bg-[#1C1C1E] p-1.5 ring-1 ring-white/10 focus-within:ring-[#8B6CFF]"
+          onSubmit={(event) => {
+            event.preventDefault()
+            send(draft)
+          }}
+        >
+          <label htmlFor="expense-input" className="sr-only">
+            Type an expense
+          </label>
+          <input
+            id="expense-input"
+            autoComplete="off"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            placeholder="Type an expense"
+            className="min-w-0 flex-1 bg-transparent px-5 text-[17px] text-white placeholder:text-[#6E6E73] focus:outline-none"
+          />
+          <button type="submit" className="rounded-full bg-[#6D4AE8] px-6 py-3 font-display text-[16px] font-semibold text-white hover:bg-[#7C5CFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            Send
+          </button>
+        </form>
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          {money.expenseChips.map((chip) => (
+            <button
+              key={chip}
+              type="button"
+              onClick={() => send(chip)}
+              className="rounded-full bg-white/[0.08] px-4 py-2 text-[14px] text-[#D2D2D7] transition-colors hover:bg-white/[0.14] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              {chip}
+            </button>
+          ))}
         </div>
+        <p aria-live="polite" data-testid="expense-note" className="mt-4 min-h-[1.6em] text-center text-[15px] text-[#A1A1A6]">
+          {note}
+        </p>
+
+        <ul className="mt-8 grid gap-3">
+          {(cards.length ? cards : money.orbitCards.map((c) => ({ label: c.label, amount: c.amount, share: c.detail.replace(" each", "") }))).map((card, i) => (
+            <li key={`${card.label}-${i}`} className="flex items-center justify-between rounded-[22px] bg-[#1C1C1E] px-6 py-5 ring-1 ring-white/[0.06]">
+              <div className="text-left">
+                <p className="font-display text-[18px] font-semibold">{card.label}</p>
+                <p className="mt-1 text-[14px] text-[#A1A1A6]">{card.share} each for Sam, Priya, Tom and you</p>
+              </div>
+              <p className="font-display text-[20px] font-semibold tabular-nums">{card.amount}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

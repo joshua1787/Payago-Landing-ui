@@ -9,7 +9,7 @@ import { Menu, X } from "lucide-react"
 import { captureEvent } from "@/lib/analytics"
 
 const LINKS: { name: string; href: string }[] = [
-  { name: "How it works", href: "/#how" },
+  { name: "How it works", href: "/#try" },
   { name: "Features", href: "/#features" },
   { name: "Pricing", href: "/pricing/" },
   { name: "FAQ", href: "/#faq" },
@@ -21,12 +21,20 @@ export function HomeNav({ appUrl }: { appUrl: string }) {
   const [open, setOpen] = useState(false)
   const onHome = usePathname() === "/"
   const [overFilm, setOverFilm] = useState(onHome)
+  const [overDark, setOverDark] = useState(false)
 
   // Over the film the bar is see-through, so the sky runs to the top of the screen.
   useEffect(() => {
     const onScroll = () => {
       const film = document.querySelector<HTMLElement>("[data-testid=film]")
       setOverFilm(Boolean(film) && window.scrollY < film!.offsetHeight - 72)
+      // Over a black section the bar turns dark glass, like the section under it.
+      setOverDark(
+        Array.from(document.querySelectorAll<HTMLElement>("[data-nav=dark]")).some((el) => {
+          const r = el.getBoundingClientRect()
+          return r.top <= 36 && r.bottom >= 36
+        }),
+      )
     }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
@@ -38,21 +46,22 @@ export function HomeNav({ appUrl }: { appUrl: string }) {
   }, [])
 
   const clear = overFilm && !open
+  const dark = overDark && !open && !clear
 
   return (
     <nav
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        clear ? "bg-gradient-to-b from-[#0F172A]/45 to-transparent" : open ? "bg-white" : "bg-white/95"
+        clear ? "bg-gradient-to-b from-[#0F172A]/45 to-transparent" : open ? "bg-white" : dark ? "bg-black/70 backdrop-blur-xl" : "bg-white/80 backdrop-blur-xl"
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
         <a href="/" aria-label="PayaGo home" className="rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
-          <PayagoWordmark className={`text-[1.5rem] ${clear ? "text-white [&_*]:!text-white" : "text-[#0F172A]"}`} />
+          <PayagoWordmark className={`text-[1.5rem] ${clear || dark ? "text-white [&_*]:!text-white" : "text-[#0F172A]"}`} />
         </a>
 
         <div className="hidden items-center gap-8 lg:flex">
           {LINKS.map((link) => (
-            <a key={link.name} href={link.href} className={`text-[15px] transition-colors ${clear ? "text-white [text-shadow:0_1px_12px_rgba(10,16,40,0.55)] hover:text-white/75" : "text-[#475569] hover:text-[#0F172A]"} focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]`}>
+            <a key={link.name} href={link.href} className={`text-[15px] transition-colors ${clear ? "text-white [text-shadow:0_1px_12px_rgba(10,16,40,0.55)] hover:text-white/75" : dark ? "text-[#D2D2D7] hover:text-white" : "text-[#475569] hover:text-[#0F172A]"} focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]`}>
               {link.name}
             </a>
           ))}
@@ -61,14 +70,14 @@ export function HomeNav({ appUrl }: { appUrl: string }) {
         <a
           href={appUrl}
           onClick={() => captureEvent("navbar_desktop_cta_click")}
-          className="hidden rounded-full bg-[#0F172A] text-white px-5 py-2.5 font-display text-[14px] font-semibold    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF] lg:inline-block"
+          className={`hidden rounded-full px-5 py-2.5 font-display text-[14px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF] lg:inline-block ${dark ? "bg-white text-black" : "bg-[#0F172A] text-white"}`}
         >
           Open PayaGo
         </a>
 
         <button
           type="button"
-          className={`rounded-lg p-2 lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF] ${clear ? "text-white" : "text-[#0F172A]"}`}
+          className={`rounded-lg p-2 lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF] ${clear || dark ? "text-white" : "text-[#0F172A]"}`}
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-controls="mobile-navigation"
           aria-expanded={open}

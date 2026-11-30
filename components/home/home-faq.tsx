@@ -27,19 +27,19 @@ const QUESTIONS = [
 
 export function HomeFaq() {
   return (
-    <section id="faq" className="bg-[#F4F6FB] px-6 py-20 lg:py-28">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-        <h2 className="font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#0F172A]">
+    <section id="faq" className="bg-[#F5F5F7] px-6 py-28 lg:py-40">
+      <div className="mx-auto max-w-3xl">
+        <h2 className="text-center font-display text-[clamp(2.4rem,5.5vw,4.5rem)] font-semibold leading-[1] tracking-[-0.04em] text-black">
           Questions people ask first.
         </h2>
-        <div className="divide-y divide-[#0F172A]/10 border-y border-[#0F172A]/10">
+        <div className="mt-14 divide-y divide-black/10 border-y border-black/10">
           {QUESTIONS.map(({ q, a }) => (
             <details key={q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[19px] font-semibold tracking-[-0.01em] text-[#0F172A] [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[20px] font-semibold tracking-[-0.015em] text-black [&::-webkit-details-marker]:hidden">
                 {q}
-                <span aria-hidden="true" className="text-[22px] text-[#6D4AE8] transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="text-[26px] font-light text-[#6D4AE8] transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 max-w-[40rem] text-[16px] leading-[1.6] text-[#475569]">{a}</p>
+              <p className="mt-3 max-w-[40rem] text-[17px] leading-[1.6] text-[#6E6E73]">{a}</p>
             </details>
           ))}
         </div>

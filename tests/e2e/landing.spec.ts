@@ -141,7 +141,7 @@ test("cookie banner can be dismissed and persists declined consent", async ({ pa
 test("the home page says what is live and sends people to the app", async ({ page }) => {
   await page.goto("/")
 
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Split trip and flat bills")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Shared bills, sorted")
   await expect(page.getByRole("link", { name: "Open PayaGo" }).first()).toHaveAttribute("href", "https://app.payago.in")
 })
 
@@ -204,7 +204,7 @@ test("the delete account page says how, and what is kept", async ({ page }) => {
 
 test("the home page is only about splitting, with no trips story", async ({ page }) => {
   await page.goto("/")
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Split trip and flat bills")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Shared bills, sorted")
   await expect(page.getByTestId("journey")).toHaveCount(0)
   await expect(page.getByText(/waitlist/i)).toHaveCount(0)
   await expect(page.getByRole("navigation").first().getByRole("link", { name: "Trips" })).toHaveCount(0)
