@@ -11,7 +11,7 @@ export function WhySwitch() {
   const india = money.symbol === "₹"
   const items = [
     { icon: Unlimited, title: "No daily limit", body: "Add every bill. Every core feature is free." },
-    { icon: ShoppingBag, title: india ? "Paste a Swiggy order" : "Paste a Deliveroo order", body: "It reads every item and shares the delivery fairly." },
+    { icon: ShoppingBag, title: `Paste a ${money.food} order`, body: "It reads every item and shares the delivery fairly." },
     { icon: Mic, title: india ? "Say it in Hinglish" : "Just say it", body: "Tell the cat what you paid. It does the rest." },
     { icon: Zap, title: india ? "Settle by UPI" : "Fewest payments", body: india ? "GPay, PhonePe or Paytm opens with the amount ready." : "Everyone's debts untangled into as few payments as possible." },
   ]

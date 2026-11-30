@@ -15,10 +15,10 @@ export function PersonalMoney() {
   const [picked, setPicked] = useState<string | null>(null)
   const sms = india
     ? "Rs.450.00 debited from A/c XX4821 on 30-Nov to SWIGGY. UPI Ref 4473. Not you? Call 1800..."
-    : "You paid £12.40 to PRET A MANGER with card ending 4821 on 30 Nov."
-  const amount = india ? "₹450" : "£12.40"
-  const place = india ? "Swiggy" : "Pret A Manger"
-  const left = india ? (picked ? "₹190" : "₹640") : picked ? "£11.60" : "£24"
+    : `You paid ${money.symbol}12.40 to ${money.cafe.toUpperCase()} with card ending 4821 on 30 Nov.`
+  const amount = india ? "₹450" : `${money.symbol}12.40`
+  const place = money.cafe
+  const left = india ? (picked ? "₹190" : "₹640") : picked ? `${money.symbol}11.60` : `${money.symbol}24`
 
   return (
     <section id="personal" data-nav="dark" className="overflow-hidden bg-black px-6 py-28 text-white lg:py-40">
@@ -69,7 +69,7 @@ export function PersonalMoney() {
         <IPhone className="mx-auto w-[74%] max-w-[20rem] lg:w-full">
           <div role="img" aria-label="Your own month in PayaGo: what's left today, spending by category and recent payments." className="aspect-[780/1600] bg-[#F7F7FA] px-[7%] pt-[6%] text-black">
             <p className="text-[clamp(10px,1.1vw,13px)] text-[#8E8E93]">Your November</p>
-            <p className="font-display text-[clamp(22px,2.6vw,32px)] font-semibold tabular-nums tracking-[-0.02em]">{india ? "₹18,460" : "£742.30"}</p>
+            <p className="font-display text-[clamp(22px,2.6vw,32px)] font-semibold tabular-nums tracking-[-0.02em]">{india ? "₹18,460" : `${money.symbol}742.30`}</p>
             <div className="mt-[5%] rounded-[14px] bg-[#0B766F] p-[6%] text-white">
               <p className="text-[clamp(9px,1vw,12px)] opacity-80">Left for today</p>
               <p className="font-display text-[clamp(20px,2.3vw,28px)] font-semibold tabular-nums">{left}</p>
@@ -77,7 +77,7 @@ export function PersonalMoney() {
             <div className="mt-[6%] grid gap-[6px]">
               {(india
                 ? [["Food", "₹6,240", 70, "#FF9F0A"], ["Rent share", "₹8,750", 100, "#0B766F"], ["Travel", "₹1,980", 28, "#0A84FF"], ["Shopping", "₹1,490", 22, "#BF5AF2"]]
-                : [["Food", "£214.60", 64, "#FF9F0A"], ["Rent share", "£450.00", 100, "#0B766F"], ["Travel", "£48.20", 20, "#0A84FF"], ["Shopping", "£29.50", 14, "#BF5AF2"]]
+                : [["Food", `${money.symbol}214.60`, 64, "#FF9F0A"], ["Rent share", `${money.symbol}450.00`, 100, "#0B766F"], ["Travel", `${money.symbol}48.20`, 20, "#0A84FF"], ["Shopping", `${money.symbol}29.50`, 14, "#BF5AF2"]]
               ).map(([label, amt, w, c]) => (
                 <div key={label as string} className="rounded-[10px] bg-white px-[6%] py-[4%]">
                   <p className="flex justify-between text-[clamp(9px,1vw,12px)]"><span className="font-semibold">{label}</span><span className="tabular-nums">{amt}</span></p>
@@ -88,7 +88,7 @@ export function PersonalMoney() {
             <p className="mt-[6%] text-[clamp(9px,1vw,12px)] font-semibold text-[#8E8E93]">Today</p>
             <div className="mt-1 divide-y divide-black/[0.05] rounded-[10px] bg-white px-[6%] text-[clamp(9px,1vw,12px)]">
               <p className="flex justify-between py-[3%]"><span>{place}</span><span className="tabular-nums">{picked ? amount : "Needs a category"}</span></p>
-              <p className="flex justify-between py-[3%]"><span>{india ? "Metro card top-up" : "Oyster top-up"}</span><span className="tabular-nums">{india ? "₹200" : "£10.00"}</span></p>
+              <p className="flex justify-between py-[3%]"><span>{money.transit}</span><span className="tabular-nums">{india ? "₹200" : `${money.symbol}10.00`}</span></p>
             </div>
           </div>
         </IPhone>

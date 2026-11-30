@@ -114,7 +114,7 @@ export function AddAnyWay() {
             <img src="/cat/biscuit.png" alt="Biscuit, the PayaGo cat" width={520} height={480} className="w-28 flex-none sm:w-36" />
             <p className="rounded-[22px] rounded-bl-[6px] bg-[#1C1C1E] px-5 py-4 text-left text-[17px] leading-[1.45] ring-1 ring-white/10">
               <span className="block text-[13px] text-[#8E8E93]">You said</span>
-              {india ? "“Auto ka 180 maine diya, Ravi aur Meena ke saath”" : "“I got the cab, 24 quid, me Ravi and Meena”"}
+              “{money.cabLine}”
             </p>
           </div>
           <div className="mt-4 rounded-[22px] bg-white px-6 py-5 text-left text-black">
@@ -151,12 +151,12 @@ export function AddAnyWay() {
       {tab === "order" && (
         <div role="tabpanel" className={panel}>
           <div className="flex flex-wrap justify-center gap-2">
-            {(india ? ["Swiggy", "Zomato", "Zepto", "Blinkit", "BigBasket", "Instamart", "Uber"] : ["Deliveroo", "Uber Eats", "Uber"]).map((s) => (
+            {money.foodApps.map((s) => (
               <span key={s} className="rounded-full bg-white/[0.08] px-4 py-2 text-[14px] font-semibold text-white">{s}</span>
             ))}
           </div>
           <div className="mt-6 rounded-[22px] bg-[#1C1C1E] p-5 text-left ring-1 ring-white/10">
-            <p className="text-[13px] text-[#8E8E93]">Pasted from your {india ? "Swiggy" : "Deliveroo"} order</p>
+            <p className="text-[13px] text-[#8E8E93]">Pasted from your {money.food} order</p>
             <div className="mt-3 grid gap-1.5 text-[15px] text-[#D2D2D7]">
               {(india ? [["Chicken biryani", 349, "Ravi"], ["Paneer tikka", 289, "Meena"], ["Butter naan x4", 160, "Everyone"]] : [["Chicken katsu", 13.5, "Ravi"], ["Tofu ramen", 12, "Meena"], ["Gyoza x2", 9, "Everyone"]]).map(([n, v, w]) => (
                 <p key={n as string} className="flex justify-between gap-3"><span>{n} <span className="text-[#8E8E93]">· {w}</span></span><span className="tabular-nums">{f(v as number)}</span></p>

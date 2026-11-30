@@ -13,7 +13,11 @@ const QUESTIONS = [
   },
   {
     q: "Does PayaGo hold or move my money?",
-    a: "No. PayaGo works out who owes whom. You pay each other the way you already do, by UPI or bank, and mark it paid.",
+    a: "No. PayaGo works out who owes whom. You pay each other the way you already do, by UPI, bank transfer or cash, and mark it paid.",
+  },
+  {
+    q: "Does it work in my country?",
+    a: "Yes. PayaGo works anywhere, in 10 currencies: US, Canadian, Australian and Singapore dollars, euros, pounds, rupees, dirhams, riyals and yen. Type in plain English, or Hinglish if you like.",
   },
   {
     q: "I already use another split app. Can I switch?",

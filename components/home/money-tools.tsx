@@ -17,7 +17,7 @@ export function MoneyTools() {
       ]
     : [
         ["How much did we spend on food in Barcelona?", `Your Barcelona group spent ${f(486)} on food. Your share was ${f(121.5)}.`],
-        ["What did I spend on Deliveroo this month?", `${f(96.4)} across 5 orders this month.`],
+        [`What did I spend on ${money.food} this month?`, `${f(96.4)} across 5 orders this month.`],
         ["Who owes me the most?", `Sara, ${f(600)} for Flat 3B.`],
       ]
   const [q, setQ] = useState(0)
@@ -51,17 +51,17 @@ export function MoneyTools() {
             <h3 className={h3}>Can I buy this?</h3>
             <p className="mt-3 text-[16px] leading-[1.5] text-[#4A5A4F]">A straight answer from your budget and bills. If PayaGo doesn&apos;t know enough yet, it says so.</p>
             <div className="mt-6 rounded-[18px] bg-white p-4">
-              <p className="text-[15px] text-black">{india ? "Sneakers, ₹4,999" : "Trainers, £89"}</p>
+              <p className="text-[15px] text-black">{india ? "Sneakers, ₹4,999" : `Trainers, ${money.symbol}89`}</p>
               <div className="mt-3 flex gap-2">
                 <button type="button" onClick={() => setBuy(true)} className="rounded-full bg-black px-4 py-2 text-[14px] font-semibold text-white">Ask</button>
               </div>
-              {buy && <p aria-live="polite" className="mt-3 text-[15px] leading-[1.45] text-[#14804A]"><span className="block text-[12px] text-[#8E8E93]">Example</span>Yes, but it leaves {india ? "₹1,240" : "£31"} for the rest of the month after rent and bills.</p>}
+              {buy && <p aria-live="polite" className="mt-3 text-[15px] leading-[1.45] text-[#14804A]"><span className="block text-[12px] text-[#8E8E93]">Example</span>Yes, but it leaves {india ? "₹1,240" : `${money.symbol}31`} for the rest of the month after rent and bills.</p>}
             </div>
           </div>
 
           <div className={`${tile} bg-white ring-1 ring-black/[0.06]`}>
             <h3 className={h3}>Rules that sort themselves.</h3>
-            <p className={p}>Tell PayaGo once: {india ? "Swiggy is always Food, the electricity bill goes to Flat 3B." : "Pret is always Food, the energy bill goes to Flat 3B."} Next time it&apos;s done.</p>
+            <p className={p}>Tell PayaGo once: {india ? "Swiggy is always Food, the electricity bill goes to Flat 3B." : `${money.cafe} is always Food, the energy bill goes to Flat 3B.`} Next time it&apos;s done.</p>
           </div>
           <div className={`${tile} bg-white ring-1 ring-black/[0.06]`}>
             <h3 className={h3}>Money in, money out.</h3>

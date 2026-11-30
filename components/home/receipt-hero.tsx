@@ -196,7 +196,7 @@ export function ReceiptHero() {
                 Google Play
               </a>
             </div>
-            <p className="mt-4 text-[14px] text-[#6E6E73]">{india ? "Settle up by UPI in one tap. " : ""}No card needed.<span className="hidden sm:inline"> Scroll to watch a bill split.</span></p>
+            <p className="mt-4 text-[14px] text-[#6E6E73]">{india ? "Settle up by UPI in one tap. " : "Works in 10 currencies. "}No card needed.<span className="hidden sm:inline"> Scroll to watch a bill split.</span></p>
           </div>
           {/* Middle words */}
           <p

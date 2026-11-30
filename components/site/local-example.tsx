@@ -13,5 +13,5 @@ export function LocalExample({ text }: { text: string }) {
   const money = useLocalMoney()
   const example = Object.values(EXAMPLES).find((candidate) => candidate.gbp === text)
   if (!example) return <>{text}</>
-  return <>{money.symbol === "₹" ? example.inr : example.gbp}</>
+  return <>{money.symbol === "₹" ? example.inr : example.gbp.replace("£", money.symbol)}</>
 }

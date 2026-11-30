@@ -1,7 +1,7 @@
 import { Bell, FileText, Globe2, LogIn, Moon, ShieldCheck, Smartphone, Trash2 } from "lucide-react"
 
 const BASICS = [
-  { icon: Globe2, title: "Any currency", body: "Pounds, dollars, euros, rupees and dirhams." },
+  { icon: Globe2, title: "Any currency", body: "10 of them, including dollars, euros, pounds, rupees and dirhams." },
   { icon: Bell, title: "Notifications that matter", body: "New bills, changes, payments and confirmations, as they happen." },
   { icon: FileText, title: "PDF statements", body: "A clean statement in the same money format as the app." },
   { icon: Moon, title: "Dark mode and large text", body: "Tested on every main screen, light and dark." },

@@ -410,3 +410,21 @@ test("the features page lists everything, and Family Map has its own page", asyn
   await page.getByRole("link", { name: "How Family Map works" }).click()
   await expect(page).toHaveURL(/\/family-map\/$/)
 })
+
+test("the AI section answers a question", async ({ page }) => {
+  await page.goto("/")
+  const ai = page.locator("#ai")
+  await expect(ai.getByRole("heading", { name: "Ask your money anything." })).toBeVisible()
+  await ai.getByRole("button", { name: "Who owes me the most?" }).click()
+  await expect(ai.getByText(/Flat 3B rent/)).toBeVisible()
+})
+
+test.describe("visitors outside India and the UK", () => {
+  test.use({ timezoneId: "America/New_York", locale: "en-US" })
+  test("see dollars and local apps", async ({ page }) => {
+    await page.goto("/")
+    await expect(page.locator("#ai").getByRole("button", { name: /Uber Eats/ })).toBeVisible()
+    await expect(page.getByText("Works in 10 currencies.", { exact: false }).first()).toBeVisible()
+    await expect(page.locator("#personal").getByText(/\$24|\$11\.60/).first()).toBeVisible()
+  })
+})

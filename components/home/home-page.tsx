@@ -5,6 +5,7 @@ import { ReceiptHero } from "@/components/home/receipt-hero"
 import { WhySwitch } from "@/components/home/why-switch"
 import { Proof } from "@/components/home/proof"
 import { PersonalMoney } from "@/components/home/personal-money"
+import { AskPayaGo } from "@/components/home/ask-payago"
 import { StickyCta } from "@/components/home/sticky-cta"
 import { AddAnyWay } from "@/components/home/add-any-way"
 import { SplitAnyWay } from "@/components/home/split-any-way"
@@ -27,7 +28,7 @@ const TRUST: { title: string; body: string; link?: { href: string; text: string 
   },
   {
     title: "AI reads. PayaGo counts.",
-    body: "AI helps understand what you typed. Totals and who owes what are always worked out by the app.",
+    body: "AI understands what you type, say, scan or ask. Totals and who owes what are always worked out by the app, so the numbers are exact.",
   },
   {
     title: "A registered UK company.",
@@ -47,11 +48,12 @@ export function HomePage() {
         <SplitAnyWay />
         <SettleUp />
         <PersonalMoney />
+        <AskPayaGo />
         <Proof />
 
         <section className="bg-[#FBFBFD] px-6 pb-4 pt-24 text-center">
           <h2 className="font-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold tracking-[-0.035em] text-black">There&apos;s plenty more.</h2>
-          <p className="mx-auto mt-4 max-w-[32rem] text-[17px] leading-[1.5] text-[#6E6E73]">Group types, meal polls, the trip kitty, Ask PayaGo, Can I buy this, your money cat, Family Map and more.</p>
+          <p className="mx-auto mt-4 max-w-[32rem] text-[17px] leading-[1.5] text-[#6E6E73]">Group types, meal polls, the trip kitty, Can I buy this, your money cat, Family Map and more.</p>
           <Link href="/features/" className="mt-6 inline-block rounded-full border border-black/15 px-6 py-3 font-display text-[16px] font-semibold text-black hover:bg-black/[0.04]">See every feature</Link>
         </section>
 
