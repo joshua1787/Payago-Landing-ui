@@ -1,11 +1,11 @@
 const QUESTIONS = [
   {
     q: "Is it really free?",
-    a: "Yes. Groups, splitting, settling up and your own spending are free, with no cap on how many bills you add. We'll only ever charge for things that aren't open yet, like cards, and we'll publish those prices first.",
+    a: "Yes. Groups, splitting, settling up and your own spending are free, with no cap on how many bills you add. If we ever add paid extras, we'll publish the prices first.",
   },
   {
     q: "How does PayaGo make money, then?",
-    a: "Not from your data: we don't sell it. Later, cards, PayaGo Business and booking whole trips are how we plan to earn. Splitting bills stays free.",
+    a: "Not from your data: we don't sell it. In future we may add optional paid extras, and we'll publish prices before they open. Splitting bills stays free.",
   },
   {
     q: "Do my friends need to download the app?",
@@ -21,13 +21,13 @@ const QUESTIONS = [
   },
   {
     q: "Who's behind PayaGo?",
-    a: "PayaGo Ltd, a company registered in England and Wales (16971574), building for groups in the UK and India.",
+    a: "PayaGo Ltd, a company registered in England and Wales (16971574). Your data is protected under UK GDPR.",
   },
 ]
 
 export function HomeFaq() {
   return (
-    <section className="bg-[#F4F6FB] px-6 py-20 lg:py-28">
+    <section id="faq" className="bg-[#F4F6FB] px-6 py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <h2 className="font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#0F172A]">
           Questions people ask first.

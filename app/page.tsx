@@ -4,7 +4,7 @@ import { HomePage } from "@/components/home/home-page"
 
 const title = "PayaGo: split trip and flat bills with friends, free"
 const description =
-  "Split bills with friends, flatmates and trip groups. Free, with no cap on how many bills you add. Type a bill in the group chat, see who owes whom, and settle up. On iPhone, Android and the web, in the UK and India."
+  "Split bills with friends, flatmates and trip groups. Free, with no cap on how many bills you add. Type a bill in the group chat, see who owes whom, and settle up. On iPhone, Android and the web, in pounds, dollars, euros, rupees and dirhams."
 
 export const metadata: Metadata = {
   title,

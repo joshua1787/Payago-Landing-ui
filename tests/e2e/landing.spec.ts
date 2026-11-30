@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test"
 test.use({ locale: "en-GB", timezoneId: "Europe/London" })
 
 test("the trips waitlist opens the early-access page", async ({ page }) => {
-  await page.goto("/#chapter-guide")
+  await page.goto("/features/")
 
   await page.getByRole("link", { name: "Join the trips waitlist" }).last().click()
 
@@ -122,7 +122,7 @@ test("mobile menu opens and exposes navigation links", async ({ page }) => {
     "true",
   )
   const menu = page.locator("#mobile-navigation")
-  await expect(menu.getByRole("link", { name: "Trips" })).toBeVisible()
+  await expect(menu.getByRole("link", { name: "Features" })).toBeVisible()
   await expect(menu.getByRole("link", { name: "Open PayaGo" })).toHaveAttribute("href", "https://app.payago.in")
 })
 
@@ -145,28 +145,18 @@ test("the home page says what is live and sends people to the app", async ({ pag
   await expect(page.getByRole("link", { name: "Open PayaGo" }).first()).toHaveAttribute("href", "https://app.payago.in")
 })
 
-test("an expense joins the orbit and plain chat stays chat", async ({ page }) => {
-  await page.goto("/#chapter-type")
+test("a typed expense becomes a split card and plain chat stays chat", async ({ page }) => {
+  await page.goto("/#try")
   const note = page.getByTestId("expense-note")
 
   await page.getByLabel("Type an expense").fill("£84 dinner")
   await page.getByRole("button", { name: "Send" }).click()
-  await expect(note).toContainText("Dinner joined the orbit")
-  await expect(note).toContainText("£21.00")
+  await expect(note).toContainText("each owe you £21.00")
+  await expect(page.locator("#try").getByText("Dinner", { exact: true }).first()).toBeVisible()
 
   await page.getByLabel("Type an expense").fill("table for 4")
   await page.getByRole("button", { name: "Send" }).click()
   await expect(note).toContainText("stays chat")
-})
-
-test("a trip gets three example plans, marked as a preview", async ({ page }) => {
-  await page.goto("/#chapter-trips")
-
-  await page.getByLabel("Describe a trip").fill("10 days in Bali for 2 people")
-  await page.getByRole("button", { name: "Go" }).click()
-  await expect(page.getByTestId("trip-plans")).toContainText("10 days in Bali for 2")
-  await expect(page.getByTestId("trip-plans")).toContainText("Premium")
-  await expect(page.getByText("A preview of what we're building. Plans and prices here are examples.")).toBeVisible()
 })
 
 test("pages about trips say they are not live yet", async ({ page }) => {
@@ -191,12 +181,10 @@ test("the nav's Open PayaGo button stays navy on every kind of page", async ({ p
 test.describe("a visitor in India", () => {
   test.use({ locale: "en-IN", timezoneId: "Asia/Kolkata" })
 
-  test("sees rupees, and trips from Delhi", async ({ page }) => {
-    await page.goto("/#chapter-type")
+  test("sees rupees and UPI", async ({ page }) => {
+    await page.goto("/")
     await expect(page.getByRole("button", { name: "₹840 dinner" })).toBeVisible()
-    await page.goto("/#chapter-trips")
-    await expect(page.getByTestId("trip-plans")).toContainText("from Delhi")
-    await expect(page.getByTestId("trip-plans")).toContainText("₹")
+    await expect(page.getByText("Settle up by UPI in one tap")).toBeVisible()
   })
 })
 
@@ -214,22 +202,12 @@ test("the delete account page says how, and what is kept", async ({ page }) => {
   await expect(page.getByRole("link", { name: "privacy@payago.in" })).toHaveAttribute("href", /^mailto:privacy@payago\.in/)
 })
 
-test("splitting comes first, then trips get the biggest share of the journey", async ({ page }) => {
+test("the home page is only about splitting, with no trips story", async ({ page }) => {
   await page.goto("/")
-  const top = (name: string) => page.evaluate((id) => document.getElementById(id)?.getBoundingClientRect().top ?? -1, `chapter-${name}`)
-  const [trips, guide, type, cards] = [await top("trips"), await top("guide"), await top("type"), await top("cards")]
-  expect(trips).toBeLessThan(type)
-  expect(guide - trips).toBeGreaterThan(cards - type)
-  const split = await page.evaluate(() => document.getElementById("split")?.getBoundingClientRect().top ?? -1)
-  expect(split).toBeLessThan(trips)
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Split trip and flat bills")
-})
-
-test("a trip for 3 stays a trip for 3, with or without the word people", async ({ page }) => {
-  await page.goto("/#chapter-trips")
-  await page.getByLabel("Describe a trip").fill("5 days in New York for 3")
-  await page.keyboard.press("Enter")
-  await expect(page.getByTestId("trip-plans")).toContainText("for 3")
+  await expect(page.getByTestId("journey")).toHaveCount(0)
+  await expect(page.getByText(/waitlist/i)).toHaveCount(0)
+  await expect(page.getByRole("navigation").first().getByRole("link", { name: "Trips" })).toHaveCount(0)
 })
 
 test("an admin can sign in with a code and act on a report", async ({ page }) => {

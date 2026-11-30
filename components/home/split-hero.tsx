@@ -16,8 +16,8 @@ export function SplitHero() {
 
   const points = [
     "Free, with no cap on how many bills you add",
-    uk ? "Settle up and mark it paid in a tap" : "Settle up by UPI in one tap",
-    "Pounds and rupees, for groups in the UK and India",
+    uk ? "See who owes whom, settle up and mark it paid" : "Settle up by UPI in one tap",
+    "Works in pounds, dollars, euros, rupees and dirhams",
   ]
 
   return (
@@ -74,9 +74,6 @@ export function SplitHero() {
             ))}
           </ul>
 
-          <a href="#chapter-trips" className="mt-9 inline-flex items-center gap-2 text-[15px] font-medium text-[#475569] underline-offset-4 hover:text-[#0F172A] hover:underline">
-            Coming next: AI plans and books the whole trip <span aria-hidden="true">↓</span>
-          </a>
         </div>
 
         <div className="mx-auto w-full max-w-[19rem] lg:max-w-[21rem]">

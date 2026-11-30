@@ -6,7 +6,7 @@ const STEPS = [
 
 export function HowSteps() {
   return (
-    <section className="bg-[#FAFAF8] px-6 py-20 lg:py-28">
+    <section id="how" className="bg-[#F4F6FB] px-6 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl">
         <h2 className="max-w-[40rem] font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#0F172A]">
           Sorted in three steps.

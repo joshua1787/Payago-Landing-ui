@@ -1,11 +1,12 @@
 import Link from "next/link"
 
 import { HomeNav } from "@/components/home/home-nav"
-import { Journey } from "@/components/home/journey"
 import { AppShowcase } from "@/components/home/app-showcase"
 import { APP_STORE_URL, PLAY_URL } from "@/lib/local-money"
 import { SplitHero } from "@/components/home/split-hero"
 import { HowSteps } from "@/components/home/how-steps"
+import { TryIt } from "@/components/home/try-it"
+import { Features } from "@/components/home/features"
 import { HomeFaq } from "@/components/home/home-faq"
 import { SiteFooter } from "@/components/site/site-footer"
 
@@ -43,8 +44,9 @@ export function HomePage() {
       <main className="pg-flush">
         <SplitHero />
         <HowSteps />
+        <TryIt />
         <AppShowcase />
-        <Journey />
+        <Features />
 
         <section className="bg-[#FAFAF8] px-6 py-24 lg:py-32">
           <div className="mx-auto max-w-7xl">
