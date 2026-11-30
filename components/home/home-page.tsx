@@ -6,7 +6,13 @@ import { ProductShot } from "@/components/home/product-shot"
 import { UseCases } from "@/components/home/use-cases"
 import { PersonalMoney } from "@/components/home/personal-money"
 import { StickyCta } from "@/components/home/sticky-cta"
-import { TryIt } from "@/components/home/try-it"
+import { AddAnyWay } from "@/components/home/add-any-way"
+import { SplitAnyWay } from "@/components/home/split-any-way"
+import { SettleUp } from "@/components/home/settle-up"
+import { MoneyTools } from "@/components/home/money-tools"
+import { GroupLife } from "@/components/home/group-life"
+import { MeetCat } from "@/components/home/meet-cat"
+import { FamilyMap } from "@/components/home/family-map"
 import { Untangle } from "@/components/home/untangle"
 import { Features } from "@/components/home/features"
 import { HomeFaq } from "@/components/home/home-faq"
@@ -43,10 +49,16 @@ export function HomePage() {
       <main className="pg-flush">
         <ReceiptHero />
         <UseCases />
-        <TryIt />
+        <AddAnyWay />
+        <SplitAnyWay />
         <Untangle />
+        <SettleUp />
         <ProductShot />
         <PersonalMoney />
+        <MoneyTools />
+        <GroupLife />
+        <MeetCat />
+        <FamilyMap />
         <Features />
 
         <section className="border-t border-black/[0.06] bg-white px-6 py-28 lg:py-40">

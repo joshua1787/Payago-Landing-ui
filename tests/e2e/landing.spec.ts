@@ -122,7 +122,7 @@ test("mobile menu opens and exposes navigation links", async ({ page }) => {
     "true",
   )
   const menu = page.locator("#mobile-navigation")
-  await expect(menu.getByRole("link", { name: "Features" })).toBeVisible()
+  await expect(menu.getByRole("link", { name: "Split" })).toBeVisible()
   await expect(menu.getByRole("link", { name: "Open PayaGo" })).toHaveAttribute("href", "https://app.payago.in")
 })
 
@@ -379,5 +379,28 @@ test("search pages exist and lead to the app", async ({ page }) => {
     await page.goto(path)
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
     await expect(page.getByRole("link", { name: "App Store" }).first()).toHaveAttribute("href", /apps\.apple\.com/)
+  }
+})
+
+test("item by item split always adds up to the bill", async ({ page }) => {
+  await page.goto("/#split-ways")
+  const result = page.getByTestId("item-split-result")
+  // Default UK bill: 13.50 + 12.00 + 9.00 + 9.60 + 4.50 extras = £48.60
+  await expect(result).toContainText("Bill £48.60")
+  const sum = async () => {
+    const text = await result.innerText()
+    return [...text.matchAll(/£(\d+\.\d\d)/g)].slice(1).reduce((s, m) => s + Math.round(Number(m[1]) * 100), 0)
+  }
+  expect(await sum()).toBe(4860)
+  await page.getByRole("button", { name: /^Ravi had 1 of 1 Chicken katsu/ }).click() // clears Ravi
+  await page.getByRole("button", { name: /^You had 0 of 1 Chicken katsu/ }).click() // gives it to you
+  expect(await sum()).toBe(4860)
+})
+
+test("the add section shows all four ways", async ({ page }) => {
+  await page.goto("/#try")
+  for (const tab of ["Say it", "Scan a bill", "Paste an order"]) {
+    await page.getByRole("tab", { name: tab }).click()
+    await expect(page.locator("#try").getByRole("tabpanel")).toBeVisible()
   }
 })
