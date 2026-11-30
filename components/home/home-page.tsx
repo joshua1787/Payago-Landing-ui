@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 import { HomeNav } from "@/components/home/home-nav"
-import { NumberHero } from "@/components/home/number-hero"
+import { ChatHero } from "@/components/home/chat-hero"
 import { WhySwitch } from "@/components/home/why-switch"
 import { Proof } from "@/components/home/proof"
 import { PersonalMoney } from "@/components/home/personal-money"
@@ -42,7 +42,7 @@ export function HomePage() {
     <div className="min-h-screen bg-[#FBFBFD]">
       <HomeNav appUrl={APP_URL} />
       <main className="pg-flush">
-        <NumberHero />
+        <ChatHero />
         <WhySwitch />
         <AddAnyWay />
         <SplitAnyWay />

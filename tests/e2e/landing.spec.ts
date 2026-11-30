@@ -166,12 +166,14 @@ test("pages about trips say they are not live yet", async ({ page }) => {
 
 })
 
-test("the nav start button stays brand teal on every kind of page", async ({ page }) => {
-  for (const path of ["/", "/features/", "/privacy/"]) {
+test("the nav start button is brand teal on light pages and white over the dark hero", async ({ page }) => {
+  const button = () => page.getByRole("navigation").first().getByRole("link", { name: "Start free", exact: true }).first()
+  for (const path of ["/features/", "/privacy/"]) {
     await page.goto(path)
-    const button = page.getByRole("navigation").first().getByRole("link", { name: "Start free", exact: true }).first()
-    await expect(button).toHaveCSS("background-color", "rgb(11, 118, 111)")
+    await expect(button()).toHaveCSS("background-color", "rgb(11, 118, 111)")
   }
+  await page.goto("/")
+  await expect(button()).toHaveCSS("background-color", "rgb(255, 255, 255)")
 })
 
 test.describe("a visitor in India", () => {
@@ -429,9 +431,8 @@ test.describe("visitors outside India and the UK", () => {
   })
 })
 
-test("the hero splits one bill into four exact shares", async ({ page }) => {
+test("the hero phone turns a typed bill into a split card", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
-  await expect(page.getByRole("img", { name: /A bill of .*, split four ways: .* each\./ })).toBeVisible()
-  await expect(page.getByText("Four fair shares, exact to the cent. In any currency.")).toBeVisible()
+  await expect(page.getByRole("img", { name: /A PayaGo group called .* each for You, Asha, Ravi, Meena\./ })).toBeVisible()
 })

@@ -730,3 +730,11 @@
   .pg-soft { animation: pg-soft 0.6s ease-out both; }
 }
 @keyframes pg-soft { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: none; } }
+
+/* Home hero phone: typing dots and the caret. */
+@media (prefers-reduced-motion: no-preference) {
+  .pg-dot { animation: pg-dot 1s ease-in-out infinite; }
+  .pg-caret { animation: pg-caret 1s steps(1) infinite; }
+}
+@keyframes pg-dot { 0%, 60%, 100% { transform: none; opacity: 0.5; } 30% { transform: translateY(-40%); opacity: 1; } }
+@keyframes pg-caret { 50% { opacity: 0; } }
