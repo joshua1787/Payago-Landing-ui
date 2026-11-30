@@ -173,7 +173,7 @@ test("the nav start button is brand teal on light pages and white over the dark 
     await expect(button()).toHaveCSS("background-color", "rgb(11, 118, 111)")
   }
   await page.goto("/")
-  await expect(button()).toHaveCSS("background-color", "rgb(255, 255, 255)")
+  await expect(button()).toHaveCSS("background-color", "rgb(11, 118, 111)")
 })
 
 test.describe("a visitor in India", () => {
@@ -431,8 +431,9 @@ test.describe("visitors outside India and the UK", () => {
   })
 })
 
-test("the hero phone turns a typed bill into a split card", async ({ page }) => {
+test("the hero receipt splits four ways", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
-  await expect(page.getByRole("img", { name: /A PayaGo group called .* each for You, .*\./ })).toBeVisible()
+  await expect(page.getByRole("heading", { level: 1, name: "Split everything. Free." })).toBeVisible()
+  await expect(page.getByRole("img", { name: /receipt for .* split four ways/ })).toBeVisible()
 })

@@ -178,7 +178,7 @@ export function ReceiptHero() {
   return (
     <section ref={box} data-nav="light" className="relative h-[250vh] bg-[radial-gradient(120%_80%_at_50%_0%,#FFFFFF_0%,#EEF6F4_60%,#E3F1EE_100%)]">
       <div className="sticky top-0 flex h-[100svh] flex-col items-center overflow-hidden px-6 pt-[96px] lg:pt-[110px]">
-        <div className="relative z-10 h-[clamp(250px,36svh,330px)] w-full max-w-5xl text-center">
+        <div className="relative z-10 h-[clamp(250px,36svh,330px)] w-full shrink-0 max-w-5xl text-center">
           {/* Opening words and actions */}
           <div className="absolute inset-0" style={{ opacity: 1 - intro, transform: `translateY(${-intro * 40}px)`, visibility: intro > 0.98 ? "hidden" : "visible", pointerEvents: intro > 0.5 ? "none" : "auto" }}>
             <h1 className="pg-rise font-display text-[clamp(2.7rem,7.4vw,6.2rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-black">Split everything. Free.</h1>
