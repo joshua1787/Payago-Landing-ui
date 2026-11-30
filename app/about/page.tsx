@@ -26,7 +26,7 @@ const STORY = [
   { when: "2024", title: "The trip that started it", body: "Our founders tried to plan a group trip to Lisbon. Multiple chats, scattered links, spreadsheets, and weeks of back-and-forth turned a simple idea into admin." },
   { when: "2024", title: "The research", body: "We spoke to travellers about group travel. The frustration was universal: people want to go, but planning together is so painful that plans often fade out." },
   { when: "2026", title: "Live with splitting and tracking", body: "PayaGo went live with group expenses, and now your own spending too." },
-  { when: "Next", title: "Cards, then whole trips", body: "A shared wallet with a card each, then trips planned, booked and split in one place. That's the trip we set out to fix." },
+  { when: "Today", title: "Free, worldwide", body: "Split bills, settle up and track your own money, free on iPhone, Android and the web, in 10 currencies." },
 ]
 
 const TEAM = [
@@ -41,15 +41,15 @@ export default function AboutPage() {
     <main className="min-h-screen">
       <SiteNav />
       <PageHero title="Money shouldn't be what gets in the way.">
-        <p>Not between friends, not in a flat, and not between you and the trip you keep talking about. That&apos;s why we&apos;re building PayaGo.</p>
+        <p>Not between friends on a trip, not between flatmates, and not at the end of a dinner. That&apos;s why we built PayaGo.</p>
       </PageHero>
       <Section title="How we got here.">
         <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {STORY.map((step) => (
-            <li key={step.title} className="rounded-[24px] bg-white border border-[#E6E8EF] p-6">
-              <p className="font-display text-[15px] font-semibold text-[#8A6D1F]">{step.when}</p>
-              <h3 className="mt-2 font-display text-[19px] font-semibold tracking-[-0.015em] text-[#0F172A]">{step.title}</h3>
-              <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569]">{step.body}</p>
+            <li key={step.title} className="rounded-[28px] bg-white p-7 ring-1 ring-black/[0.06]">
+              <p className="font-display text-[15px] font-semibold text-[#0B766F]">{step.when}</p>
+              <h3 className="mt-2 font-display text-[19px] font-semibold tracking-[-0.015em] text-black">{step.title}</h3>
+              <p className="mt-2.5 text-[15px] leading-[1.6] text-[#6E6E73]">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -60,19 +60,16 @@ export default function AboutPage() {
       <Section title="The founding team.">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {TEAM.map((member) => (
-            <div key={member.name} className="rounded-[24px] bg-white border border-[#E6E8EF] p-6">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[radial-gradient(circle_at_34%_30%,#FFF0B8,#FFC94F_52%,#C77F12)] font-display text-[17px] font-semibold text-[#5F3B05]">{member.avatar}</div>
-              <h3 className="mt-5 font-display text-[19px] font-semibold tracking-[-0.015em] text-[#0F172A]">{member.name}</h3>
-              <p className="mt-1 text-[14px] text-[#6D4AE8]">{member.role}</p>
-              <p className="mt-3 text-[15px] leading-[1.6] text-[#475569]">{member.bio}</p>
+            <div key={member.name} className="rounded-[28px] bg-white p-7 ring-1 ring-black/[0.06]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F5F3] font-display text-[17px] font-semibold text-[#0B766F]">{member.avatar}</div>
+              <h3 className="mt-5 font-display text-[19px] font-semibold tracking-[-0.015em] text-black">{member.name}</h3>
+              <p className="mt-1 text-[14px] text-[#0B766F]">{member.role}</p>
+              <p className="mt-3 text-[15px] leading-[1.6] text-[#6E6E73]">{member.bio}</p>
             </div>
           ))}
         </div>
       </Section>
-      <Closing title="Come along for the ride.">
-        <a href={APP_URL} className={primaryLink}>Open PayaGo</a>
-        <Link href="/careers/" className={quietLink}>Join the Team</Link>
-      </Closing>
+      <Closing title="Come along for the ride." />
       <SiteFooter />
     </main>
   )

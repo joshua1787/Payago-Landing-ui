@@ -40,7 +40,7 @@ const cookieTypes = [
     {
         name: "Analytics cookies",
         required: false,
-        color: "#7C5CFF",
+        color: "#0B766F",
         description: "These cookies help us understand how visitors interact with our website. All data is anonymised.",
         examples: [
             { name: "_ga", purpose: "Google Analytics — distinguishes users", duration: "2 years", provider: "Google" },
@@ -122,7 +122,7 @@ export default function CookiePolicy() {
                                 "Change your mind — clear your browser's local storage to reset your preference and see the banner again",
                             ].map((item, i) => (
                                 <li key={i} className="flex items-start gap-2 text-sm">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A962]/60 flex-shrink-0 mt-2" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#0B766F]/60 flex-shrink-0 mt-2" />
                                     {item}
                                 </li>
                             ))}
@@ -140,7 +140,7 @@ export default function CookiePolicy() {
                                 href="https://tools.google.com/dlpage/gaoptout"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[#8A6D1F] hover:underline"
+                                className="text-[#0B766F] hover:underline"
                             >
                                 Google Analytics opt-out browser add-on
                             </a>.
@@ -161,7 +161,7 @@ export default function CookiePolicy() {
                         <h2 className="text-2xl font-bold text-slate-900 mb-4">Contact</h2>
                         <p>
                             For questions about our use of cookies, contact{" "}
-                            <a href="mailto:privacy@payago.in" className="text-[#8A6D1F] hover:underline">privacy@payago.in</a>.
+                            <a href="mailto:privacy@payago.in" className="text-[#0B766F] hover:underline">privacy@payago.in</a>.
                         </p>
                     </section>
                 </div>

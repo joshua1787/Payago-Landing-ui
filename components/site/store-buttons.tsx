@@ -1,7 +1,7 @@
 import { APP_STORE_URL, PLAY_URL } from "@/lib/local-money"
 import { APP_URL, primaryLink, quietLink } from "@/components/site/page-parts"
 
-export function StoreButtons({ start = "Start free in your browser" }: { start?: string }) {
+export function StoreButtons({ start = "Start free" }: { start?: string }) {
   return (
     <div className="mt-8 flex flex-wrap gap-3">
       <a href={APP_URL} className={primaryLink}>{start}</a>

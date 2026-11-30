@@ -38,7 +38,6 @@ export default function Page() {
           <p>
             One person pays the landlord, another pays the Wi-Fi, someone buys the milk. Here&apos;s a fair way to split it all, and an app that keeps the running total for free.
           </p>
-          <StoreButtons start="Start a flat group free" />
         </PageHero>
         <Section title="Three fair ways to split rent.">
           <ItemGrid items={WAYS} />

@@ -1,12 +1,11 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteNav } from "@/components/site/site-nav"
-import { APP_URL, Closing, PageHero, Section, Status, primaryLink, quietLink } from "@/components/site/page-parts"
+import { Closing, PageHero, Section } from "@/components/site/page-parts"
 
 const title = "Pricing: PayaGo"
-const description = "PayaGo is free to start. Prices for cards, PayaGo Business and whole trips aren't set yet, and we'll publish them before any of it opens."
+const description = "PayaGo is free. Groups, splitting, settling up, your own spending and Ask PayaGo, with no limit on how many bills you add."
 
 export const metadata: Metadata = {
   title,
@@ -16,52 +15,42 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: ["https://payago.in/og/home.jpg"] },
 }
 
-const LATER = [
-  { title: "Cards and shared wallets", body: "We'll publish any fees before cards open." },
-  { title: "PayaGo Business", body: "A plan for teams. We'll share the price when it opens." },
-  { title: "Whole trips", body: "Partners may pay us when you book through PayaGo. Final prices and terms will be shown by each provider before you commit." },
+const FREE = [
+  "Unlimited groups and bills",
+  "Type it, say it, scan it or paste an order",
+  "Split equally, by shares, exact or item by item",
+  "Settle up, with the fewest payments",
+  "Your own spending and Close your day",
+  "Ask PayaGo and Can I buy this?",
+  "Your month, your year and PDF statements",
+  "10 currencies, on iPhone, Android and the web",
 ]
 
 export default function PricingPage() {
   return (
     <main className="min-h-screen">
       <SiteNav />
-      <PageHero title="Free to start.">
-        <p>No card and no plan to choose. Open PayaGo in your browser and add your first bill.</p>
+      <PageHero title="Free. Really.">
+        <p>No card, no plan to choose and no daily limit. Everything PayaGo does today is free.</p>
       </PageHero>
-      <Section title="What's free today." status={{ live: true, text: "Live today" }}>
-        <div className="rounded-[28px] bg-white border border-[#E6E8EF] p-7 sm:p-10">
-          <p className="font-display text-[clamp(3rem,7vw,5rem)] font-semibold leading-none tracking-[-0.04em] text-[#6D4AE8]">£0</p>
-          <ul className="mt-7 grid gap-3 text-[16px] text-[#334155] sm:grid-cols-2">
-            {["Groups and shared expenses", "Settling up and Ask for me", "Your own spending and Close your day", "Budget, bills and Can I buy this?", "Your year, activity and PDF statements", "AI that reads your messages"].map((item) => (
-              <li key={item} className="flex items-start gap-3">
-                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white transition-opacity hover:opacity-90" />
+      <Section title="Everything, for free." tone="deep">
+        <div className="rounded-[32px] bg-white p-8 ring-1 ring-black/[0.06] sm:p-12">
+          <p className="font-display text-[clamp(3.4rem,9vw,6rem)] font-semibold leading-none tracking-[-0.05em] text-black">Free</p>
+          <p className="mt-3 text-[17px] text-[#6E6E73]">For you and everyone in your groups.</p>
+          <ul className="mt-10 grid gap-x-10 gap-y-4 text-[17px] text-black sm:grid-cols-2">
+            {FREE.map((item) => (
+              <li key={item} className="flex items-start gap-3 border-t border-black/[0.08] pt-4">
+                <span aria-hidden="true" className="mt-[3px] text-[#0B766F]">✓</span>
                 {item}
               </li>
             ))}
           </ul>
-          <a href={APP_URL} className={`${primaryLink} mt-8`}>Open PayaGo</a>
         </div>
-      </Section>
-      <Section title="What we haven't priced yet." status={{ live: false, text: "Coming" }} tone="deep" intro="These aren't open, so there's nothing to pay for yet.">
-        <div className="grid gap-4 md:grid-cols-3">
-          {LATER.map((item) => (
-            <div key={item.title} className="rounded-[24px] border border-dashed border-[#0F172A]/15 p-6">
-              <Status live={false}>Not priced yet</Status>
-              <h3 className="mt-4 font-display text-[19px] font-semibold tracking-[-0.015em] text-[#0F172A]">{item.title}</h3>
-              <p className="mt-2.5 text-[15px] leading-[1.6] text-[#475569]">{item.body}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-8 text-[15px] text-[#64748B]">
-          How partner payments work is set out in our{" "}
-          <Link href="/affiliate-disclosure/" className="text-[#6D4AE8] underline underline-offset-2">affiliate disclosure</Link>.
+        <p className="mt-8 max-w-[40rem] text-[16px] leading-[1.55] text-[#6E6E73]">
+          If we ever add paid extras, we&apos;ll publish the prices before they open, and what you use today stays free. We don&apos;t sell your data.
         </p>
       </Section>
-      <Closing title="Start with your next shared bill.">
-        <a href={APP_URL} className={primaryLink}>Open PayaGo</a>
-        <Link href="/contact/" className={quietLink}>Contact Us</Link>
-      </Closing>
+      <Closing title="Start with your next shared bill." />
       <SiteFooter />
     </main>
   )

@@ -3,8 +3,8 @@ import Link from "next/link"
 import { OptimizedPicture } from "@/components/optimized-picture"
 import { ArrowLeft, Clock, Calendar, MapPin } from "lucide-react"
 import { SiteNav } from "@/components/site/site-nav"
+import { BlogCta } from "@/components/site/blog-cta"
 import { SiteFooter } from "@/components/site/site-footer"
-import { TripsNotice } from "@/components/trips-notice"
 
 export const metadata: Metadata = {
     title: "The 5 Best European Cities for Group Travel in 2026",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
                 url: "https://payago.in/og/blog-best-european-cities-group-travel.jpg",
                 width: 1200,
                 height: 630,
-                alt: "PayaGo AI Group Travel Planning",
+                alt: "PayaGo: split bills with friends",
             },
         ],
     },
@@ -55,7 +55,7 @@ const cities = [
         rank: 1,
         name: "Barcelona, Spain",
         tagline: "The group travel champion",
-        color: "#C9A962",
+        color: "#0B766F",
         image: "/images/travel-santorini.webp",
         imageAlt: "Barcelona coastline and architecture",
         budget: "£85–130",
@@ -97,7 +97,7 @@ const cities = [
         rank: 3,
         name: "Prague, Czech Republic",
         tagline: "Medieval charm, affordable prices",
-        color: "#7C5CFF",
+        color: "#0B766F",
         image: "/images/travel-tokyo.webp",
         imageAlt: "Prague Old Town Square and Charles Bridge",
         budget: "£50–80",
@@ -181,11 +181,10 @@ export default function BlogPost() {
             />
 
             <SiteNav />
-            <TripsNotice />
 
             <div className="max-w-3xl mx-auto px-6 pt-16 pb-24">
                 <div className="mb-3">
-                    <span className="text-xs font-semibold px-3 py-1 rounded-full text-[#8A6D1F] bg-[#C9A962]/10 border border-[#C9A962]/30">
+                    <span className="text-xs font-semibold px-3 py-1 rounded-full text-[#0B766F] bg-[#0B766F]/10 border border-[#0B766F]/30">
                         Destination Guides
                     </span>
                 </div>
@@ -213,8 +212,8 @@ export default function BlogPost() {
                     <OptimizedPicture src="/luxury-travel-destination-aerial-view-of-tropical-.webp" alt="European travel destinations" imgClassName="w-full h-full object-cover" />
                 </div>
 
-                <p className="text-white/75 leading-relaxed text-lg mb-12">
-                    All five cities are well-connected by budget airlines (Ryanair, EasyJet, Wizz Air) with multiple daily flights from major UK and European hubs. All have excellent public transport, so you don&apos;t need taxis. They also work well for PayaGo&apos;s AI itinerary flow, giving groups a clear day-by-day draft to review before booking handoff.
+                <p className="text-[#3A3A3C] leading-relaxed text-lg mb-12">
+                    All five cities are well-connected by budget airlines (Ryanair, EasyJet, Wizz Air) with multiple daily flights from major UK and European hubs. All have excellent public transport, so you don&apos;t need taxis. Wherever you go, PayaGo keeps the group&apos;s shared costs straight, in euros, pounds or any of 10 currencies.
                 </p>
 
                 {/* Cities */}
@@ -292,14 +291,7 @@ export default function BlogPost() {
                     </div>
                 </div>
 
-                <div className="mt-8 p-6 rounded-2xl bg-[#C9A962]/8 border border-[#C9A962]/20">
-                    <p className="text-slate-600 mb-4">
-                        Want a complete day-by-day itinerary for any of these cities — with flight options, hotel ideas, and activities? PayaGo&apos;s AI builds a ready-to-review draft quickly.
-                    </p>
-                    <Link href="/early-access/" className="inline-flex items-center gap-2 bg-gradient-to-r from-[#C9A962] to-[#E5C77D] text-[#1a1a0e] px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity text-sm">
-                        Plan Your Group Trip
-                    </Link>
-                </div>
+                <BlogCta />
             </div>
 
             <SiteFooter />

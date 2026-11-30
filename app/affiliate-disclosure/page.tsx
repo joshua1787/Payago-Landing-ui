@@ -39,7 +39,7 @@ export default function AffiliateDisclosure() {
 
                 <div className="space-y-8 text-slate-600 leading-relaxed text-lg">
 
-                    <div className="p-6 rounded-2xl bg-[#C9A962]/8 border border-[#C9A962]/20">
+                    <div className="p-6 rounded-2xl bg-[#0B766F]/8 border border-[#0B766F]/20">
                         <p className="text-slate-900 font-semibold mb-2">The short version</p>
                         <p className="text-slate-600 text-base">
                             PayaGo may participate in partner or affiliate arrangements with travel booking providers. If you choose to continue to a provider-led booking flow, provider prices, fees, taxes, and terms should be reviewed before checkout. These arrangements may help support the early-access programme.
@@ -87,8 +87,8 @@ export default function AffiliateDisclosure() {
                         <h2 className="text-2xl font-bold text-slate-900 mb-4">5. Contact</h2>
                         <p>
                             For questions about our affiliate relationships, commercial partnerships, or this disclosure, contact us at{" "}
-                            <a href="mailto:partnerships@payago.in" className="text-[#8A6D1F] hover:underline">partnerships@payago.in</a>{" "}
-                            or via our <Link href="/contact" className="text-[#8A6D1F] hover:underline">contact page</Link>.
+                            <a href="mailto:partnerships@payago.in" className="text-[#0B766F] hover:underline">partnerships@payago.in</a>{" "}
+                            or via our <Link href="/contact" className="text-[#0B766F] hover:underline">contact page</Link>.
                         </p>
                     </section>
                 </div>

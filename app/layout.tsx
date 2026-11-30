@@ -9,9 +9,9 @@ import { AnalyticsLoader } from "@/components/analytics-loader"
 
 const siteUrl = "https://payago.in"
 const siteName = "PayaGo"
-const defaultTitle = "PayaGo: split every bill, plan every trip"
+const defaultTitle = "PayaGo: split every bill, free"
 const defaultDescription =
-  "Split bills in a group chat and track your own money today. Shared cards and end-to-end AI trips are coming next."
+  "Split trip, flat and dinner bills with friends, free, with no limit on bills. Settle up in fewer payments and keep track of your own money, in 10 currencies."
 const defaultOgImage = "/og/home.jpg"
 const ogImage = `${siteUrl}${defaultOgImage}`
 const appIcon = "/icon.svg"
@@ -129,15 +129,14 @@ const softwareApplicationSchema = {
   name: siteName,
   url: siteUrl,
   description: defaultDescription,
-  applicationCategory: "TravelApplication",
-  operatingSystem: "Web",
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "iOS, Android, Web",
   offers: {
     "@type": "Offer",
     price: "0",
     priceCurrency: "GBP",
-    availability: "https://schema.org/PreOrder",
-    description:
-      "Free early-access waitlist; final partner pricing and booking terms are reviewed before any provider-led booking.",
+    availability: "https://schema.org/InStock",
+    description: "Free: groups, splitting, settling up and your own spending, with no limit on bills.",
   },
   image: ogImage,
   inLanguage: "en-GB",

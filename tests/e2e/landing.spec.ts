@@ -2,12 +2,9 @@ import { expect, test } from "@playwright/test"
 
 test.use({ locale: "en-GB", timezoneId: "Europe/London" })
 
-test("the trips waitlist opens the early-access page", async ({ page }) => {
-  await page.goto("/how-it-works/")
+test("the early-access page still opens directly", async ({ page }) => {
+  await page.goto("/early-access/")
 
-  await page.getByRole("link", { name: "Join the trips waitlist" }).last().click()
-
-  await expect(page).toHaveURL(/\/early-access\/$/)
   await expect(
     page.getByRole("heading", { name: /welcome to the payago golden passport club/i }),
   ).toBeVisible()
@@ -78,36 +75,20 @@ test("universal QR route redirects to early access with campaign parameters", as
   expect(redirectedUrl.searchParams.get("utm_campaign")).toBe("universal_qr")
 })
 
-test("pricing page says what is free and what is not priced yet", async ({ page }) => {
+test("pricing page says everything is free", async ({ page }) => {
   await page.goto("/pricing/")
 
-  await expect(page.getByRole("heading", { name: "Free to start." })).toBeVisible()
-  await expect(page.getByRole("heading", { name: "What we haven't priced yet." })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Free. Really." })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Everything, for free." })).toBeVisible()
+  await expect(page.getByText("Whole trips")).toHaveCount(0)
 })
 
-test("secondary page conversion CTAs target the early access page", async ({ page }) => {
-  const ctas = [
-    { path: "/how-it-works/", name: "Join the trips waitlist" },
-    { path: "/blog/", name: "Get Early Access" },
-    { path: "/blog/why-we-built-payago/", name: "Get Early Access" },
-    { path: "/blog/best-group-travel-apps-2026/", name: "Get Early Access" },
-    { path: "/blog/how-to-split-travel-costs/", name: "Get Early Access" },
-    { path: "/blog/group-travel-tokyo-itinerary/", name: "Get Early Access" },
-    { path: "/blog/ai-travel-planning-2026/", name: "Get Early Access" },
-    { path: "/blog/barcelona-group-trip-budget/", name: "Get Early Access" },
-    { path: "/blog/best-european-cities-group-travel/", name: "Plan Your Group Trip" },
-  ]
-
-  for (const cta of ctas) {
-    await page.goto(cta.path)
-    await expect(page.getByRole("link", { name: cta.name }).last()).toHaveAttribute(
-      "href",
-      "/early-access/",
-    )
+test("blog guides end with a link to start splitting", async ({ page }) => {
+  for (const path of ["/blog/how-to-split-travel-costs/", "/blog/why-we-built-payago/", "/blog/group-travel-tokyo-itinerary/", "/blog/barcelona-group-trip-budget/", "/blog/best-european-cities-group-travel/"]) {
+    await page.goto(path)
+    await expect(page.getByRole("main").getByRole("link", { name: "Start free" }).first()).toHaveAttribute("href", "https://app.payago.in")
+    await expect(page.getByText(/early access/i)).toHaveCount(0)
   }
-
-  await page.goto("/pricing/")
-  await expect(page.getByRole("link", { name: "Contact Us" })).toHaveAttribute("href", "/contact/")
 })
 
 test("mobile menu opens and exposes navigation links", async ({ page }) => {
@@ -158,12 +139,11 @@ test("a typed expense becomes a split card and plain chat stays chat", async ({ 
   await expect(note).toContainText("stays chat")
 })
 
-test("pages about trips say they are not live yet", async ({ page }) => {
-  for (const path of ["/destinations/", "/destinations/tokyo/", "/blog/ai-travel-planning-2026/", "/trip/"]) {
-    await page.goto(path)
-    await expect(page.getByText("This page talks about whole trips, which are coming.")).toBeVisible()
-  }
-
+test("trip planning pages have moved to splitting pages", async ({ page }) => {
+  await page.goto("/trip/")
+  await expect(page).toHaveURL(/:4173\/$/)
+  await page.goto("/destinations/tokyo/")
+  await expect(page).toHaveURL(/\/blog\/group-travel-tokyo-itinerary\/$/)
 })
 
 test("the nav start button is brand teal on light pages and white over the dark hero", async ({ page }) => {

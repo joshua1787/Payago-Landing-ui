@@ -3,10 +3,10 @@ import type { Metadata } from "next"
 import { LocalExample } from "@/components/site/local-example"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteNav } from "@/components/site/site-nav"
-import { APP_URL, Closing, PageHero, Section, primaryLink, quietLink } from "@/components/site/page-parts"
+import { Closing, PageHero, Section } from "@/components/site/page-parts"
 
 const title = "How it works: PayaGo"
-const description = "How a shared bill works in PayaGo, how to track your own money, and how whole trips will work when they open."
+const description = "How PayaGo works: make a group, add a bill any way you like, split it fairly, settle up, and keep track of your own money."
 
 export const metadata: Metadata = {
   title,
@@ -18,31 +18,28 @@ export const metadata: Metadata = {
 
 type Step = { title: string; body: string; example: string }
 
-const MONEY: Step[] = [
-  { title: "Make a group", body: "Name it, and invite people with a link or a QR code. A flat, a friend group, a weekend away.", example: "Flat 3B, 4 people" },
-  { title: "Type what you spent", body: "Send it like any other message. It becomes a card everyone can see, and you check the split.", example: "£84 dinner" },
-  { title: "Settle up", body: "PayaGo works out the fewest payments. Pay the way you normally do, and mark who has paid.", example: "Sam owes you £48.00" },
-  { title: "Close your day", body: "Paste a bank message, say what it was, and see what's left for today.", example: "£24 left for today" },
-  { title: "Share a wallet, with a card each", body: "Coming next. Friends add money to one wallet and each pays with their own card, and every payment splits itself.", example: "Coming next" },
+const STEPS: Step[] = [
+  { title: "Make a group", body: "A trip, a flat, a dinner club or the family. Invite people with a link or a QR code. They can join in their browser.", example: "Flat 3B, 4 people" },
+  { title: "Add a bill, any way", body: "Type it like a text, say it out loud, scan the receipt, or paste a food delivery order. It becomes a card everyone sees.", example: "£84 dinner" },
+  { title: "Split it fairly", body: "Equally, by shares, by exact amounts, or item by item. Tax, tip and delivery are shared out properly.", example: "£21.00 each" },
+  { title: "Settle up", body: "PayaGo works out the fewest payments. Pay the way you already do, then mark it paid and the other person confirms.", example: "Sam owes you £48.00" },
 ]
 
-const TRIP: Step[] = [
-  { title: "Say the trip", body: "Tell PayaGo where, your budget and who's going, by typing or out loud.", example: "7 days in Japan for 4 friends" },
-  { title: "Choose a plan", body: "AI plans it three ways: basic, standard and premium. Change anything you like.", example: "Basic, Standard, Premium" },
-  { title: "Book it all", body: "Flights, hotels, trains, airport transfers, cabs, car hire, eSIM and things to do, booked in one place.", example: "Everything in one trip" },
-  { title: "Split as you go", body: "The cost divides across the group, the same way your bills do.", example: "Everyone's share, worked out" },
-  { title: "Follow the guide", body: "A voice guide leads the group through the trip.", example: "Your next stop is 10 minutes away" },
+const MINE: Step[] = [
+  { title: "Track your own spending", body: "Paste the message your bank sends, say what it was, and see what's left for today. No bank login.", example: "£24 left for today" },
+  { title: "Ask PayaGo", body: "Ask in plain words, like what you spent on food this month. AI works out the question and PayaGo adds up your real numbers.", example: "£96.40 across 5 orders" },
+  { title: "See your month and year", body: "Where the money went, what came in, and a short note on what changed. Download a PDF any time.", example: "Your November" },
 ]
 
-function Steps({ steps, coming = false }: { steps: Step[]; coming?: boolean }) {
+function Steps({ steps, numbered = true }: { steps: Step[]; numbered?: boolean }) {
   return (
-    <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {steps.map((step, index) => (
-        <li key={step.title} className={`rounded-[24px] p-6 sm:p-7 ${coming ? "border border-dashed border-[#0F172A]/15" : "bg-white border border-[#E6E8EF]"}`}>
-          <p className="font-display text-[15px] font-semibold text-[#6D4AE8]">Step {index + 1}</p>
-          <h3 className="mt-2 font-display text-[22px] font-semibold tracking-[-0.02em] text-[#0F172A]">{step.title}</h3>
-          <p className="mt-2.5 text-[16px] leading-[1.6] text-[#475569]">{step.body}</p>
-          <p className="mt-4 rounded-2xl bg-[#F4F6FB] px-4 py-3 text-[14px] text-[#334155]"><LocalExample text={step.example} /></p>
+        <li key={step.title} className="flex flex-col rounded-[28px] bg-white p-7 ring-1 ring-black/[0.06]">
+          {numbered && <p className="font-display text-[15px] font-semibold text-[#0B766F]">Step {index + 1}</p>}
+          <h3 className="mt-2 font-display text-[22px] font-semibold tracking-[-0.02em] text-black">{step.title}</h3>
+          <p className="mt-2.5 flex-1 text-[16px] leading-[1.55] text-[#6E6E73]">{step.body}</p>
+          <p className="mt-5 rounded-2xl bg-[#F5F5F7] px-4 py-3 font-display text-[15px] font-semibold text-black"><LocalExample text={step.example} /></p>
         </li>
       ))}
     </ol>
@@ -53,19 +50,18 @@ export default function HowItWorksPage() {
   return (
     <main className="min-h-screen">
       <SiteNav />
-      <PageHero title="Your trips. Your money.">
-        <p>How each one works, step by step. You type what you&apos;d say, and PayaGo does the rest.</p>
+      <PageHero title="How PayaGo works.">
+        <p>Four steps for any shared bill, and a few more for your own money. You type what you&apos;d say, and PayaGo does the maths.</p>
       </PageHero>
-      <Section title="End-to-end trips." status={{ live: false, text: "Coming" }} intro="This is how trips are meant to work. They aren't open yet.">
-        <Steps steps={TRIP} coming />
+      <Section title="Shared bills, in four steps." tone="deep">
+        <Steps steps={STEPS} />
       </Section>
-      <Section title="Split &amp; Wallet." status={{ live: true, text: "Live today, cards coming next" }}>
-        <Steps steps={MONEY} />
+      <Section title="Your own money, alongside." intro="The same app keeps track of what you spend on your own.">
+        <div className="[&_ol]:lg:grid-cols-3">
+          <Steps steps={MINE} numbered={false} />
+        </div>
       </Section>
-      <Closing title="Try it on your next bill.">
-        <a href={APP_URL} className={primaryLink}>Open PayaGo</a>
-        <a href="/early-access/" className={quietLink}>Join the trips waitlist</a>
-      </Closing>
+      <Closing title="Try it on your next bill." />
       <SiteFooter />
     </main>
   )

@@ -218,7 +218,7 @@ export default function PrivacyPolicy() {
                 <p className="text-slate-500 text-sm mb-2">Last updated: November 2026</p>
                 <p className="text-slate-500 text-sm mb-12">PayaGo Ltd · Registered in England & Wales</p>
 
-                <div className="p-6 rounded-2xl bg-[#C9A962]/8 border border-[#C9A962]/20 mb-12">
+                <div className="p-6 rounded-2xl bg-[#0B766F]/8 border border-[#0B766F]/20 mb-12">
                     <p className="text-slate-900 font-semibold mb-2">The short version</p>
                     <p className="text-slate-600 text-base leading-relaxed">
                         We collect your email to send early access updates. When the app launches, we collect only what we need to provide the service. We use AI providers to generate itinerary suggestions. We do not use your waitlist email to train AI models. Trip prompts may be processed by our AI providers to generate itinerary suggestions, subject to our provider and privacy controls. We never sell your data. You can request deletion at any time by emailing privacy@payago.in.
@@ -231,7 +231,7 @@ export default function PrivacyPolicy() {
                     <ol className="space-y-2">
                         {sections.map((s) => (
                             <li key={s.id}>
-                                <a href={`#${s.id}`} className="text-slate-500 hover:text-[#8A6D1F] transition-colors text-sm">
+                                <a href={`#${s.id}`} className="text-slate-500 hover:text-[#0B766F] transition-colors text-sm">
                                     {s.title}
                                 </a>
                             </li>
@@ -254,7 +254,7 @@ export default function PrivacyPolicy() {
                                     <ul className="space-y-2">
                                         {sub.items.map((item, j) => (
                                             <li key={j} className="flex items-start gap-2 text-sm">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-[#C9A962]/60 flex-shrink-0 mt-2" />
+                                                <span className="w-1.5 h-1.5 rounded-full bg-[#0B766F]/60 flex-shrink-0 mt-2" />
                                                 {item}
                                             </li>
                                         ))}
@@ -295,7 +295,7 @@ export default function PrivacyPolicy() {
                                 <ul className="space-y-2 mt-4">
                                     {section.list.map((item, i) => (
                                         <li key={i} className="flex items-start gap-2 text-sm">
-                                            <span className="w-1.5 h-1.5 rounded-full bg-[#C9A962]/60 flex-shrink-0 mt-2" />
+                                            <span className="w-1.5 h-1.5 rounded-full bg-[#0B766F]/60 flex-shrink-0 mt-2" />
                                             {item}
                                         </li>
                                     ))}
@@ -316,7 +316,7 @@ export default function PrivacyPolicy() {
                     <Link href="/affiliate-disclosure" className="text-slate-500 hover:text-slate-900 transition-colors text-sm">
                         Affiliate Disclosure →
                     </Link>
-                    <a href="mailto:privacy@payago.in" className="text-[#8A6D1F] hover:underline text-sm">
+                    <a href="mailto:privacy@payago.in" className="text-[#0B766F] hover:underline text-sm">
                         privacy@payago.in
                     </a>
                 </div>

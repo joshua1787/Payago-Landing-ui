@@ -3,8 +3,8 @@ import Link from "next/link"
 import { OptimizedPicture } from "@/components/optimized-picture"
 import { ArrowLeft, Clock, Calendar } from "lucide-react"
 import { SiteNav } from "@/components/site/site-nav"
+import { BlogCta } from "@/components/site/blog-cta"
 import { SiteFooter } from "@/components/site/site-footer"
-import { TripsNotice } from "@/components/trips-notice"
 
 export const metadata: Metadata = {
     title: "How to Split Travel Costs in a Group (Without the Drama)",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
                 url: "https://payago.in/og/blog-how-to-split-travel-costs.jpg",
                 width: 1200,
                 height: 630,
-                alt: "PayaGo AI Group Travel Planning",
+                alt: "PayaGo: split bills with friends",
             },
         ],
     },
@@ -58,7 +58,6 @@ export default function BlogPost() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
             <SiteNav />
-            <TripsNotice />
             <div className="max-w-3xl mx-auto px-6 pt-16 pb-24">
                 <div className="mb-3">
                     <span className="text-xs font-semibold px-3 py-1 rounded-full text-[#0F8F6E] bg-[#4AD7A2]/10 border border-[#4AD7A2]/30">Group Travel Tips</span>
@@ -74,7 +73,7 @@ export default function BlogPost() {
                 <div className="rounded-2xl overflow-hidden mb-12 aspect-video bg-slate-100 border border-slate-100">
                     <OptimizedPicture src="/images/travel-friends.webp" alt="Group of friends travelling together" imgClassName="w-full h-full object-cover" />
                 </div>
-                <div className="space-y-8 text-white/75 leading-relaxed text-lg">
+                <div className="space-y-8 text-[#3A3A3C] leading-relaxed text-lg">
                     <p>
                         Money is the number one cause of group travel conflict. Not the accommodation, not the flight times, not even the itinerary disagreements. It&apos;s the money. Specifically: who paid what, who owes what, and the slow build of resentment when one person consistently picks up tabs and never quite gets fully paid back.
                     </p>
@@ -101,9 +100,9 @@ export default function BlogPost() {
                     <h2 className="text-2xl font-bold text-slate-900 mt-12 mb-4">The 4 methods — ranked by fairness</h2>
                     <div className="space-y-4">
                         {[
-                            { rank: "Best", method: "Everyone sees their own share before booking", detail: "PayaGo's approach. Each person sees their estimated share before booking handoff, so the group can coordinate without one person fronting the full cost. This reduces the core dynamic that causes resentment.", color: "#4AD7A2" },
-                            { rank: "Good", method: "Splitwise / Tricount app tracking", detail: "Works well for trips where costs are genuinely variable. Track everything, settle at the end. Main downside: someone still has to front the costs.", color: "#C9A962" },
-                            { rank: "OK", method: "Rotating who pays", detail: "Each person pays for one dinner, one activity etc. Works in practice if the amounts are similar, but breaks down with big-ticket items like boat charters.", color: "#7C5CFF" },
+                            { rank: "Best", method: "Log every cost as it happens, in one shared place", detail: "Each person adds what they pay, the moment they pay it, and everyone sees their running share. At the end, the app works out the fewest payments to settle up. This is how PayaGo works.", color: "#4AD7A2" },
+                            { rank: "Good", method: "Splitwise / Tricount app tracking", detail: "Works well for trips where costs are genuinely variable. Track everything, settle at the end. Main downside: someone still has to front the costs.", color: "#0B766F" },
+                            { rank: "OK", method: "Rotating who pays", detail: "Each person pays for one dinner, one activity etc. Works in practice if the amounts are similar, but breaks down with big-ticket items like boat charters.", color: "#0B766F" },
                             { rank: "Avoid", method: "One person pays everything, gets paid back", detail: "This is how most groups default — and it's the worst option. The payer takes on financial risk, the stress of chasing people, and often loses money when someone inevitably shorts them.", color: "#FF6B6B" },
                         ].map((item) => (
                             <div key={item.rank} className="flex gap-4 p-5 rounded-xl bg-slate-50 border border-slate-100">
@@ -121,32 +120,26 @@ export default function BlogPost() {
                     <div className="space-y-3 my-6">
                         {[
                             "What's the actual budget? (Be specific: £400 per person total, not 'medium budget')",
-                            "Who's paying what upfront, and what&apos;s the repayment timeline? (Within 48 hours, not 'whenever')",
+                            "Who's paying what upfront, and what's the repayment timeline? (Within 48 hours, not 'whenever')",
                             "Are we splitting everything equally or by what each person did/ordered?",
                             "What happens if someone needs to drop out after booking?",
                         ].map((q, i) => (
                             <div key={i} className="flex items-start gap-3 text-slate-600 text-sm">
-                                <span className="w-5 h-5 rounded-full bg-[#C9A962]/20 flex items-center justify-center flex-shrink-0 text-[#8A6D1F] text-xs font-bold mt-0.5">{i + 1}</span>
+                                <span className="w-5 h-5 rounded-full bg-[#0B766F]/20 flex items-center justify-center flex-shrink-0 text-[#0B766F] text-xs font-bold mt-0.5">{i + 1}</span>
                                 {q}
                             </div>
                         ))}
                     </div>
 
-                    <h2 className="text-2xl font-bold text-slate-900 mt-12 mb-4">How PayaGo keeps shares coordinated</h2>
+                    <h2 className="text-2xl font-bold text-slate-900 mt-12 mb-4">How PayaGo keeps it fair</h2>
                     <p>
-                        PayaGo is built around split-cost visibility and coordination. When your group agrees on a trip plan, each person can see their estimated share (for example, £780 each, not £3,120 from one person) before provider-led handoff, so one friend does not have to carry the full amount.
+                        Make a group for the trip and add each cost as it happens: type &ldquo;dinner 84&rdquo;, say it out loud, scan the receipt or paste a delivery order. Split each one equally, by shares, by exact amounts or item by item, so the person who only had water doesn&apos;t pay for the cocktails.
                     </p>
                     <p>
-                        Nobody has to be the default trip banker. The aim is clearer visibility before provider checkout, less chasing, and fewer awkward repayment conversations.
+                        Everyone sees their running share. At the end, PayaGo works out the fewest payments to settle up, and each person marks theirs paid. Nobody has to be the default trip banker.
                     </p>
 
-                    <div className="mt-12 p-6 rounded-2xl bg-[#C9A962]/8 border border-[#C9A962]/20">
-                        <p className="text-slate-900 font-semibold mb-2">Plan your next group trip — costs coordinated from the start.</p>
-                        <p className="text-slate-600 text-sm mb-4">AI suggests the itinerary, your group votes, and everyone can see their share before provider booking handoff. Launching early access phase.</p>
-                        <Link href="/early-access/" className="inline-flex items-center gap-2 bg-gradient-to-r from-[#C9A962] to-[#E5C77D] text-[#1a1a0e] px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity text-sm">
-                            Get Early Access
-                        </Link>
-                    </div>
+                    <BlogCta />
                 </div>
             </div>
             <SiteFooter />

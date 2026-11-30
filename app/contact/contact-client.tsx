@@ -25,10 +25,10 @@ const contactMethods = [
     {
         icon: Mail,
         title: "Support",
-        description: "Email the launch support inbox",
+        description: "Questions about the app or your account",
         value: "support@payago.in",
         link: "mailto:support@payago.in",
-        color: "#C9A962",
+        color: "#0B766F",
     },
     {
         icon: Mail,
@@ -41,7 +41,7 @@ const contactMethods = [
     {
         icon: MessageCircle,
         title: "Product questions",
-        description: "Early-access feedback and product help",
+        description: "Feedback and ideas for the app",
         value: "Email the product team",
         link: "mailto:support@payago.in?subject=PayaGo%20product%20question",
         color: "#00D4FF",
@@ -49,7 +49,7 @@ const contactMethods = [
     {
         icon: MapPin,
         title: "Registered base",
-        description: "Launch team location",
+        description: "PayaGo Ltd, England and Wales",
         value: "London, United Kingdom",
         link: "mailto:support@payago.in?subject=PayaGo%20London%20enquiry",
         color: "#4AD7A2",
@@ -220,10 +220,7 @@ export function ContactClient() {
 
                 <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
                     <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 mb-6">
-                        Get in
-                        <span className="bg-gradient-to-r from-[#C9A962] to-[#E5C77D] bg-clip-text text-transparent ml-3">
-                            touch
-                        </span>
+                        Get in touch
                     </h1>
                     <p className="text-xl text-slate-600 max-w-2xl mx-auto">
                         Have a question? Send us a message or use the direct inboxes below.
@@ -260,7 +257,7 @@ export function ContactClient() {
                                     </div>
                                     <h3 className="text-lg font-bold text-slate-900 mb-1">{method.title}</h3>
                                     <p className="text-slate-500 text-sm mb-3">{method.description}</p>
-                                    <p className="text-slate-600 font-medium group-hover:text-[#8A6D1F] transition-colors">
+                                    <p className="text-slate-600 font-medium group-hover:text-[#0B766F] transition-colors">
                                         {method.value}
                                     </p>
                                 </a>
@@ -289,7 +286,7 @@ export function ContactClient() {
                                             value={formData.name}
                                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                             required
-                                            className="w-full bg-slate-100 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C9A962]/50 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left]"
+                                            className="w-full bg-slate-100 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B766F]/50 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left]"
                                             placeholder="John Doe"
                                         />
                                     </div>
@@ -300,7 +297,7 @@ export function ContactClient() {
                                             value={formData.email}
                                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                             required
-                                            className="w-full bg-slate-100 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C9A962]/50 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left]"
+                                            className="w-full bg-slate-100 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B766F]/50 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left]"
                                             placeholder="john@example.com"
                                         />
                                     </div>
@@ -312,7 +309,7 @@ export function ContactClient() {
                                         <select
                                             value={formData.department}
                                             onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                                            className="w-full bg-slate-100 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#C9A962]/50 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left] appearance-none cursor-pointer"
+                                            className="w-full bg-slate-100 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B766F]/50 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left] appearance-none cursor-pointer"
                                         >
                                             {departments.map((dept) => (
                                                 <option key={dept.value} value={dept.value} className="bg-white text-slate-900">
@@ -328,7 +325,7 @@ export function ContactClient() {
                                             value={formData.subject}
                                             onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                                             required
-                                            className="w-full bg-slate-100 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C9A962]/50 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left]"
+                                            className="w-full bg-slate-100 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B766F]/50 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left]"
                                             placeholder="How can we help?"
                                         />
                                     </div>
@@ -341,7 +338,7 @@ export function ContactClient() {
                                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                                         required
                                         rows={6}
-                                        className="w-full bg-slate-100 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C9A962]/50 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left] resize-none"
+                                        className="w-full bg-slate-100 border border-slate-200 rounded-xl px-5 py-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B766F]/50 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left] resize-none"
                                         placeholder="Tell us more about your inquiry..."
                                     />
                                 </div>
@@ -349,7 +346,7 @@ export function ContactClient() {
                                 <button
                                     type="submit"
                                     disabled={status === "loading"}
-                                    className="w-full bg-gradient-to-r from-[#C9A962] to-[#E5C77D] text-[#1E3A5F] py-4 rounded-xl font-semibold hover:opacity-90 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left] flex items-center justify-center gap-2 disabled:opacity-50"
+                                    className="w-full bg-[#0B766F] text-white py-4 rounded-xl font-semibold hover:opacity-90 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left] flex items-center justify-center gap-2 disabled:opacity-50"
                                 >
                                     {status === "loading" ? (
                                         <span className="w-5 h-5 border-2 border-[#1E3A5F]/30 border-t-[#1E3A5F] rounded-full animate-spin" />
@@ -394,7 +391,7 @@ export function ContactClient() {
                                         setStatus("idle")
                                         setFeedback("")
                                     }}
-                                    className="text-[#8A6D1F] font-medium hover:underline"
+                                    className="text-[#0B766F] font-medium hover:underline"
                                 >
                                     Send another message
                                 </button>
@@ -407,7 +404,7 @@ export function ContactClient() {
             {/* FAQ Teaser */}
             <section className="py-24 border-t border-slate-100">
                 <div className="max-w-4xl mx-auto px-6 text-center">
-                    <Clock className="w-12 h-12 text-[#8A6D1F] mx-auto mb-6" />
+                    <Clock className="w-12 h-12 text-[#0B766F] mx-auto mb-6" />
                     <h2 className="text-3xl font-bold text-slate-900 mb-4">Need an answer now?</h2>
                     <p className="text-slate-600 mb-8">Check our FAQ for instant answers to common questions.</p>
                     <Link

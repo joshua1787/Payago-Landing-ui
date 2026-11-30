@@ -40,7 +40,6 @@ export default function Page() {
           <p>
             Splitwise is a good app, but its free plan limits how many expenses you can add each day and keeps some features for its paid plan. PayaGo splits trip, flat and group bills for free, with no cap.
           </p>
-          <StoreButtons />
         </PageHero>
         <Section title="Why groups switch to PayaGo." intro="Everything you need to split with friends, free.">
           <ItemGrid items={REASONS} />

@@ -7,7 +7,6 @@ import { Menu, X } from "lucide-react"
 
 import { captureEvent } from "@/lib/analytics"
 import { PayagoWordmark } from "@/components/payago-wordmark"
-import { TripsNotice } from "@/components/trips-notice"
 
 export function Navbar() {
     const [isOpen, setIsOpen] = useState(false)
@@ -71,7 +70,7 @@ export function Navbar() {
                 </div>
             </div>
 
-            {aboutTrips && <TripsNotice />}
+            {null}
 
             {/* Mobile Menu */}
             {isOpen && (

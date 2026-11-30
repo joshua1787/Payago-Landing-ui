@@ -6,13 +6,13 @@ import { SiteFooter } from "@/components/site/site-footer"
 
 export const metadata: Metadata = {
     title: "Careers — PayaGo",
-    description: "Join the PayaGo team as we build a launch-stage group travel coordination product.",
+    description: "Join the PayaGo team building the free app people use to split money with friends, flatmates and family.",
     alternates: {
         canonical: "https://payago.in/careers",
     },
     openGraph: {
         title: "Careers — PayaGo",
-        description: "Join the PayaGo team as we build a launch-stage group travel coordination product.",
+        description: "Join the PayaGo team building the free app people use to split money with friends, flatmates and family.",
         url: "https://payago.in/careers",
         siteName: "PayaGo",
         type: "website",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "Careers — PayaGo",
-        description: "Join the PayaGo team as we build a launch-stage group travel coordination product.",
+        description: "Join the PayaGo team building the free app people use to split money with friends, flatmates and family.",
         images: ["https://payago.in/og/careers.jpg"],
     },
 }
@@ -65,7 +65,7 @@ const openings = [
         department: "Engineering",
         location: "Remote (UK/EU)",
         type: "Full-time",
-        description: "Build reliable provider handoff and cost coordination foundations for our early-access travel product.",
+        description: "Build the ledger, settle-up and AI services behind PayaGo's group splitting and personal money tools.",
     },
     {
         title: "Senior iOS Engineer",
@@ -79,14 +79,14 @@ const openings = [
         department: "Engineering",
         location: "Remote (UK/EU)",
         type: "Full-time",
-        description: "Build the Android experience for early users planning trips with friends.",
+        description: "Build the Android experience for people splitting bills with friends, flatmates and family.",
     },
     {
         title: "Product Designer",
         department: "Design",
         location: "Remote (UK/EU)",
         type: "Full-time",
-        description: "Design intuitive, delightful travel-planning flows that make group decisions feel simple.",
+        description: "Design simple, delightful flows that make splitting money with other people feel effortless.",
     },
     {
         title: "Head of Marketing",
@@ -156,15 +156,11 @@ export default function CareersPage() {
                         </span>
                         <span className="text-sm font-medium text-[#0F8F6E]">Building the early team</span>
                     </div>
-                    <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 mb-8">
-                        Build the launch-stage product for
-                        <span className="bg-gradient-to-r from-[#C9A962] to-[#E5C77D] bg-clip-text text-transparent block mt-2">
-                            group travel coordination
-                        </span>
+                    <h1 className="font-display text-[clamp(2.6rem,7vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-black mb-8">
+                        Help build the app people split money with.
                     </h1>
                     <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                        Join a team of passionate builders solving real group-travel coordination problems.
-                        We're an early-stage team shaping the first version of PayaGo with early testers and product feedback.
+                        A small team building PayaGo for people around the world: splitting bills, settling up and tracking their own money.
                     </p>
                 </div>
             </section>
@@ -180,8 +176,8 @@ export default function CareersPage() {
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                         {values.map((value, index) => (
                             <div key={index} className="text-center">
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#C9A962]/20 to-[#C9A962]/5 flex items-center justify-center mx-auto mb-4">
-                                    <span className="text-2xl font-bold text-[#8A6D1F]">{index + 1}</span>
+                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0B766F]/20 to-[#0B766F]/5 flex items-center justify-center mx-auto mb-4">
+                                    <span className="text-2xl font-bold text-[#0B766F]">{index + 1}</span>
                                 </div>
                                 <h3 className="text-xl font-bold text-slate-900 mb-2">{value.title}</h3>
                                 <p className="text-slate-500 text-sm leading-relaxed">{value.description}</p>
@@ -207,8 +203,8 @@ export default function CareersPage() {
                                     key={index}
                                     className="p-8 rounded-2xl bg-slate-50 border border-slate-100"
                                 >
-                                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#C9A962]/10 mb-6">
-                                        <Icon className="w-6 h-6 text-[#8A6D1F]" />
+                                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#0B766F]/10 mb-6">
+                                        <Icon className="w-6 h-6 text-[#0B766F]" />
                                     </div>
                                     <h3 className="text-xl font-bold text-slate-900 mb-2">{benefit.title}</h3>
                                     <p className="text-slate-500 leading-relaxed">{benefit.description}</p>
@@ -231,12 +227,12 @@ export default function CareersPage() {
                         {openings.map((job, index) => (
                             <div
                                 key={index}
-                                className="group p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#C9A962]/30 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left] duration-300 cursor-pointer hover:-translate-x-1"
+                                className="group p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#0B766F]/30 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left] duration-300 cursor-pointer hover:-translate-x-1"
                             >
                                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                                     <div className="flex-1">
                                         <div className="flex flex-wrap items-center gap-3 mb-2">
-                                            <h3 className="text-xl font-bold text-slate-900 group-hover:text-[#8A6D1F] transition-colors">
+                                            <h3 className="text-xl font-bold text-slate-900 group-hover:text-[#0B766F] transition-colors">
                                                 {job.title}
                                             </h3>
                                             <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs">
@@ -255,7 +251,7 @@ export default function CareersPage() {
                                             </span>
                                         </div>
                                     </div>
-                                    <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-[#8A6D1F] transition-colors flex-shrink-0" />
+                                    <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-[#0B766F] transition-colors flex-shrink-0" />
                                 </div>
                             </div>
                         ))}

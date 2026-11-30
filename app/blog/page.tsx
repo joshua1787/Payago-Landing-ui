@@ -1,16 +1,16 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowLeft, Clock, Calendar, ArrowRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { SiteNav } from "@/components/site/site-nav"
 import { SiteFooter } from "@/components/site/site-footer"
-import { TripsNotice } from "@/components/trips-notice"
+import { Closing, PageHero } from "@/components/site/page-parts"
 
 export const metadata: Metadata = {
     title: "Travel Blog — Group Trip Tips, AI Travel Guides & Destination Inspiration",
-    description: "Discover the best destinations for group travel, how AI is transforming trip planning, and expert guides to help your next group adventure go smoothly.",
+    description: "Guides for splitting costs fairly on group trips, in shared flats and between friends, plus group trip budgets for popular cities.",
     openGraph: {
         title: "PayaGo Travel Blog — Group Trip Tips & Destination Guides",
-        description: "Discover the best destinations for group travel, how AI is transforming trip planning, and expert guides to help your next group adventure go smoothly.",
+        description: "Guides for splitting costs fairly on group trips, in shared flats and between friends, plus group trip budgets for popular cities.",
         url: "https://payago.in/blog",
         type: "website",
         images: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "PayaGo travel planning blog",
-        description: "Practical notes on AI trip planning, group budgets, and city itineraries.",
+        description: "Practical guides to splitting costs, group budgets and city trips.",
         images: ["https://payago.in/og/blog.jpg"],
     },
     alternates: {
@@ -35,16 +35,6 @@ export const metadata: Metadata = {
 
 const articles = [
     {
-        title: "How AI is Changing Group Travel Planning in 2026",
-        date: "February 15, 2026",
-        dateISO: "2026-02-15",
-        readTime: "6 min",
-        excerpt: "Group trips can take hours of research and coordination. AI travel tools are turning that work into faster, review-ready plans.",
-        slug: "ai-travel-planning-2026",
-        category: "AI & Technology",
-        categoryColor: "#7C5CFF",
-    },
-    {
         title: "The 5 Best European Cities for Group Travel in 2026",
         date: "February 12, 2026",
         dateISO: "2026-02-12",
@@ -52,17 +42,7 @@ const articles = [
         excerpt: "Barcelona, Lisbon, Prague, Amsterdam, Budapest — ranked by walkability, group activities, accommodation value, and how easy they are to coordinate. With example budget ranges.",
         slug: "best-european-cities-group-travel",
         category: "Destination Guides",
-        categoryColor: "#C9A962",
-    },
-    {
-        title: "Best Group Travel Planning Apps of 2026 — Compared",
-        date: "March 10, 2026",
-        dateISO: "2026-03-10",
-        readTime: "7 min",
-        excerpt: "Honest comparison of TripIt, Wanderlog, Google Trips, and PayaGo. What each does well, what it doesn't, and which one actually solves the group planning problem.",
-        slug: "best-group-travel-apps-2026",
-        category: "AI & Technology",
-        categoryColor: "#7C5CFF",
+        categoryColor: "#0B766F",
     },
     {
         title: "How to Split Travel Costs in a Group (Without the Drama)",
@@ -82,7 +62,7 @@ const articles = [
         excerpt: "Everything you need to plan a Tokyo group trip: day-by-day itinerary, budget breakdown (£620–980/person), transport guide, and must-book experiences.",
         slug: "group-travel-tokyo-itinerary",
         category: "Destination Guides",
-        categoryColor: "#C9A962",
+        categoryColor: "#0B766F",
     },
     {
         title: "Barcelona Group Trip: What It Can Cost in 2026",
@@ -92,7 +72,7 @@ const articles = [
         excerpt: "Example Barcelona budget ranges in 2026: flights, hotels by neighbourhood, food budgets, and activities. With a sample 5-day budget breakdown for a group of 6.",
         slug: "barcelona-group-trip-budget",
         category: "Destination Guides",
-        categoryColor: "#C9A962",
+        categoryColor: "#0B766F",
     },
     {
         title: "Why We Built PayaGo",
@@ -126,85 +106,27 @@ export default function BlogIndex() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
             />
-
             <SiteNav />
-            <TripsNotice />
-
-            {/* Hero */}
-            <section className="relative py-24 overflow-hidden">
-                <div className="absolute inset-0">
-                </div>
-                <div className="relative z-10 max-w-4xl mx-auto px-6">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#C9A962]/10 border border-[#C9A962]/20 mb-8">
-                        <span className="w-2 h-2 bg-[#C9A962] rounded-full" />
-                        <span className="text-sm font-medium text-[#8A6D1F]">Travel insights from the PayaGo team</span>
-                    </div>
-                    <h1 className="text-5xl lg:text-6xl font-bold text-slate-900 mb-6 leading-tight">
-                        The Travel Blog
-                    </h1>
-                    <p className="text-xl text-slate-500 max-w-2xl">
-                        Destination guides, AI travel tips, and everything you need to plan better group trips.
-                    </p>
-                </div>
-            </section>
-
-            {/* Articles */}
-            <section className="py-8 border-t border-slate-100">
-                <div className="max-w-4xl mx-auto px-6">
-                    <div className="space-y-6">
-                        {articles.map((article) => (
-                            <Link
-                                key={article.slug}
-                                href={`/blog/${article.slug}`}
-                                className="group block bg-slate-50 border border-slate-100 rounded-2xl p-8 hover:bg-slate-50 hover:border-slate-200 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left] duration-300"
-                            >
-                                <div className="flex flex-wrap items-center gap-4 mb-4">
-                                    <span
-                                        className="text-xs font-semibold px-3 py-1 rounded-full"
-                                        style={{ color: article.categoryColor, background: `${article.categoryColor}15`, border: `1px solid ${article.categoryColor}30` }}
-                                    >
-                                        {article.category}
-                                    </span>
-                                    <div className="flex items-center gap-3 text-sm text-slate-400">
-                                        <span className="flex items-center gap-1.5">
-                                            <Calendar className="w-3.5 h-3.5" />
-                                            <time dateTime={article.dateISO}>{article.date}</time>
-                                        </span>
-                                        <span className="w-1 h-1 rounded-full bg-white/20" />
-                                        <span className="flex items-center gap-1.5">
-                                            <Clock className="w-3.5 h-3.5" />
-                                            {article.readTime} read
-                                        </span>
-                                    </div>
-                                </div>
-                                <h2 className="text-2xl font-bold text-slate-900 mb-3 group-hover:text-[#8A6D1F] transition-colors leading-snug">
-                                    {article.title}
-                                </h2>
-                                <p className="text-slate-500 leading-relaxed max-w-2xl">{article.excerpt}</p>
-                                <div className="mt-6 font-medium text-[#8A6D1F] flex items-center gap-2 group-hover:gap-3 transition-[background-color,border-color,box-shadow,color,max-height,opacity,transform,width,left] text-sm">
-                                    Read Article <ArrowRight className="w-4 h-4" />
-                                </div>
-                            </Link>
-                        ))}
-                    </div>
+            <PageHero title="The PayaGo blog." actions={false}>
+                <p>Guides to splitting costs fairly, on trips, in shared flats and between friends.</p>
+            </PageHero>
+            <section data-nav="light" className="bg-white px-6 pb-24">
+                <div className="mx-auto max-w-4xl divide-y divide-black/[0.08] border-y border-black/[0.08]">
+                    {articles.map((article) => (
+                        <Link key={article.slug} href={`/blog/${article.slug}`} className="group block py-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B766F]">
+                            <p className="flex flex-wrap items-center gap-3 text-[14px] text-[#86868B]">
+                                <span className="font-medium text-[#0B766F]">{article.category}</span>
+                                <time dateTime={article.dateISO}>{article.date}</time>
+                                <span>{article.readTime} read</span>
+                            </p>
+                            <h2 className="mt-3 font-display text-[clamp(1.6rem,3.4vw,2.4rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-black group-hover:text-[#0B766F]">{article.title}</h2>
+                            <p className="mt-3 max-w-2xl text-[17px] leading-[1.55] text-[#6E6E73]">{article.excerpt}</p>
+                            <p className="mt-5 flex items-center gap-2 text-[16px] font-medium text-[#0B766F]">Read the guide <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></p>
+                        </Link>
+                    ))}
                 </div>
             </section>
-
-            {/* CTA */}
-            <section className="py-24 border-t border-slate-100 mt-16">
-                <div className="max-w-4xl mx-auto px-6 text-center">
-                    <h2 className="text-3xl font-bold text-slate-900 mb-4">Ready to plan your next group trip?</h2>
-                    <p className="text-slate-500 mb-8">AI drafts the itinerary. Your group votes. PayaGo keeps booking handoff coordinated.</p>
-                    <Link
-                        href="/early-access/"
-                        className="inline-flex items-center gap-2 bg-gradient-to-r from-[#C9A962] to-[#E5C77D] text-[#1a1a0e] px-8 py-4 rounded-xl font-semibold hover:opacity-90 transition-opacity"
-                    >
-                        Get Early Access
-                        <ArrowRight className="w-4 h-4" />
-                    </Link>
-                </div>
-            </section>
-
+            <Closing title="Split your next trip, free." />
             <SiteFooter />
         </main>
     )
