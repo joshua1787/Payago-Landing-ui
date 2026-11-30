@@ -277,20 +277,17 @@ export function Journey() {
 
         <div ref={setPanel("hero")} className={panelClass}>
           <div className="max-w-[34rem]">
-            <h1 className={`${headline} text-[clamp(2.9rem,5vw,4.6rem)] leading-[1.02]`}>
-              <span className="block">Plan every trip.</span>
-              <span className="pg-open-late block w-fit bg-gradient-to-r from-[#1b2150] via-[#5B34C4] to-[#C47C12] bg-clip-text text-transparent">Split every bill.</span>
-            </h1>
-            <p className={`${body} pg-open-later lg:max-w-[27rem]`}>Say where you want to go. AI plans the whole trip, you book it all in one app, and the cost splits across the group. Trips are coming. Splitting works today.</p>
-            <div className="pg-open-later mt-8 flex flex-wrap items-center gap-3">
+            <Status live={false}>Coming next</Status>
+            <h2 className={`${headline} mt-4 text-[clamp(2.6rem,5vw,4.4rem)] leading-[1.02]`}>
+              <span className="block">Next: plan every trip.</span>
+              <span className="block w-fit bg-gradient-to-r from-[#1b2150] via-[#5B34C4] to-[#C47C12] bg-clip-text text-transparent">Split it like a bill.</span>
+            </h2>
+            <p className={`${body} lg:max-w-[27rem]`}>Say where you want to go. AI plans the trip, you book it all in one app, and the cost splits across the group the way your bills already do.</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="/early-access/" className="rounded-full bg-[#1b2150] px-7 py-3.5 font-display text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
                 Join the trips waitlist
               </a>
-              <a href={APP_URL} className="rounded-full border border-[#0F172A]/15 bg-white/70 px-6 py-3.5 font-display text-[15px] font-semibold text-[#0F172A] transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
-                Split a bill today
-              </a>
             </div>
-            <p className="pg-open-later mt-5 text-[14px] leading-[1.45] text-[#475569]">Free to start, in the UK and India. Works in your browser or on Android.</p>
           </div>
         </div>
 

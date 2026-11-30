@@ -9,9 +9,9 @@ import { Menu, X } from "lucide-react"
 import { captureEvent } from "@/lib/analytics"
 
 const LINKS: { name: string; href: string }[] = [
+  { name: "Split bills", href: "/#split" },
   { name: "How it works", href: "/how-it-works/" },
   { name: "Trips", href: "/#chapter-trips" },
-  { name: "Split & Wallet", href: "/#chapter-type" },
   { name: "Pricing", href: "/pricing/" },
   { name: "About", href: "/about/" },
   { name: "Blog", href: "/blog/" },

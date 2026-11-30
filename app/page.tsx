@@ -2,9 +2,9 @@ import type { Metadata } from "next"
 
 import { HomePage } from "@/components/home/home-page"
 
-const title = "PayaGo: plan every trip, split every bill"
+const title = "PayaGo: split trip and flat bills with friends, free"
 const description =
-  "End-to-end AI trips are coming to PayaGo: plan it, book flights and hotels, and split it with the group. Splitting bills and tracking your own money work today, in the UK and India."
+  "Split bills with friends, flatmates and trip groups. Free, with no cap on how many bills you add. Type a bill in the group chat, see who owes whom, and settle up. On iPhone, Android and the web, in the UK and India."
 
 export const metadata: Metadata = {
   title,

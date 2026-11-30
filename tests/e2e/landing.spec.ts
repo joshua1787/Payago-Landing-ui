@@ -141,7 +141,7 @@ test("cookie banner can be dismissed and persists declined consent", async ({ pa
 test("the home page says what is live and sends people to the app", async ({ page }) => {
   await page.goto("/")
 
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Plan every trip")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Split trip and flat bills")
   await expect(page.getByRole("link", { name: "Open PayaGo" }).first()).toHaveAttribute("href", "https://app.payago.in")
 })
 
@@ -200,11 +200,11 @@ test.describe("a visitor in India", () => {
   })
 })
 
-test("the home page shows the real app and only the store that is live", async ({ page }) => {
-  await page.goto("/#chapter-app")
-  await expect(page.getByRole("heading", { name: "This is the real app." })).toBeVisible()
-  await expect(page.getByRole("link", { name: "Get it on Google Play" }).first()).toHaveAttribute("href", /play\.google\.com.*com\.payago\.app/)
-  await expect(page.getByRole("link", { name: /app store/i })).toHaveCount(0)
+test("the home page leads with splitting and links both live stores", async ({ page }) => {
+  await page.goto("/")
+  await expect(page.getByRole("link", { name: "Start free in your browser" })).toHaveAttribute("href", "https://app.payago.in")
+  await expect(page.getByRole("link", { name: "Google Play" }).first()).toHaveAttribute("href", /play\.google\.com.*com\.payago\.app/)
+  await expect(page.getByRole("link", { name: "App Store" }).first()).toHaveAttribute("href", /apps\.apple\.com.*id6814120043/)
 })
 
 test("the delete account page says how, and what is kept", async ({ page }) => {
@@ -214,13 +214,15 @@ test("the delete account page says how, and what is kept", async ({ page }) => {
   await expect(page.getByRole("link", { name: "privacy@payago.in" })).toHaveAttribute("href", /^mailto:privacy@payago\.in/)
 })
 
-test("trips come first and get the biggest share of the journey, with split and wallet still in it", async ({ page }) => {
+test("splitting comes first, then trips get the biggest share of the journey", async ({ page }) => {
   await page.goto("/")
   const top = (name: string) => page.evaluate((id) => document.getElementById(id)?.getBoundingClientRect().top ?? -1, `chapter-${name}`)
   const [trips, guide, type, cards] = [await top("trips"), await top("guide"), await top("type"), await top("cards")]
   expect(trips).toBeLessThan(type)
   expect(guide - trips).toBeGreaterThan(cards - type)
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Plan every trip.")
+  const split = await page.evaluate(() => document.getElementById("split")?.getBoundingClientRect().top ?? -1)
+  expect(split).toBeLessThan(trips)
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Split trip and flat bills")
 })
 
 test("a trip for 3 stays a trip for 3, with or without the word people", async ({ page }) => {

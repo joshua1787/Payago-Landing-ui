@@ -50,3 +50,4 @@ export function detectMoney(): LocalMoney {
 }
 
 export const PLAY_URL = "https://play.google.com/store/apps/details?id=com.payago.app"
+export const APP_STORE_URL = "https://apps.apple.com/app/payago-split-expenses/id6814120043"

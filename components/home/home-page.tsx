@@ -3,7 +3,9 @@ import Link from "next/link"
 import { HomeNav } from "@/components/home/home-nav"
 import { Journey } from "@/components/home/journey"
 import { AppShowcase } from "@/components/home/app-showcase"
-import { PLAY_URL } from "@/lib/local-money"
+import { APP_STORE_URL, PLAY_URL } from "@/lib/local-money"
+import { SplitHero } from "@/components/home/split-hero"
+import { HowSteps } from "@/components/home/how-steps"
 import { SiteFooter } from "@/components/site/site-footer"
 
 const APP_URL = "https://app.payago.in"
@@ -38,8 +40,10 @@ export function HomePage() {
     <div className="min-h-screen bg-[#FAFAF8]">
       <HomeNav appUrl={APP_URL} />
       <main className="pg-flush">
-        <Journey />
+        <SplitHero />
+        <HowSteps />
         <AppShowcase />
+        <Journey />
 
         <section className="bg-[#FAFAF8] px-6 py-24 lg:py-32">
           <div className="mx-auto max-w-7xl">
@@ -67,11 +71,15 @@ export function HomePage() {
             Start with your next shared bill.
           </h2>
           <a href={APP_URL} className="mt-10 inline-block rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white transition-opacity hover:opacity-90 px-8 py-4 font-display text-[16px] font-semibold    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
-            Open PayaGo
+            Start free
           </a>
           <a href={PLAY_URL} className="ml-3 mt-10 inline-block rounded-full border border-[#0F172A]/15 px-8 py-4 font-display text-[16px] font-semibold text-[#0F172A] transition-colors hover:bg-[#EEF1F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
-            Get it on Google Play
+            Google Play
           </a>
+          <a href={APP_STORE_URL} className="ml-3 mt-10 inline-block rounded-full border border-[#0F172A]/15 px-8 py-4 font-display text-[16px] font-semibold text-[#0F172A] transition-colors hover:bg-[#EEF1F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]">
+            App Store
+          </a>
+          <p className="mt-6 text-[15px] text-[#475569]">Free. No card. Works on iPhone, Android and in your browser.</p>
         </section>
       </main>
 
