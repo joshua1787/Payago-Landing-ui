@@ -8,6 +8,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const now = new Date("2026-05-13")
 
     const staticRoutes: MetadataRoute.Sitemap = [
+        { url: `${siteUrl}/splitwise-alternative`, lastModified: new Date("2026-11-30"), changeFrequency: "monthly", priority: 0.9 },
+        { url: `${siteUrl}/split-rent-with-flatmates`, lastModified: new Date("2026-11-30"), changeFrequency: "monthly", priority: 0.8 },
+        { url: `${siteUrl}/trip-split-calculator`, lastModified: new Date("2026-11-30"), changeFrequency: "monthly", priority: 0.9 },
         {
             url: siteUrl,
             lastModified: now,

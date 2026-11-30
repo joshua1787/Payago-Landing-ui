@@ -386,3 +386,20 @@ test("the command centre leads with real people and moves a deal through the pip
   await page.getByRole("button", { name: "Move to Contacted" }).click()
   await expect.poll(() => moves).toEqual(["contacted"])
 })
+
+test("the trip split calculator settles in the fewest payments", async ({ page }) => {
+  await page.goto("/trip-split-calculator/")
+  const result = page.getByTestId("split-result")
+  // Defaults: 6000, 1500, 0, 2500 → 2500 each: Chitra pays Asha 2500, Ben pays Asha 1000.
+  await expect(result).toContainText("2 payments settle it")
+  await expect(result).toContainText("Chitra pays Asha")
+  await expect(result).toContainText("Ben pays Asha")
+})
+
+test("search pages exist and lead to the app", async ({ page }) => {
+  for (const path of ["/splitwise-alternative/", "/split-rent-with-flatmates/"]) {
+    await page.goto(path)
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+    await expect(page.getByRole("link", { name: "App Store" }).first()).toHaveAttribute("href", /apps\.apple\.com/)
+  }
+})

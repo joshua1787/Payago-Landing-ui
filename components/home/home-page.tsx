@@ -6,6 +6,7 @@ import { AppShowcase } from "@/components/home/app-showcase"
 import { APP_STORE_URL, PLAY_URL } from "@/lib/local-money"
 import { SplitHero } from "@/components/home/split-hero"
 import { HowSteps } from "@/components/home/how-steps"
+import { HomeFaq } from "@/components/home/home-faq"
 import { SiteFooter } from "@/components/site/site-footer"
 
 const APP_URL = "https://app.payago.in"
@@ -65,6 +66,8 @@ export function HomePage() {
             </div>
           </div>
         </section>
+
+        <HomeFaq />
 
         <section className="bg-[linear-gradient(135deg,#EEFAFE_0%,#F4F1FF_58%,#FAFAF8_100%)] px-6 py-24 text-center lg:py-36">
           <h2 className="mx-auto max-w-3xl font-display text-[clamp(2.4rem,6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-[#0F172A]">

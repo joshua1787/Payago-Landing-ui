@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { X, Cookie } from "lucide-react"
+import { Cookie } from "lucide-react"
 
 import { notifyAnalyticsConsent } from "@/lib/analytics"
 
@@ -71,44 +71,26 @@ export function CookieBanner() {
             aria-live="polite"
             style={{ contain: "layout paint" }}
         >
-            <div className="pointer-events-auto max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
-                <div className="w-10 h-10 rounded-xl bg-[#C9A962]/10 border border-[#C9A962]/20 flex items-center justify-center flex-shrink-0">
-                    <Cookie className="w-5 h-5 text-[#C9A962]" />
-                </div>
-
-                <div className="flex-1 min-w-0">
-                    <p className="text-slate-900 font-semibold text-sm mb-1">We use cookies</p>
-                    <p className="text-slate-500 text-xs leading-relaxed">
-                        We use essential cookies to make our site work, and optional analytics cookies (Google Analytics 4) to understand how visitors use it.{" "}
-                        <Link href="/cookie-policy" className="text-[#C9A962] hover:underline">
-                            Cookie Policy
-                        </Link>
-                        {" "}·{" "}
-                        <Link href="/privacy" className="text-slate-400 hover:text-slate-600 transition-colors">
-                            Privacy Policy
-                        </Link>
-                    </p>
-                </div>
-
-                <div className="flex items-center gap-3 flex-shrink-0 w-full sm:w-auto">
+            <div className="pointer-events-auto mx-auto flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur sm:flex-nowrap">
+                <p className="min-w-0 flex-1 text-[13px] leading-snug text-slate-600">
+                    <Cookie aria-hidden="true" className="mr-1.5 inline h-4 w-4 -translate-y-px text-[#C9A962]" />
+                    Optional analytics cookies help us improve the site.{" "}
+                    <Link href="/cookie-policy" className="text-slate-900 underline underline-offset-2">
+                        Cookie policy
+                    </Link>
+                </p>
+                <div className="flex flex-shrink-0 items-center gap-2">
                     <button
                         onClick={decline}
-                        className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-slate-200 text-slate-500 hover:text-slate-700 hover:border-slate-300 transition-colors text-sm font-medium"
+                        className="rounded-full border border-slate-200 px-4 py-1.5 text-[13px] font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-800"
                     >
                         Decline
                     </button>
                     <button
                         onClick={accept}
-                        className="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#C9A962] to-[#E5C77D] text-[#1a1a0e] font-semibold text-sm hover:opacity-90 transition-opacity"
+                        className="rounded-full bg-[#0F172A] px-4 py-1.5 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
                     >
                         Accept all
-                    </button>
-                    <button
-                        onClick={decline}
-                        className="hidden sm:flex w-8 h-8 rounded-lg bg-slate-50 hover:bg-slate-100 items-center justify-center transition-colors flex-shrink-0"
-                        aria-label="Close"
-                    >
-                        <X className="w-4 h-4 text-slate-400" />
                     </button>
                 </div>
             </div>
