@@ -100,16 +100,25 @@ export function Features() {
             </div>
           </div>
 
-          {/* Own money */}
-          <div className={`${tile} bg-black text-white lg:col-span-3 lg:flex lg:items-end lg:justify-between lg:gap-12`}>
+          {/* Statements */}
+          <div className={`${tile} bg-black text-white lg:col-span-3 lg:flex lg:items-center lg:justify-between lg:gap-12`}>
             <div>
-              <h3 className={h3}>Your own money, too.</h3>
-              <p className={`${body} text-[#A1A1A6]`}>Paste a bank message, say what it was, and see what&apos;s left for today. Ask &ldquo;Can I buy this?&rdquo; and get a straight answer.</p>
+              <h3 className={h3}>Clean statements.</h3>
+              <p className={`${body} text-[#A1A1A6]`}>Download a PDF statement of your spending and activity whenever you need one.</p>
             </div>
-            <p className="mt-10 font-display text-[clamp(3.5rem,9vw,7rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums lg:mt-0">
-              {money.leftToday}
-              <span className="ml-3 align-middle text-[clamp(1rem,1.8vw,1.4rem)] font-medium tracking-normal text-[#A1A1A6]">left for today</span>
-            </p>
+            <div className="mt-10 w-full max-w-[22rem] rounded-[16px] bg-white p-5 text-black lg:mt-0">
+              <p className="font-display text-[16px] font-semibold">Your November</p>
+              <p className="text-[12px] text-[#8E8E93]">Statement, 42 payments</p>
+              <div className="mt-3 grid gap-1.5">
+                {[80, 64, 72, 50].map((w, i) => (
+                  <div key={i} className="flex items-center justify-between gap-4">
+                    <span className="h-2 rounded-full bg-[#E5E5EA]" style={{ width: `${w}%` }} />
+                    <span className="h-2 w-10 rounded-full bg-[#D1D1D6]" />
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 inline-block rounded-full bg-[#F2F2F7] px-3 py-1 text-[12px] font-semibold">PDF</p>
+            </div>
           </div>
         </div>
       </div>

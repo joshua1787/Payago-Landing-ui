@@ -1,5 +1,5 @@
 /** A realistic phone frame around a real app screen: titanium edge, side buttons, status bar, Dynamic Island. */
-export function IPhone({ src, alt, className = "", priority = false }: { src: string; alt: string; className?: string; priority?: boolean }) {
+export function IPhone({ src, alt, className = "", priority = false, children }: { src?: string; alt?: string; className?: string; priority?: boolean; children?: React.ReactNode }) {
   return (
     <div className={`relative ${className}`}>
       {/* side buttons */}
@@ -15,8 +15,10 @@ export function IPhone({ src, alt, className = "", priority = false }: { src: st
               <span className="inline-block h-[7px] w-[11px] rounded-[2px] border border-black/80" />
             </span>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are served as they are */}
-          <img src={src} alt={alt} width={780} height={1688} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} className="block w-full" />
+          {children ?? (
+            // eslint-disable-next-line @next/next/no-img-element -- static export, images are served as they are
+            <img src={src} alt={alt} width={780} height={1688} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} className="block w-full" />
+          )}
         </div>
       </div>
     </div>

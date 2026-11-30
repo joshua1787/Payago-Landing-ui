@@ -3,6 +3,8 @@ import Link from "next/link"
 import { HomeNav } from "@/components/home/home-nav"
 import { ReceiptHero } from "@/components/home/receipt-hero"
 import { ProductShot } from "@/components/home/product-shot"
+import { UseCases } from "@/components/home/use-cases"
+import { PersonalMoney } from "@/components/home/personal-money"
 import { StickyCta } from "@/components/home/sticky-cta"
 import { TryIt } from "@/components/home/try-it"
 import { Untangle } from "@/components/home/untangle"
@@ -40,9 +42,11 @@ export function HomePage() {
       <HomeNav appUrl={APP_URL} />
       <main className="pg-flush">
         <ReceiptHero />
-        <ProductShot />
+        <UseCases />
         <TryIt />
         <Untangle />
+        <ProductShot />
+        <PersonalMoney />
         <Features />
 
         <section className="border-t border-black/[0.06] bg-white px-6 py-28 lg:py-40">

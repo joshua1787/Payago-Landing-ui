@@ -7,7 +7,6 @@ import { APP_STORE_URL, PLAY_URL } from "@/lib/local-money"
 import { useLocalMoney } from "@/lib/use-local-money"
 
 const APP_URL = "https://app.payago.in"
-const FRIENDS = ["Asha", "Ben", "Chitra", "You"]
 const TINT = ["#6D4AE8", "#FF8A3D", "#1FB57A", "#0A84FF"]
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -56,16 +55,31 @@ export function ReceiptHero() {
   }, [])
 
   const india = money.symbol === "₹"
-  const r = money.tripRate
+  const [mode, setMode] = useState<"trip" | "flat">("trip")
+  // Amounts are written in the visitor's own currency, so a flat in Chennai and a flat in London both look real.
   const fmt = (v: number) =>
-    `${money.symbol}${(v * r).toLocaleString(money.numberLocale, r === 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 })}`
-  const items: [string, number][] = [
-    ["Grilled fish platter", 32],
-    ["Prawn curry", 18],
-    ["Veg thali x2", 16],
-    ["Fresh lime soda x4", 10],
-    ["Mango kulfi x2", 8],
-  ]
+    `${money.symbol}${v.toLocaleString(money.numberLocale, india ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  const scene =
+    mode === "trip"
+      ? {
+          title: "FISHERMAN'S WHARF",
+          sub: "Goa trip, table 12, 4 guests",
+          friends: ["Asha", "Ben", "Chitra", "You"],
+          items: (india
+            ? [["Grilled fish platter", 3200], ["Prawn curry", 1800], ["Veg thali x2", 1600], ["Fresh lime soda x4", 1000], ["Mango kulfi x2", 800]]
+            : [["Grilled fish platter", 32], ["Prawn curry", 18], ["Veg thali x2", 16], ["Fresh lime soda x4", 10], ["Mango kulfi x2", 8]]) as [string, number][],
+          start: "One bill.",
+        }
+      : {
+          title: "FLAT 3B, NOVEMBER",
+          sub: "4 flatmates, everything for the month",
+          friends: india ? ["Arun", "Karthik", "Rahul", "You"] : ["Tom", "Sara", "Leo", "You"],
+          items: (india
+            ? [["Rent", 24000], ["Electricity", 1600], ["Wi-Fi", 1000], ["Maid and cook", 3000], ["Groceries and milk", 4200], ["Gas cylinder", 1200]]
+            : [["Rent", 1800], ["Council tax", 160], ["Energy", 140], ["Broadband", 40], ["Groceries", 220], ["Cleaner", 40]]) as [string, number][],
+          start: "One month of bills.",
+        }
+  const items = scene.items
   const total = items.reduce((s, [, v]) => s + v, 0)
 
   // Choreography, all from the scroll.
@@ -80,6 +94,29 @@ export function ReceiptHero() {
   const step = wide ? 136 : 90 // avatar spacing
   const stage = (
     <div className="relative mx-auto h-[min(72svh,560px)] w-full max-w-[44rem]">
+      {/* What's being split: a trip dinner or a month of flat bills */}
+      <div
+        role="radiogroup"
+        aria-label="What to split"
+        className="absolute left-1/2 z-20 flex -translate-x-1/2 rounded-full bg-white/80 p-1 shadow-[0_10px_30px_-15px_rgba(40,20,90,0.4)] ring-1 ring-black/[0.06] backdrop-blur"
+        style={{ top: -58 + (1 - intro) * 220, opacity: 1 - ease((p - 0.5) / 0.1), pointerEvents: p > 0.55 ? "none" : "auto" }}
+      >
+        {(["trip", "flat"] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            role="radio"
+            aria-checked={mode === m}
+            onClick={() => {
+              setMode(m)
+              captureEvent("hero_mode_switch", { mode: m })
+            }}
+            className={`whitespace-nowrap rounded-full px-4 py-2 text-[14px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AE8] ${mode === m ? "bg-black text-white" : "text-[#3A3A3C] hover:text-black"}`}
+          >
+            {m === "trip" ? "Trip dinner" : "Flat bills"}
+          </button>
+        ))}
+      </div>
       {/* The receipt, as four strips cut from the same paper. */}
       {[0, 1, 2, 3].map((i) => {
         const off = i - 1.5
@@ -100,7 +137,7 @@ export function ReceiptHero() {
               opacity: 1 - ease((p - 0.6) / 0.12),
             }}
           >
-            <Receipt items={items} total={total} fmt={fmt} tear={tear} first={i === 0} />
+            <Receipt title={scene.title} sub={scene.sub} items={items} total={total} fmt={fmt} tear={tear} first={i === 0} />
           </div>
         )
       })}
@@ -111,7 +148,7 @@ export function ReceiptHero() {
         style={{ top: wide ? 330 : 300, gap: wide ? 64 : 18, opacity: ease((p - 0.45) / 0.15), transform: `translateY(${-done * (wide ? 170 : 120)}px)` }}
         aria-label={`The bill splits four ways: ${fmt(total / 4)} each.`}
       >
-        {FRIENDS.map((name, i) => (
+        {scene.friends.map((name, i) => (
           <li key={name} className="flex w-[72px] flex-col items-center text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-full font-display text-[18px] font-semibold text-white shadow-[0_12px_30px_-12px_rgba(0,0,0,0.5)]" style={{ background: TINT[i] }}>
               {name[0]}
@@ -137,7 +174,7 @@ export function ReceiptHero() {
           <div className="absolute inset-0" style={{ opacity: 1 - intro, transform: `translateY(${-intro * 40}px)`, visibility: intro > 0.98 ? "hidden" : "visible", pointerEvents: intro > 0.5 ? "none" : "auto" }}>
             <h1 className="pg-rise font-display text-[clamp(2.9rem,8vw,6.6rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-black">Shared bills, sorted.</h1>
             <p className="pg-rise mx-auto mt-4 max-w-[34rem] text-[clamp(1.05rem,1.8vw,1.4rem)] leading-[1.4] text-[#6E6E73] [animation-delay:120ms]">
-              Split trip and flat bills with friends. Free, with no limit on how many you add.
+              Split trips, flat rent and everyday bills with friends, and keep track of your own spending. Free.
             </p>
             <div className="pg-rise mt-6 flex flex-wrap items-center justify-center gap-2.5 [animation-delay:220ms] sm:gap-3">
               <a href={APP_URL} onClick={() => captureEvent("hero_start_free_click")} className="rounded-full bg-[#6D4AE8] px-6 py-3 font-display text-[16px] font-semibold text-white transition-colors hover:bg-[#5B34C4] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#6D4AE8] sm:px-7 sm:py-3.5 sm:text-[17px]">
@@ -150,6 +187,7 @@ export function ReceiptHero() {
                 Google Play
               </a>
             </div>
+            <p className="mt-4 text-[14px] text-[#6E6E73]">{india ? "Settle up by UPI in one tap. " : ""}No card needed.<span className="hidden sm:inline"> Scroll to watch a bill split.</span></p>
           </div>
           {/* Middle words */}
           <p
@@ -157,13 +195,17 @@ export function ReceiptHero() {
             className="absolute inset-x-0 top-[22%] font-display text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[1] tracking-[-0.04em] text-black"
             style={{ opacity: intro * (1 - done) }}
           >
-            {apart < 0.5 ? "One bill." : "Four fair shares."}
+            {apart < 0.5 ? scene.start : "Four fair shares."}
           </p>
           {/* Closing words and the call to action */}
           <div className="absolute inset-x-0 top-[6%]" style={{ opacity: done, transform: `translateY(${(1 - done) * 24}px)`, visibility: done < 0.02 ? "hidden" : "visible", pointerEvents: done > 0.5 ? "auto" : "none" }}>
             <p className="font-display text-[clamp(2.4rem,6.2vw,5rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-black">Split in one tap.</p>
             <p className="mx-auto mt-4 max-w-[30rem] text-[clamp(1.05rem,1.7vw,1.3rem)] text-[#6E6E73]">
-              {india ? "Everyone sees their share and settles by UPI." : "Everyone sees their share, and settling up takes a tap."}
+              {mode === "flat"
+                ? "Rent, bills and groceries, split every month. Everyone sees what they owe."
+                : india
+                  ? "Everyone sees their share and settles by UPI."
+                  : "Everyone sees their share, and settling up takes a tap."}
             </p>
             <a
               href={APP_URL}
@@ -176,25 +218,22 @@ export function ReceiptHero() {
           </div>
         </div>
 
-        <div className="w-full flex-1">{stage}</div>
+        <div className="mt-8 w-full flex-1 sm:mt-0">{stage}</div>
 
-        <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-[13px] text-[#8E8E93]" style={{ opacity: 1 - intro }}>
-          {india ? "Settle up by UPI in one tap. " : ""}Scroll to split the bill
-        </p>
       </div>
     </section>
   )
 }
 
-function Receipt({ items, total, fmt, tear, first }: { items: [string, number][]; total: number; fmt: (v: number) => string; tear: number; first: boolean }) {
+function Receipt({ title, sub, items, total, fmt, tear, first }: { title: string; sub: string; items: [string, number][]; total: number; fmt: (v: number) => string; tear: number; first: boolean }) {
   return (
     <div
       className="relative bg-[#FFFEFA] px-6 pb-9 pt-7 font-mono text-[13px] leading-[1.55] text-[#2C2C2E] shadow-[0_40px_80px_-40px_rgba(40,20,90,0.45)] [clip-path:polygon(0_0,100%_0,100%_97%,96%_100%,92%_97%,88%_100%,84%_97%,80%_100%,76%_97%,72%_100%,68%_97%,64%_100%,60%_97%,56%_100%,52%_97%,48%_100%,44%_97%,40%_100%,36%_97%,32%_100%,28%_97%,24%_100%,20%_97%,16%_100%,12%_97%,8%_100%,4%_97%,0_100%)]"
       role={first ? "img" : undefined}
       aria-label={first ? `A restaurant receipt for ${fmt(total)}, split four ways.` : undefined}
     >
-      <p className="text-center font-sans text-[15px] font-bold tracking-[0.02em]">FISHERMAN&apos;S WHARF</p>
-      <p className="text-center text-[11px] text-[#8E8E93]">Goa trip, table 12, 4 guests</p>
+      <p className="text-center font-sans text-[15px] font-bold tracking-[0.02em]">{title}</p>
+      <p className="text-center text-[11px] text-[#8E8E93]">{sub}</p>
       <div className="my-3 border-t border-dashed border-[#C7C7CC]" />
       {items.map(([name, v]) => (
         <p key={name} className="flex justify-between gap-3">
@@ -207,7 +246,7 @@ function Receipt({ items, total, fmt, tear, first }: { items: [string, number][]
         <span>TOTAL</span>
         <span className="tabular-nums">{fmt(total)}</span>
       </p>
-      <p className="mt-3 text-center text-[11px] text-[#8E8E93]">Thank you. Come again!</p>
+      <p className="mt-3 text-center text-[11px] text-[#8E8E93]">{title.startsWith("FLAT") ? "Due on the 1st" : "Thank you. Come again!"}</p>
       {/* Cut lines, drawn top to bottom as you scroll */}
       {[1, 2, 3].map((k) => (
         <span
