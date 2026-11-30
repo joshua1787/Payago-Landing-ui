@@ -428,3 +428,15 @@ test.describe("visitors outside India and the UK", () => {
     await expect(page.locator("#personal").getByText(/\$24|\$11\.60/).first()).toBeVisible()
   })
 })
+
+test("the hero coin splits into exact shares in any currency", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/")
+  const coin = page.getByRole("img", { name: /A bill of .* split 4 ways/ })
+  await expect(coin).toBeVisible()
+  await page.getByRole("radio", { name: "EUR" }).click()
+  await page.getByRole("button", { name: "Add a friend" }).click()
+  await page.getByRole("button", { name: "Add a friend" }).click()
+  await expect(page.getByRole("img", { name: /€110\.00 split 6 ways: €18\.33 or €18\.34 each/ })).toBeVisible()
+  await expect(page.getByText("6 shares that add up to exactly €110.00")).toBeVisible()
+})
