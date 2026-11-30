@@ -63,11 +63,11 @@ export function ReceiptHero() {
     mode === "trip"
       ? {
           title: "FISHERMAN'S WHARF",
-          sub: "Goa trip, table 12, 4 guests",
+          sub: india ? "Goa trip, table 12, 4 guests" : "Weekend trip, table 12, 4 guests",
           friends: ["Asha", "Ravi", "Meena", "You"],
           items: (india
             ? [["Grilled fish platter", 3200], ["Prawn curry", 1800], ["Veg thali x2", 1600], ["Fresh lime soda x4", 1000], ["Mango kulfi x2", 800]]
-            : [["Grilled fish platter", 32], ["Prawn curry", 18], ["Veg thali x2", 16], ["Fresh lime soda x4", 10], ["Mango kulfi x2", 8]]) as [string, number][],
+            : [["Seafood platter", 32], ["Linguine", 18], ["Salads x2", 16], ["Lemonade x4", 10], ["Desserts x2", 8]]) as [string, number][],
           start: "One bill.",
         }
       : {
@@ -76,7 +76,7 @@ export function ReceiptHero() {
           friends: ["Asha", "Ravi", "Meena", "You"],
           items: (india
             ? [["Rent", 24000], ["Electricity", 1600], ["Wi-Fi", 1000], ["Maid and cook", 3000], ["Groceries and milk", 4200], ["Gas cylinder", 1200]]
-            : [["Rent", 1800], ["Council tax", 160], ["Energy", 140], ["Broadband", 40], ["Groceries", 220], ["Cleaner", 40]]) as [string, number][],
+            : [["Rent", 1800], [money.region === "GB" ? "Council tax" : "Utilities", 160], ["Energy", 140], [money.region === "GB" ? "Broadband" : "Internet", 40], ["Groceries", 220], ["Cleaner", 40]]) as [string, number][],
           start: "One month of bills.",
         }
   const items = scene.items
