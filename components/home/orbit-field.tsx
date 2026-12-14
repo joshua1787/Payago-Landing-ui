@@ -13,7 +13,7 @@ const RINGS = [
   { scale: 1.62, live: false },
   { scale: 2.16, live: false },
 ]
-const BODIES = ["#19E4CC", "#FFC65C", "#7C5CFF", "#FF9E85"]
+const BODIES = ["#19E4CC", "#FFC65C", "#0E8F86", "#FF9E85"]
 const STARS = 70
 // Front of the inner ring, top right of the middle, top left of the outer.
 const LABEL_ANGLES = [1.72, -0.92, -2.02]
@@ -257,7 +257,7 @@ export function OrbitField({ labels }: { labels: { text: string; status: string 
           <div className={`whitespace-nowrap font-display text-[15px] font-semibold ${label.live ? "text-[#0F172A]" : "text-[#334155]"}`}>
             {label.text}
           </div>
-          <div className={`whitespace-nowrap text-[13px] ${label.live ? "text-[#6D4AE8]" : "text-[#64748B]"}`}>{label.status}</div>
+          <div className={`whitespace-nowrap text-[13px] ${label.live ? "text-[#0B766F]" : "text-[#64748B]"}`}>{label.status}</div>
           </div>
         </div>
       ))}

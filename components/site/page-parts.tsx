@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 
 import { Orbit } from "@/components/site/orbit"
+import { APP_STORE_URL, PLAY_URL } from "@/lib/local-money"
 
 export const APP_URL = "https://app.payago.in"
 
@@ -22,13 +23,20 @@ export function Status({ live, children }: { live: boolean; children: ReactNode 
   )
 }
 
-export function PageHero({ title, children }: { title: string; children?: ReactNode }) {
+export function PageHero({ title, children, actions = true }: { title: string; children?: ReactNode; actions?: boolean }) {
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(135deg,#F0F9F7_0%,#EAF5F3_58%,#FAFAF8_100%)] px-6 py-16 lg:flex lg:min-h-[520px] lg:items-center lg:py-20">
       <div className="relative z-10 mx-auto w-full max-w-7xl">
         <div className="max-w-[40rem] lg:max-w-[44%]">
           <h1 className="font-display text-[clamp(2.6rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-[#0F172A]">{title}</h1>
           <div className="mt-6 text-[18px] leading-[1.6] text-[#475569] sm:text-[20px]">{children}</div>
+          {actions && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={APP_URL} className={primaryLink}>Start free</a>
+              <a href={APP_STORE_URL} className={quietLink}>App Store</a>
+              <a href={PLAY_URL} className={quietLink}>Google Play</a>
+            </div>
+          )}
         </div>
       </div>
       <Orbit />
@@ -49,11 +57,19 @@ export function Section({ title, status, intro, children, tone = "ink" }: { titl
   )
 }
 
-export function Closing({ title, children }: { title: string; children: ReactNode }) {
+export function Closing({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <section className="bg-[linear-gradient(135deg,#F0F9F7_0%,#EAF5F3_58%,#FAFAF8_100%)] px-6 py-24 text-center">
       <h2 className="mx-auto max-w-3xl font-display text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0F172A]">{title}</h2>
-      <div className="mt-9 flex flex-wrap justify-center gap-3">{children}</div>
+      <div className="mt-9 flex flex-wrap justify-center gap-3">
+        {children ?? (
+          <>
+            <a href={APP_URL} className={primaryLink}>Start free</a>
+            <a href={APP_STORE_URL} className={quietLink}>App Store</a>
+            <a href={PLAY_URL} className={quietLink}>Google Play</a>
+          </>
+        )}
+      </div>
     </section>
   )
 }

@@ -85,31 +85,6 @@ test("pricing page says what is free and what is not priced yet", async ({ page 
   await expect(page.getByRole("heading", { name: "What we haven't priced yet." })).toBeVisible()
 })
 
-test("secondary page conversion CTAs target the early access page", async ({ page }) => {
-  const ctas = [
-    { path: "/features/", name: "Join the trips waitlist" },
-    { path: "/how-it-works/", name: "Join the trips waitlist" },
-    { path: "/blog/", name: "Get Early Access" },
-    { path: "/blog/why-we-built-payago/", name: "Get Early Access" },
-    { path: "/blog/best-group-travel-apps-2026/", name: "Get Early Access" },
-    { path: "/blog/how-to-split-travel-costs/", name: "Get Early Access" },
-    { path: "/blog/group-travel-tokyo-itinerary/", name: "Get Early Access" },
-    { path: "/blog/ai-travel-planning-2026/", name: "Get Early Access" },
-    { path: "/blog/barcelona-group-trip-budget/", name: "Get Early Access" },
-    { path: "/blog/best-european-cities-group-travel/", name: "Plan Your Group Trip" },
-  ]
-
-  for (const cta of ctas) {
-    await page.goto(cta.path)
-    await expect(page.getByRole("link", { name: cta.name }).last()).toHaveAttribute(
-      "href",
-      "/early-access/",
-    )
-  }
-
-  await page.goto("/pricing/")
-  await expect(page.getByRole("link", { name: "Contact Us" })).toHaveAttribute("href", "/contact/")
-})
 
 test("mobile menu opens and exposes navigation links", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
@@ -145,16 +120,6 @@ test("the home page says what is live and sends people to the app", async ({ pag
   await expect(page.getByRole("link", { name: "Open PayaGo" }).first()).toHaveAttribute("href", "https://app.payago.in")
 })
 
-test("pages about trips say they are not live yet", async ({ page }) => {
-  for (const path of ["/destinations/", "/destinations/tokyo/", "/blog/ai-travel-planning-2026/", "/trip/"]) {
-    await page.goto(path)
-    await expect(page.getByText("This page talks about whole trips, which are in beta testing.")).toBeVisible()
-  }
-
-  await page.goto("/features/")
-  await expect(page.getByRole("heading", { name: "End-to-end trips.", exact: true })).toBeVisible()
-  await expect(page.getByText("In beta testing", { exact: true }).first()).toBeVisible()
-})
 
 test("the nav's Open PayaGo button stays navy on every kind of page", async ({ page }) => {
   for (const path of ["/", "/features/", "/privacy/"]) {
@@ -306,4 +271,114 @@ test("the home page shows the real app and both stores", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "This is the real app." })).toBeVisible()
   await expect(page.getByRole("link", { name: "Get it on Google Play" }).first()).toHaveAttribute("href", /play\.google\.com.*com\.payago\.app/)
   await expect(page.getByRole("link", { name: "Get it on the App Store" }).first()).toHaveAttribute("href", /apps\.apple\.com/)
+})
+
+
+test("the command centre leads with real people and moves a deal through the pipeline", async ({ page }) => {
+  const headers = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "*",
+    "Access-Control-Allow-Methods": "*",
+  }
+  const stages = {
+    investor: ["target", "contacted", "meeting", "diligence", "committed", "closed", "passed"],
+    business: ["target", "contacted", "demo", "loi_signed", "pilot", "paying", "lost"],
+  }
+  const deal = {
+    id: 3, kind: "investor", name: "SFC Capital", contact: "", stage: "target", amount_minor: 15000000, currency: "GBP",
+    owner: "Kishore", next_step: "", next_step_on: null, notes: "", updated_at: "2026-11-07T10:00:00Z",
+  }
+  const moves: string[] = []
+  await page.route("**/api/v1/**", async (route) => {
+    const request = route.request()
+    const url = request.url()
+    if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers })
+    if (url.endsWith("/auth/email-otp/verify")) return route.fulfill({ json: { access_token: "t" }, headers })
+    if (url.endsWith("/admin/ops/pipeline/3") && request.method() === "PUT") {
+      const body = request.postDataJSON()
+      moves.push(body.stage)
+      deal.stage = body.stage
+      return route.fulfill({ json: deal, headers })
+    }
+    if (url.endsWith("/admin/ops/pipeline")) return route.fulfill({ json: { deals: [deal] }, headers })
+    if (url.endsWith("/admin/ops/overview")) {
+      return route.fulfill({
+        headers,
+        json: {
+          generated_at: "2026-11-07T10:00:00Z",
+          real_user_rule_excluded_domains: ["example.com"],
+          users: { real: 93, all_accounts: 153, new_today: 0, new_7d: 13, new_30d: 29, new_prev_30d: 55, weekly_active: 3, monthly_active: 13, prev_weekly_active: 2, ever_active: 35, suspended: 0 },
+          funnel: { signed_up: 93, joined_group: 37, sent_message: 35, added_expense: 28 },
+          daily: [{ day: "2026-11-06", sign_ups: 1, active: 1 }, { day: "2026-11-07", sign_ups: 0, active: 0 }],
+          cohorts: [{ week: "2026-11-02", size: 13, activated: 2, returned: 0 }],
+          groups: { total: 52, active_30d: 8, by_currency: [{ currency: "INR", groups: 49, active_30d: 7 }] },
+          money: { expenses_30d: 104, expenses_ever: 104, by_currency_30d: [{ currency: "INR", expenses: 104, total_minor: 110449800 }] },
+          waitlist: { total: 88, new_30d: 2 },
+          health: { database_bytes: 18086935, migration_version: 58, migration_dirty: false, open_reports: 0, oldest_open_report_at: null, server_time: "2026-11-07T10:00:00Z" },
+          cash: [],
+          pipeline: { investor: stages.investor.map((stage) => ({ stage, count: 0, amount_minor: 0 })), business: stages.business.map((stage) => ({ stage, count: 0, amount_minor: 0 })) },
+          stages,
+        },
+      })
+    }
+    return route.fulfill({ json: {}, headers })
+  })
+
+  await page.goto("/admin/command/")
+  await page.getByRole("button", { name: "Email me a code" }).click()
+  await page.getByLabel("Code from your email").fill("123456")
+  await page.getByRole("button", { name: "Sign in" }).click()
+
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "93 real people have signed up. 3 of them posted in a group this week, up from 2 the week before.",
+  )
+  await expect(page.getByText("Deck says 500+ users")).toBeVisible()
+
+  await page.getByRole("tab", { name: "Pipeline" }).click()
+  await page.getByRole("button", { name: "Move to Contacted" }).click()
+  await expect.poll(() => moves).toEqual(["contacted"])
+})
+
+
+test("the trip split calculator settles in the fewest payments", async ({ page }) => {
+  await page.goto("/trip-split-calculator/")
+  const result = page.getByTestId("split-result")
+  // Defaults: 6000, 1500, 0, 2500 → 2500 each: Chitra pays Asha 2500, Ben pays Asha 1000.
+  await expect(result).toContainText("2 payments settle it")
+  await expect(result).toContainText("Chitra pays Asha")
+  await expect(result).toContainText("Ben pays Asha")
+})
+
+
+test("search pages exist and lead to the app", async ({ page }) => {
+  for (const path of ["/splitwise-alternative/", "/split-rent-with-flatmates/"]) {
+    await page.goto(path)
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+    await expect(page.getByRole("link", { name: "App Store" }).first()).toHaveAttribute("href", /apps\.apple\.com/)
+  }
+})
+
+
+
+
+test("the features page opens and the Family Map page still exists", async ({ page }) => {
+  await page.goto("/features/")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your first weeks, sorted.")
+  await page.goto("/family-map/")
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+})
+
+
+test("blog guides end with a link to start splitting", async ({ page }) => {
+  for (const path of ["/blog/how-to-split-travel-costs/", "/blog/why-we-built-payago/", "/blog/group-travel-tokyo-itinerary/", "/blog/barcelona-group-trip-budget/", "/blog/best-european-cities-group-travel/"]) {
+    await page.goto(path)
+    await expect(page.getByRole("main").getByRole("link", { name: "Start free" }).first()).toHaveAttribute("href", "https://app.payago.in")
+    await expect(page.getByText(/early access/i)).toHaveCount(0)
+  }
+})
+test("trip planning pages have moved to splitting pages", async ({ page }) => {
+  await page.goto("/trip/")
+  await expect(page).toHaveURL(/:4173\/$/)
+  await page.goto("/destinations/tokyo/")
+  await expect(page).toHaveURL(/\/blog\/group-travel-tokyo-itinerary\/$/)
 })

@@ -3,8 +3,8 @@ import Link from "next/link"
 import { OptimizedPicture } from "@/components/optimized-picture"
 import { ArrowLeft, Clock, Calendar } from "lucide-react"
 import { SiteNav } from "@/components/site/site-nav"
+import { BlogCta } from "@/components/site/blog-cta"
 import { SiteFooter } from "@/components/site/site-footer"
-import { TripsNotice } from "@/components/trips-notice"
 
 export const metadata: Metadata = {
     title: "Why We Built PayaGo — The Founding Story",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
                 url: "https://payago.in/og/blog-why-we-built-payago.jpg",
                 width: 1200,
                 height: 630,
-                alt: "PayaGo AI Group Travel Planning",
+                alt: "PayaGo: split bills with friends",
             },
         ],
     },
@@ -73,7 +73,6 @@ export default function BlogPost() {
             />
 
             <SiteNav />
-            <TripsNotice />
 
             <div className="max-w-3xl mx-auto px-6 pt-16 pb-24">
                 <div className="mb-3">
@@ -102,7 +101,7 @@ export default function BlogPost() {
                     <OptimizedPicture src="/luxury-travel-destination-aerial-view-of-tropical-.webp" alt="Group travel inspiration — what PayaGo makes possible" imgClassName="w-full h-full object-cover" />
                 </div>
 
-                <div className="space-y-8 text-white/75 leading-relaxed text-lg">
+                <div className="space-y-8 text-[#3A3A3C] leading-relaxed text-lg">
                     <p>
                         Every product starts with a frustration. For us, it was planning a week-long trip to Lisbon with eight friends.
                     </p>
@@ -133,7 +132,7 @@ export default function BlogPost() {
                                 { time: "Week 6", event: "Everyone finally booked. Trip is in 3 days." },
                             ].map((item, i) => (
                                 <div key={i} className="flex items-start gap-4 text-sm">
-                                    <span className="text-[#8A6D1F] font-semibold flex-shrink-0 w-14">{item.time}</span>
+                                    <span className="text-[#0B766F] font-semibold flex-shrink-0 w-14">{item.time}</span>
                                     <span className="text-slate-600">{item.event}</span>
                                 </div>
                             ))}
@@ -157,18 +156,18 @@ export default function BlogPost() {
                     <h2 className="text-2xl font-bold text-slate-900 mt-12 mb-4">What we built</h2>
 
                     <p>
-                        PayaGo is one app that helps move the group from &ldquo;we should go somewhere&rdquo; to a coordinated trip plan everyone can review and act on.
+                        We started with the part that causes the most friction: the money. PayaGo is one free app where a group adds what it spends, as it happens, and everyone can see exactly where they stand.
                     </p>
 
                     <div className="grid sm:grid-cols-2 gap-4 my-8">
                         {[
-                            { step: "01", title: "You talk", desc: "Tell the AI your destination, dates, budget, and preferences — by voice or text, in one sentence." },
-                            { step: "02", title: "AI builds it", desc: "Trip options — flights, hotels, activities — generated quickly for the group to review." },
-                            { step: "03", title: "Group votes", desc: "Share a link. Everyone votes on their preferred option. No WhatsApp threads." },
-                            { step: "04", title: "Everyone coordinates", desc: "Each person can see their share and move through supported payment or booking flows without one friend carrying the full amount." },
+                            { step: "01", title: "Make a group", desc: "For the trip, the flat or the dinner club. Friends join from a link, even in their browser." },
+                            { step: "02", title: "Add it any way", desc: "Type it like a text, say it out loud, scan the receipt or paste a delivery order." },
+                            { step: "03", title: "Split it fairly", desc: "Equally, by shares, by exact amounts or item by item. Tax, tip and delivery shared properly." },
+                            { step: "04", title: "Settle up", desc: "PayaGo works out the fewest payments. Everyone pays their way and marks it paid." },
                         ].map((item) => (
                             <div key={item.step} className="p-5 rounded-xl bg-slate-50 border border-slate-100">
-                                <div className="text-[#8A6D1F] font-black text-2xl mb-2">{item.step}</div>
+                                <div className="text-[#0B766F] font-black text-2xl mb-2">{item.step}</div>
                                 <div className="text-slate-900 font-semibold mb-1">{item.title}</div>
                                 <div className="text-slate-500 text-sm leading-relaxed">{item.desc}</div>
                             </div>
@@ -181,21 +180,12 @@ export default function BlogPost() {
                         Extraordinary travel shouldn&apos;t require a travel agent, a free weekend to plan, or one person willing to do all the work while everyone else benefits from it. It should be accessible to anyone who can say &ldquo;I want to go somewhere.&rdquo;
                     </p>
 
-                    <p>
-                        Joining PayaGo during early access is free. We may earn commission from supported travel providers when you continue through eligible provider-led links or flows, and final prices, fees, taxes, and terms are shown before you confirm.
-                    </p>
 
                     <p>
-                        We&apos;re launching in early access phase. We&apos;re not building another app that lives in a folder you never open — we&apos;re building the one you open when you want to actually go somewhere.
+                        PayaGo is live today for splitting bills and tracking your own money, free on iPhone, Android and the web. We&apos;re not building another app that lives in a folder you never open — we&apos;re building the one your group actually uses.
                     </p>
 
-                    <div className="mt-12 p-6 rounded-2xl bg-[#C9A962]/8 border border-[#C9A962]/20">
-                        <p className="text-slate-900 font-semibold mb-2">Join the waitlist for early access</p>
-                        <p className="text-slate-600 text-sm mb-4">Be among the first to use PayaGo when it launches in early access phase.</p>
-                        <Link href="/early-access/" className="inline-flex items-center gap-2 bg-gradient-to-r from-[#C9A962] to-[#E5C77D] text-[#1a1a0e] px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity text-sm">
-                            Get Early Access
-                        </Link>
-                    </div>
+                    <BlogCta />
                 </div>
             </div>
 
