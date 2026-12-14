@@ -5,18 +5,18 @@ import { Orbit } from "@/components/site/orbit"
 export const APP_URL = "https://app.payago.in"
 
 export const primaryLink =
-  "inline-block rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white transition-opacity hover:opacity-90 px-7 py-3.5 font-display text-[15px] font-semibold    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]"
+  "inline-block rounded-full bg-gradient-to-r from-[#0B766F] to-[#0B766F] text-white transition-opacity hover:opacity-90 px-7 py-3.5 font-display text-[15px] font-semibold    focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B766F]"
 export const quietLink =
-  "inline-block rounded-full border border-[#0F172A]/15 px-7 py-3.5 font-display text-[15px] font-semibold text-[#0F172A] transition-colors hover:bg-[#EEF1F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C5CFF]"
+  "inline-block rounded-full border border-[#0F172A]/15 px-7 py-3.5 font-display text-[15px] font-semibold text-[#0F172A] transition-colors hover:bg-[#EEF1F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B766F]"
 
 export function Status({ live, children }: { live: boolean; children: ReactNode }) {
   return (
     <p
       className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[13px] ${
-        live ? "border-[#7C5CFF]/50 text-[#6D4AE8]" : "border-dashed border-[#0F172A]/15 text-[#475569]"
+        live ? "border-[#0B766F]/50 text-[#0B766F]" : "border-dashed border-[#0F172A]/15 text-[#475569]"
       }`}
     >
-      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${live ? "bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white transition-opacity hover:opacity-90" : "border border-[#0F172A]/15"}`} />
+      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${live ? "bg-gradient-to-r from-[#0B766F] to-[#0B766F] text-white transition-opacity hover:opacity-90" : "border border-[#0F172A]/15"}`} />
       {children}
     </p>
   )
@@ -24,7 +24,7 @@ export function Status({ live, children }: { live: boolean; children: ReactNode 
 
 export function PageHero({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#EEFAFE_0%,#F4F1FF_58%,#FAFAF8_100%)] px-6 py-16 lg:flex lg:min-h-[520px] lg:items-center lg:py-20">
+    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#F0F9F7_0%,#EAF5F3_58%,#FAFAF8_100%)] px-6 py-16 lg:flex lg:min-h-[520px] lg:items-center lg:py-20">
       <div className="relative z-10 mx-auto w-full max-w-7xl">
         <div className="max-w-[40rem] lg:max-w-[44%]">
           <h1 className="font-display text-[clamp(2.6rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-[#0F172A]">{title}</h1>
@@ -51,7 +51,7 @@ export function Section({ title, status, intro, children, tone = "ink" }: { titl
 
 export function Closing({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="bg-[linear-gradient(135deg,#EEFAFE_0%,#F4F1FF_58%,#FAFAF8_100%)] px-6 py-24 text-center">
+    <section className="bg-[linear-gradient(135deg,#F0F9F7_0%,#EAF5F3_58%,#FAFAF8_100%)] px-6 py-24 text-center">
       <h2 className="mx-auto max-w-3xl font-display text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0F172A]">{title}</h2>
       <div className="mt-9 flex flex-wrap justify-center gap-3">{children}</div>
     </section>

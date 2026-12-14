@@ -6,6 +6,8 @@ import { useLocalMoney } from "@/lib/use-local-money"
 const EXAMPLES: Record<string, { gbp: string; inr: string }> = {
   dinner: { gbp: "£84 dinner", inr: "₹840 dinner" },
   owes: { gbp: "Sam owes you £48.00", inr: "Sam owes you ₹480.00" },
+  area: { gbp: "Clerkenwell, London", inr: "Koramangala, Bengaluru" },
+  rent: { gbp: "£720 a month, shared house", inr: "₹14,000 a month, PG room" },
   left: { gbp: "£24 left for today", inr: "₹640 left for today" },
 }
 

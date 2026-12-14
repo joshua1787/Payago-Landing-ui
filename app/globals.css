@@ -635,9 +635,21 @@
   }
 }
 
-/* The site's type and ground: Outfit to read at a glance, Inter to read in sentences. */
+/* Stand-ins sized to match the web fonts, so the page does not jump when they arrive. */
+@font-face {
+  font-family: "PG Body Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 105.7%;
+}
+@font-face {
+  font-family: "PG Display Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 100%;
+}
+
+/* The site's type and ground: Bricolage Grotesque to read at a glance, Inter to read in sentences. */
 .pg-site {
-  font-family: "Inter Variable", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Inter Variable", "PG Body Fallback", "Helvetica Neue", Arial, sans-serif;
   background-color: #FAFAF8;
   color: #0F172A;
 }
@@ -646,8 +658,9 @@
 .pg-site h3,
 .pg-site h4,
 .pg-site .font-display {
-  font-family: "Outfit Variable", "Avenir Next", "Helvetica Neue", Arial, sans-serif !important;
-  letter-spacing: -0.025em;
+  font-family: "Bricolage Grotesque Variable", "PG Display Fallback", Arial, sans-serif !important;
+  letter-spacing: -0.03em;
+  font-optical-sizing: auto;
 }
 /* The fixed nav sits over the top of every page but the home journey. */
 .pg-site main:not(.pg-flush) {
@@ -681,3 +694,63 @@
     transform: none;
   }
 }
+
+/* One calm fade when the trip showcase changes step. */
+@media (prefers-reduced-motion: no-preference) {
+  .pg-stage {
+    animation: pg-stage 0.5s ease-out both;
+  }
+}
+@keyframes pg-stage {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pg-tag-swing {
+    animation: pg-tag-swing 2.4s cubic-bezier(0.22, 0.8, 0.3, 1) 0.4s both;
+  }
+}
+@keyframes pg-tag-swing {
+  0% { transform: rotate(-14deg); }
+  30% { transform: rotate(9deg); }
+  55% { transform: rotate(-5deg); }
+  75% { transform: rotate(2.5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Polish: one entrance on load, feedback on touch, clean wrapping, anchors that clear the nav. */
+html { scroll-padding-top: 88px; }
+.pg-site ::selection { background: #0B766F; color: #fff; }
+.pg-site h1, .pg-site h2, .pg-site h3 { text-wrap: balance; }
+.pg-site p, .pg-site dd { text-wrap: pretty; }
+.pg-site .tabular { font-variant-numeric: tabular-nums; }
+.pg-press { transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease; }
+.pg-press:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -12px rgba(11, 118, 111, 0.65); }
+.pg-press:active { transform: translateY(0) scale(0.98); box-shadow: none; }
+.pg-site a:not(.pg-press) { text-decoration-thickness: 1px; transition: text-decoration-thickness 0.15s ease, color 0.15s ease; }
+.pg-site a:not(.pg-press):hover { text-decoration-thickness: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .pg-rise { animation: pg-rise 0.8s cubic-bezier(0.22, 0.8, 0.3, 1) both; animation-delay: var(--d, 0ms); }
+  .pg-phone-in { animation: pg-phone-in 1s cubic-bezier(0.22, 0.8, 0.3, 1) 0.35s both; }
+}
+@keyframes pg-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pg-phone-in {
+  from { opacity: 0; transform: translateY(28px) rotate(1.5deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pg-tour-bar { width: 0; animation-name: pg-tour-bar; animation-timing-function: linear; animation-fill-mode: forwards; }
+}
+@keyframes pg-tour-bar { from { width: 0; } to { width: 100%; } }

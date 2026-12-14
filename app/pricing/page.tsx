@@ -31,11 +31,11 @@ export default function PricingPage() {
       </PageHero>
       <Section title="What's free today." status={{ live: true, text: "Live today" }}>
         <div className="rounded-[28px] bg-white border border-[#E6E8EF] p-7 sm:p-10">
-          <p className="font-display text-[clamp(3rem,7vw,5rem)] font-semibold leading-none tracking-[-0.04em] text-[#6D4AE8]">£0</p>
+          <p className="font-display text-[clamp(3rem,7vw,5rem)] font-semibold leading-none tracking-[-0.04em] text-[#0B766F]">Free</p>
           <ul className="mt-7 grid gap-3 text-[16px] text-[#334155] sm:grid-cols-2">
             {["Groups and shared expenses", "Settling up and Ask for me", "Your own spending and Close your day", "Budget, bills and Can I buy this?", "Your year, activity and PDF statements", "AI that reads your messages"].map((item) => (
               <li key={item} className="flex items-start gap-3">
-                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white transition-opacity hover:opacity-90" />
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gradient-to-r from-[#0B766F] to-[#0B766F] text-white transition-opacity hover:opacity-90" />
                 {item}
               </li>
             ))}
@@ -55,7 +55,7 @@ export default function PricingPage() {
         </div>
         <p className="mt-8 text-[15px] text-[#64748B]">
           How partner payments work is set out in our{" "}
-          <Link href="/affiliate-disclosure/" className="text-[#6D4AE8] underline underline-offset-2">affiliate disclosure</Link>.
+          <Link href="/affiliate-disclosure/" className="text-[#0B766F] underline underline-offset-2">affiliate disclosure</Link>.
         </p>
       </Section>
       <Closing title="Start with your next shared bill.">

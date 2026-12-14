@@ -5,7 +5,7 @@ import { SiteNav } from "@/components/site/site-nav"
 import { APP_URL, Closing, ItemGrid, PageHero, Section, primaryLink, quietLink } from "@/components/site/page-parts"
 
 const title = "Features: PayaGo"
-const description = "Split & Wallet and end-to-end trips: what each one does in PayaGo, and what's live today."
+const description = "Rooms and flatmates, cabs and plans, group orders, the area guide and bill splitting: what PayaGo does for you in a new place, and what's coming."
 
 export const metadata: Metadata = {
   title,
@@ -26,6 +26,16 @@ const MONEY = [
   { title: "PayaGo Business", body: "Coming next. Give each person on your team an allowance on their own card, and see every payment as it happens.", coming: true },
 ]
 
+const NEWCOMER = [
+  { title: "Rooms, flats and PGs", body: "Browse rooms near where you're headed, with the rent, the area and what's included. Message the person before you commit." },
+  { title: "Flatmate match", body: "Say how you live, early or late, tidy or relaxed, and see who fits." },
+  { title: "Share a cab", body: "Join a ride going your way, or post yours. The fare is split for you." },
+  { title: "Plans near you", body: "Meet people at football, a cooking night or a festival, in public places." },
+  { title: "Order together", body: "Start a group order, let people add theirs, and split the total." },
+  { title: "Your first week", body: "What's close to you, and a checklist for settling in: a local doctor, an emergency contact, your deposit." },
+  { title: "Photo check", body: "Add a selfie and a person at PayaGo checks it before you get a verified badge." },
+]
+
 const TRIPS = [
   { title: "Say the trip", body: "Tell PayaGo where, your budget and who's going, by typing or out loud." },
   { title: "Three plans to choose from", body: "AI plans it three ways: basic, standard and premium." },
@@ -41,16 +51,19 @@ export default function FeaturesPage() {
   return (
     <main className="min-h-screen">
       <SiteNav />
-      <PageHero title="Your trips. Your money.">
-        <p>Two things, one app. Here&apos;s what each one does, and what&apos;s live today.</p>
+      <PageHero title="Your first weeks, sorted.">
+        <p>Rooms, cabs, plans and bills in one app. Here&apos;s what each part does, and what&apos;s live today.</p>
       </PageHero>
-      <Section title="End-to-end trips." status={{ live: false, text: "Coming" }} intro="None of this is open yet. We'll say clearly when it is.">
+      <Section title="New in town." status={{ live: true, text: "Live today" }}>
+        <ItemGrid items={NEWCOMER} cols={2} />
+      </Section>
+      <Section title="End-to-end trips." status={{ live: false, text: "In beta testing" }} intro="We're testing trips with a small group. It isn't open to everyone yet, and we'll say clearly when it is. Flights go through Duffel, hotels through LiteAPI, trains through AllAboard, airport transfers and car hire through Mozio, eSIM through Airalo and rides through Uber.">
         <ItemGrid items={TRIPS} coming cols={2} />
       </Section>
       <Section title="Split &amp; Wallet." status={{ live: true, text: "Live today, cards coming next" }}>
         <ItemGrid items={MONEY} cols={2} />
       </Section>
-      <Closing title="Start with your next shared bill.">
+      <Closing title="Start with your first week.">
         <a href={APP_URL} className={primaryLink}>Open PayaGo</a>
         <a href="/early-access/" className={quietLink}>Join the trips waitlist</a>
       </Closing>

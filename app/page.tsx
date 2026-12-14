@@ -2,9 +2,9 @@ import type { Metadata } from "next"
 
 import { HomePage } from "@/components/home/home-page"
 
-const title = "PayaGo: plan every trip, split every bill"
+const title = "PayaGo: New in Town. Rooms, cabs, plans and bills"
 const description =
-  "End-to-end AI trips are coming to PayaGo: plan it, book flights and hotels, and split it with the group. Splitting bills and tracking your own money work today, in the UK and India."
+  "Find a room or PG, share a cab, join plans, order together and split the bills when you're new somewhere. Free to start, in the UK and India."
 
 export const metadata: Metadata = {
   title,
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         url: "https://payago.in/og/home.jpg",
         width: 1200,
         height: 630,
-        alt: "PayaGo: a gold coin with rings of money in orbit around it",
+        alt: "PayaGo: PayaGo on a phone: rooms, cabs, plans and bills for people new in town",
       },
     ],
   },

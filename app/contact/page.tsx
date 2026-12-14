@@ -4,7 +4,7 @@ import { ContactClient } from "./contact-client"
 
 const title = "Contact PayaGo — Support, Partnerships & Press"
 const description =
-    "Contact PayaGo for customer support, partnership enquiries, press requests, careers, and questions about AI group travel planning."
+    "Contact PayaGo for customer support, partnership enquiries, press requests, careers, and and questions about rooms, cabs, plans and splitting bills."
 const url = "https://payago.in/contact"
 const image = "https://payago.in/og/contact.jpg"
 

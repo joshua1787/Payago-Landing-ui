@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 import "@fontsource-variable/outfit"
+import "@fontsource-variable/bricolage-grotesque"
 import "@fontsource-variable/inter"
 import "./globals.css"
 import { CookieBanner } from "@/components/cookie-banner"
@@ -9,9 +10,9 @@ import { AnalyticsLoader } from "@/components/analytics-loader"
 
 const siteUrl = "https://payago.in"
 const siteName = "PayaGo"
-const defaultTitle = "PayaGo: split every bill, plan every trip"
+const defaultTitle = "PayaGo: New in Town. Rooms, cabs, plans and bills"
 const defaultDescription =
-  "Split bills in a group chat and track your own money today. Shared cards and end-to-end AI trips are coming next."
+  "Find a room or PG, share a cab, join plans, order together and split the bills when you're new somewhere. Free to start, in the UK and India."
 const defaultOgImage = "/og/home.jpg"
 const ogImage = `${siteUrl}${defaultOgImage}`
 const appIcon = "/icon.svg"
@@ -27,12 +28,14 @@ export const metadata: Metadata = {
   },
   description: defaultDescription,
   keywords: [
+    "find a room",
+    "flatmates",
+    "PG for rent",
+    "shared accommodation",
+    "share a cab",
+    "moving to a new city",
     "split expenses",
-    "group expenses app",
     "shared bills",
-    "flatmate expenses",
-    "personal spending tracker",
-    "group trip planner",
     "PayaGo",
   ],
   authors: [{ name: "PayaGo Ltd", url: siteUrl }],

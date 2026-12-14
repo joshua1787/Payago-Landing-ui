@@ -66,8 +66,8 @@ export function CookieBanner() {
             aria-live="polite"
             style={{ contain: "layout paint" }}
         >
-            <div className="pointer-events-auto max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
-                <div className="w-10 h-10 rounded-xl bg-[#C9A962]/10 border border-[#C9A962]/20 flex items-center justify-center flex-shrink-0">
+            <div className="pointer-events-auto max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6">
+                <div className="hidden sm:flex w-10 h-10 rounded-xl bg-[#C9A962]/10 border border-[#C9A962]/20 items-center justify-center flex-shrink-0">
                     <Cookie className="w-5 h-5 text-[#C9A962]" />
                 </div>
 
@@ -94,7 +94,7 @@ export function CookieBanner() {
                     </button>
                     <button
                         onClick={accept}
-                        className="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#C9A962] to-[#E5C77D] text-[#1a1a0e] font-semibold text-sm hover:opacity-90 transition-opacity"
+                        className="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-[#0B766F] text-white font-semibold text-sm hover:opacity-90 transition-opacity"
                     >
                         Accept all
                     </button>
