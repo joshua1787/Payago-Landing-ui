@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site/site-footer"
 
 export const metadata: Metadata = {
     title: "Privacy Policy — PayaGo",
-    description: "How PayaGo collects, uses, and protects your personal data, including UK GDPR and EU GDPR rights. Last updated March 2026.",
+    description: "How PayaGo collects, uses, and protects your personal data, including UK GDPR and EU GDPR rights. Last updated December 2026.",
     alternates: {
         canonical: "https://payago.in/privacy",
     },
@@ -84,7 +84,17 @@ const sections = [
                 ],
             },
             {
-                heading: "2.6 Cookies and analytics",
+                heading: "2.6 Near you: area, plans, cabs, rooms and meeting people",
+                items: [
+                    "Your area: the area you pick, stored as a point rounded to about 1 km. If you tap Use my location, your phone's location is used to find your area",
+                    "That you told us you are 18 or over, and when",
+                    "What you post: plans, shared cabs, group orders, squads, comments and messages, and for rooms the area, rent, deposit, dates, details and photos. Other signed-in people can see your first name, your area, your profile photo if you add one, and what you post",
+                    "Photo check (optional): if you send a selfie, software on our servers checks that it shows one clear face. Clear selfies are approved straight away and not stored. Unclear ones, and a small random sample, are stored privately until a person at PayaGo reviews them, then deleted. We keep only the result. This is not face recognition and not an identity check",
+                    "Reports and blocks you make, so we can act on them",
+                ],
+            },
+            {
+                heading: "2.7 Cookies and analytics",
                 items: [
                     "We use essential cookies to make the website function",
                     "We use analytics cookies (Google Analytics 4) to understand how visitors use our site — you can opt out via our cookie banner",
@@ -99,6 +109,8 @@ const sections = [
         rows: [
             { purpose: "Send waitlist updates and early access invitations", basis: "Legitimate interest / Consent" },
             { purpose: "Provide the PayaGo travel planning service", basis: "Contract performance" },
+            { purpose: "Show you rooms, plans, cabs and people near the area you choose, and keep them safe", basis: "Contract performance / Legitimate interest" },
+            { purpose: "Check an optional selfie for the photo tick", basis: "Consent" },
             { purpose: "Support provider-led checkout or payment handoff", basis: "Contract performance" },
             { purpose: "Improve our AI models and product features", basis: "Legitimate interest" },
             { purpose: "Send product updates and feature announcements", basis: "Consent (you can unsubscribe any time)" },
@@ -144,6 +156,7 @@ const sections = [
             { type: "Expenses and messages in shared groups", period: "Kept after you delete your account so other members' balances stay correct, shown as “Deleted User”" },
             { type: "Payments from bank messages, your own spending and merchant labels", period: "For the duration of your account; removed when you delete your account" },
             { type: "Family Map", period: "Until you delete it or remove the person named, or delete your account" },
+            { type: "Selfie for the photo check", period: "Not stored if approved straight away; otherwise deleted as soon as a person has reviewed it" },
             { type: "Backups", period: "Copies of our database, including the data above, are kept for up to 30 days" },
             { type: "Trip data", period: "For the duration of your account; deleted on account closure unless you export it" },
             { type: "Payment records", period: "Where payment records exist, retained as required for accounting, tax, and legal obligations" },
@@ -187,7 +200,7 @@ const sections = [
         id: "children",
         title: "10. Children",
         content: [
-            "PayaGo is not intended for users under 16 years of age. We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, contact privacy@payago.in and we will delete it promptly.",
+            "PayaGo is not intended for users under 16 years of age. Near you, rooms, plans and cabs are only for people 18 and over. We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, contact privacy@payago.in and we will delete it promptly.",
         ],
     },
     {
@@ -215,7 +228,7 @@ export default function PrivacyPolicy() {
                 <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight text-slate-900">
                     Privacy Policy
                 </h1>
-                <p className="text-slate-500 text-sm mb-2">Last updated: November 2026</p>
+                <p className="text-slate-500 text-sm mb-2">Last updated: December 2026</p>
                 <p className="text-slate-500 text-sm mb-12">PayaGo Ltd · Registered in England & Wales</p>
 
                 <div className="p-6 rounded-2xl bg-[#0B766F]/8 border border-[#0B766F]/20 mb-12">
