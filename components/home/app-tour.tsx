@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react"
 
+import { TourArt } from "@/components/home/tour-art"
+
 
 type Stop = { id: string; title: string; body: string; file: string; alt: string }
 
@@ -123,7 +125,8 @@ export function AppTour({ caption, copy, screens = "newcomer" }: { caption: stri
           <p className="mt-6 text-[14px] leading-[1.5] text-[#475569]">{caption}</p>
         </div>
 
-        <div ref={phoneRef} className="order-1 flex justify-center rounded-[2rem] bg-[#EAF5F3] px-6 py-12 lg:sticky lg:top-28 lg:order-2">
+        <div ref={phoneRef} className="relative isolate order-1 flex justify-center overflow-hidden rounded-[2rem] bg-[#EAF5F3] px-6 py-12 lg:sticky lg:top-28 lg:order-2">
+          <TourArt id={STOPS[active].id} />
           <div className="relative w-full max-w-[17rem] rounded-[2.6rem] bg-[#0C1311] p-[0.5rem] shadow-[0_50px_80px_-45px_rgba(12,19,17,0.55)]">
             <div className="relative aspect-[780/1668] w-full overflow-hidden rounded-[2.15rem] bg-white">
               {STOPS.map((s, i) => (

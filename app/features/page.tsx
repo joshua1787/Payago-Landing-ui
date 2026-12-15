@@ -33,7 +33,7 @@ const NEWCOMER = [
   { title: "Plans near you", body: "Meet people at football, a cooking night or a festival, in public places." },
   { title: "Order together", body: "Start a group order, let people add theirs, and split the total." },
   { title: "Your first week", body: "What's close to you, and a checklist for settling in: a local doctor, an emergency contact, your deposit." },
-  { title: "Photo check", body: "Add a selfie and a person at PayaGo checks it before you get a verified badge." },
+  { title: "Photo check", body: "Add a selfie to get a verified badge. A person at PayaGo reviews anything unclear." },
 ]
 
 const TRIPS = [

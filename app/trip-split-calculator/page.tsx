@@ -22,7 +22,7 @@ export default function Page() {
     <div className="min-h-screen bg-[#FAFAF8]">
       <SiteNav />
       <main>
-        <section className="bg-[linear-gradient(135deg,#EEFAFE_0%,#F4F1FF_58%,#FAFAF8_100%)] px-6 pb-16 pt-[120px]">
+        <section className="bg-[linear-gradient(135deg,#F0F9F7_0%,#EAF5F3_58%,#FAFAF8_100%)] px-6 pb-16 pt-[120px]">
           <div className="mx-auto max-w-7xl">
             <h1 className="max-w-[48rem] font-display text-[clamp(2.4rem,5vw,4.25rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-[#0F172A]">
               Trip split calculator.

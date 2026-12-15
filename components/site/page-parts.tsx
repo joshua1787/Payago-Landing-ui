@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 
-import { Orbit } from "@/components/site/orbit"
+import { PageArt } from "@/components/site/page-art"
 import { APP_STORE_URL, PLAY_URL } from "@/lib/local-money"
 
 export const APP_URL = "https://app.payago.in"
@@ -25,7 +25,7 @@ export function Status({ live, children }: { live: boolean; children: ReactNode 
 
 export function PageHero({ title, children, actions = true }: { title: string; children?: ReactNode; actions?: boolean }) {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#F0F9F7_0%,#EAF5F3_58%,#FAFAF8_100%)] px-6 py-16 lg:flex lg:min-h-[520px] lg:items-center lg:py-20">
+    <section className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#F0F9F7_0%,#EAF5F3_58%,#FAFAF8_100%)] px-6 pb-32 pt-16 lg:flex lg:min-h-[520px] lg:items-center lg:pb-40 lg:pt-20">
       <div className="relative z-10 mx-auto w-full max-w-7xl">
         <div className="max-w-[40rem] lg:max-w-[44%]">
           <h1 className="font-display text-[clamp(2.6rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-[#0F172A]">{title}</h1>
@@ -39,7 +39,7 @@ export function PageHero({ title, children, actions = true }: { title: string; c
           )}
         </div>
       </div>
-      <Orbit />
+      <PageArt />
     </section>
   )
 }

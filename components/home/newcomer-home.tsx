@@ -10,9 +10,13 @@ import { TripsBeta } from "@/components/home/trips-beta"
 import { ArrivalScene } from "@/components/home/arrival-scene"
 import { PeopleBand, PhotoStory } from "@/components/home/photo-bands"
 import { KeyTag } from "@/components/home/key-tag"
+import { FloatChips, Skyline } from "@/components/home/hero-art"
 import { AppTour } from "@/components/home/app-tour"
 import { Proof } from "@/components/home/proof"
-import { SplitTicker } from "@/components/home/split-ticker"
+import { TrySplit } from "@/components/home/try-split"
+import { MoneyArt } from "@/components/home/tour-art"
+import { HouseStory } from "@/components/home/house-story"
+import { ScrollRail } from "@/components/home/scroll-rail"
 import { useInView } from "@/lib/use-in-view"
 import { MARKETS, useMarket, type MarketId } from "@/lib/market"
 
@@ -92,7 +96,7 @@ function WalkthroughPhone({ className = "" }: { className?: string }) {
 }
 
 const TRUST: { title: string; body: string; link?: { href: string; text: string } }[] = [
-  { title: "Photo-checked people", body: "A selfie, reviewed by a person at PayaGo, before you get a verified badge." },
+  { title: "Photo-checked people", body: "A selfie check before you get a verified badge, with a person reviewing anything unclear." },
   {
     title: "A UK company",
     body: "PayaGo Ltd, England and Wales, number 16971574. Protected by UK GDPR.",
@@ -129,7 +133,7 @@ function MarketPicker({ current, onPick }: { current: MarketId; onPick: (id: Mar
 function ClosingSection({ closing }: { closing: string }) {
   const [ref, seen] = useInView<HTMLElement>(0.4)
   return (
-    <section ref={ref} className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#EAF5F3_0%,#F6F8F5_60%,#FAFAF8_100%)] px-6 py-24 text-center lg:py-36">
+    <section id="start" ref={ref} className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#EAF5F3_0%,#F6F8F5_60%,#FAFAF8_100%)] px-6 py-24 text-center lg:py-36">
       <div
         aria-hidden="true"
         style={{ opacity: seen ? 1 : 0 }}
@@ -152,7 +156,9 @@ export function NewcomerHome() {
 
   return (
     <>
-      <section className="overflow-hidden bg-[linear-gradient(135deg,#EAF5F3_0%,#F6F8F5_60%,#FAFAF8_100%)] px-6 pb-20 pt-32 lg:pb-28 lg:pt-40">
+      <ScrollRail />
+      <section id="top" className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#EAF5F3_0%,#F6F8F5_60%,#FAFAF8_100%)] px-6 pb-36 pt-32 lg:pb-52 lg:pt-40">
+        <Skyline market={market.id} />
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <h1 className="pg-rise font-display text-[clamp(3rem,7vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-[#0F172A]">
@@ -171,6 +177,7 @@ export function NewcomerHome() {
           </div>
 
           <div className="pg-phone-in relative mx-auto flex w-full max-w-[26rem] justify-center lg:max-w-none">
+            <FloatChips chips={market.chips} />
             <KeyTag label="First week" sub="Room 1, your city" className="absolute -top-14 -right-6 z-20 hidden w-[6.5rem] lg:block xl:-right-16 xl:w-[7.5rem] 2xl:-right-24" />
             <WalkthroughPhone className="relative z-10 w-[58%] max-w-[17rem] lg:w-[50%]" />
             <Phone eager dir={market.screens} file="rooms" alt="The Rooms screen." className="-ml-[12%] mt-14 w-[52%] max-w-[15.5rem] lg:w-[46%]" />
@@ -179,6 +186,8 @@ export function NewcomerHome() {
       </section>
 
       {market.id === "in" ? <ArrivalScene market={market.id} story={market.story} /> : <PhotoStory story={market.story} />}
+
+      <HouseStory />
 
       <div id="chapter-app">
         <h2 className="sr-only">This is the real app.</h2>
@@ -199,14 +208,19 @@ export function NewcomerHome() {
               <li>Scan the receipt instead of typing it out.</li>
               <li>A reminder that comes from PayaGo, not from you.</li>
             </ul>
-            <SplitTicker symbol={market.id === "in" ? "₹" : "£"} total={market.id === "in" ? 640 : 48} />
+            <TrySplit
+              symbol={market.id === "in" ? "₹" : "£"}
+              example={market.id === "in" ? "Dinner 640 with Asha Meera Rohan" : "Dinner 48 with Asha Meera Rohan"}
+              chips={market.id === "in" ? ["Cab 420 with Asha", "Rent 24000 with Meera Rohan", "Groceries 1250.50 with Asha Meera"] : ["Cab 18 with Asha", "Rent 2400 with Meera Rohan", "Groceries 32.50 with Asha Meera"]}
+            />
             <div className="mt-9">
               <Link href="/how-it-works/" className={`${storeBtn} border border-white/30 text-white`}>
                 See how it works
               </Link>
             </div>
           </div>
-          <div className="order-1 flex items-start justify-center gap-5 lg:order-2">
+          <div className="relative isolate order-1 flex items-start justify-center gap-5 lg:order-2">
+            <MoneyArt />
             {market.id === "in" ? (
               <Phone dir="india" file="order" alt="A group order in rupees: each person's share and who has paid." className="w-[60%] max-w-[17rem] !bg-[#1d2b27]" />
             ) : (

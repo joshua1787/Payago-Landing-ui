@@ -382,3 +382,18 @@ test("trip planning pages have moved to splitting pages", async ({ page }) => {
   await page.goto("/destinations/tokyo/")
   await expect(page).toHaveURL(/\/blog\/group-travel-tokyo-itinerary\/$/)
 })
+
+test("the try-it bill splits exactly, even when it does not divide evenly", async ({ page }) => {
+  await page.goto("/")
+  const input = page.getByLabel(/Try it: type a bill/)
+  const result = page.getByTestId("split-result")
+  await input.fill("Dinner 100 with Asha Meera Rohan")
+  await expect(result).toContainText("£100")
+  await expect(result).toContainText("split 4 ways")
+  await input.fill("Taxi 10 with Asha Meera")
+  // 10.00 over three people is 3.34 + 3.33 + 3.33: the shares always add up to the bill.
+  await expect(result).toContainText("£3.34")
+  await expect(result.getByText("£3.33")).toHaveCount(2)
+  await input.fill("Dinner with Asha")
+  await expect(result).toContainText("Add an amount")
+})

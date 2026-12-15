@@ -24,6 +24,7 @@ export type Market = {
   areaBody: string
   moneyBody: string
   closing: string
+  chips: { rent: string; cab: string; split: string }
 }
 
 export const MARKETS: Record<MarketId, Market> = {
@@ -40,6 +41,7 @@ export const MARKETS: Record<MarketId, Market> = {
     areaBody: "What's close to you, and a first-week checklist: a UK SIM, a bank account, a GP, telling the council you've moved in.",
     moneyBody: "Rent, the bills, the cab, the group order, the first shop. Type what you spent in the group chat and it becomes a card everyone can see. PayaGo works out who owes whom in the fewest payments.",
     closing: "Moving to a new UK city? Start with your first week.",
+    chips: { rent: "£720 a month", cab: "Heathrow T5, 5:00 am", split: "£12 each" },
   },
   in: {
     id: "in",
@@ -54,6 +56,7 @@ export const MARKETS: Record<MarketId, Market> = {
     areaBody: "What's close to you, and a first-week checklist: a SIM, a bank account with UPI, a metro pass, tenant police verification.",
     moneyBody: "Rent, the electricity bill, the cab, the group order, the first shop. Type what you spent in the group chat and it becomes a card everyone can see. PayaGo works out who owes whom in the fewest payments.",
     closing: "Moving to a new city for work or college? Start with your first week.",
+    chips: { rent: "₹11,500 a month", cab: "Airport T1, 5:00 am", split: "₹160 each" },
   },
   world: {
     id: "world",
@@ -68,6 +71,7 @@ export const MARKETS: Record<MarketId, Market> = {
     areaBody: "What's close to you, and a first-week checklist: a SIM, a bank account, a doctor, an emergency contact.",
     moneyBody: "Rent, the cab, the group order, the first shop. Type what you spent in the group chat and it becomes a card everyone can see. PayaGo works out who owes whom in the fewest payments.",
     closing: "Moving somewhere new? Start with your first week.",
+    chips: { rent: "£720 a month", cab: "Airport, 5:00 am", split: "£12 each" },
   },
 }
 
