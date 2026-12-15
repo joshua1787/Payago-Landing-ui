@@ -92,7 +92,7 @@ function WalkthroughPhone({ className = "" }: { className?: string }) {
 }
 
 const TRUST: { title: string; body: string; link?: { href: string; text: string } }[] = [
-  { title: "Photo-checked people", body: "A selfie, reviewed by a person at PayaGo, before you get a verified badge." },
+  { title: "Photo-checked people", body: "A selfie check before you get a verified badge, with a person reviewing anything unclear." },
   {
     title: "A UK company",
     body: "PayaGo Ltd, England and Wales, number 16971574. Protected by UK GDPR.",
